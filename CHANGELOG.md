@@ -6,6 +6,11 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+### Fixed
+
+- **Templates:** `PERSON-CareProvider.v1` accepts a care provider with no languages, or with several, as `PERSON-Patient.v1` does: it held its languages to exactly one DV_TEXT, the archetype's old default, which a validator that reads a mandatory member as a request for the list refused when the party held none. It still accepts every instance it accepted, so a consumer that stored a copy should replace it.
+- **Conformance:** a check that each PERSON template accepts a party with no languages, with a control that a template asking for a language refuses it.
+
 ## [0.3.0] - 2026-11-25
 
 ### Changed
