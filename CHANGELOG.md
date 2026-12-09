@@ -6,6 +6,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
 ### Fixed
 
 - **Templates:** `PERSON-CareProvider.v1` accepts a care provider with no languages, or with several, as `PERSON-Patient.v1` does: it held its languages to exactly one DV_TEXT, the archetype's old default, which a validator that reads a mandatory member as a request for the list refused when the party held none. It still accepts every instance it accepted, so a consumer that stored a copy should replace it.
@@ -47,7 +49,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 - **Go module:** package `reference` embeds the templates (`TemplateIDs`, `OPT`) with no dependency outside the standard library.
 - **Tooling:** the generator under `tools/generator/`, `make generate`, `make check`, `make sync`, `make ci`, and the `conformance` module that checks every template with openehr-sdk-go.
 
-[Unreleased]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Cadasto/openehr-reference-content/releases/tag/v0.1.0
