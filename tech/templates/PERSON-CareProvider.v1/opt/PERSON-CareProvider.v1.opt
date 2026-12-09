@@ -2549,11 +2549,9 @@
         <rm_type_name>DV_TEXT</rm_type_name>
         <occurrences>
           <lower_included>true</lower_included>
-          <upper_included>true</upper_included>
           <lower_unbounded>false</lower_unbounded>
-          <upper_unbounded>false</upper_unbounded>
-          <lower>1</lower>
-          <upper>1</upper>
+          <upper_unbounded>true</upper_unbounded>
+          <lower>0</lower>
         </occurrences>
         <node_id />
       </children>

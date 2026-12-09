@@ -720,7 +720,6 @@ def care_provider():
     occurrences(t, "/identities[at0031]", 1, STAR)
     _fill_name(t, "/identities[at0031]")
     _fill_contacts(t)
-    occurrences(t, "/languages", 1, 1)
     fill(t, "/relationships[at0058]", PARTY_MEMBERSHIP, ROLE_ASSIGNMENT)
     return t
 
