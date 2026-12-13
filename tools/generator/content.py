@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 """The reference archetypes and the operational templates built from them."""
+import re
+
 from aom import (A, ITEMS, C, CODED, DV, E, SLOT, CKM_SLOT, PARTY_REF, STAR, Archetype,
                  begin_terms, end_terms, instantiate, drop, occurrences, existence,
                  fill, keep_open)
@@ -29,6 +31,8 @@ TERMINOLOGY = {
     "location-status": "http://hl7.org/fhir/location-status",
     "name-assembly-order": "http://terminology.hl7.org/CodeSystem/name-assembly-order",
     "v3-MaritalStatus": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+    "care-team-status": "http://hl7.org/fhir/care-team-status",
+    "group-type": "http://hl7.org/fhir/group-type",
 }
 
 
@@ -47,7 +51,16 @@ def archetype(archetype_id, uid, build, description, bindings=None):
             raise ValueError("%s binds to %s, which TERMINOLOGY does not list" % (archetype_id, tid))
     begin_terms()
     definition = build()
-    return Archetype(archetype_id, definition, end_terms(), uid=uid,
+    terms = end_terms()
+    for tid, codes in (bindings or {}).items():
+        if tid == "LOINC":
+            continue
+        for code, target in codes.items():
+            # An HL7 binding repeats the code the term's description names: "… code male."
+            if not re.search(r"\b(?:code|use|AddressUse) %s\." % re.escape(target), terms[code][1]):
+                raise ValueError("%s binds %s to %s::%s, which its description does not name"
+                                 % (archetype_id, code, tid, target))
+    return Archetype(archetype_id, definition, terms, uid=uid,
                      description=description, bindings=bindings)
 
 
@@ -317,8 +330,14 @@ PERSON = archetype("openEHR-DEMOGRAPHIC-PERSON.generic_person.v1", "bed1d1ae-9a3
     "use": "Use for any person a demographic service holds: a patient, a care provider, a contact person. The archetype carries no role: a template selects what a use needs, such as a patient or a care provider. Names are PARTY_IDENTITYs; identifiers issued for the person go in details. A person's relationships to care providers, care teams, organisations and roles are PARTY_RELATIONSHIP archetypes in the relationships slot.",
     "misuse": "Not for clinical observations about the person, such as sex, gender identity, ethnicity or occupation: record those in the health record. Not for an organisation, a group or a device: use ORGANISATION, GROUP or AGENT archetypes.",
     "keywords": ["person", "patient", "care provider", "name", "identifier", "date of birth", "gender", "contact", "demographics"],
-    "references": "Structure derived from %s. Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with %s, and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier." % (CKM_V0, fhir("resources Patient, Practitioner and RelatedPerson")),
-}, bindings={"name-assembly-order": {"at0068": "NL1", "at0069": "NL2", "at0070": "NL3", "at0071": "NL4"}})
+    "references": "Structure derived from %s. Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with %s, and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier. The coded lists are bound to the HL7 code systems they mirror." % (CKM_V0, fhir("resources Patient, Practitioner and RelatedPerson")),
+}, bindings={
+    "administrative-gender": {"at0005": "male", "at0006": "female", "at0007": "other", "at0008": "unknown"},
+    "v3-MaritalStatus": {"at0012": "A", "at0013": "D", "at0014": "I", "at0015": "L", "at0016": "M", "at0017": "P", "at0018": "S", "at0019": "T", "at0020": "U", "at0021": "W"},
+    "name-use": {"at0032": "usual", "at0033": "official", "at0034": "temp", "at0035": "nickname", "at0036": "anonymous", "at0037": "old", "at0038": "maiden"},
+    "address-use": {"at0047": "home", "at0048": "work", "at0049": "temp", "at0050": "old", "at0051": "billing"},
+    "name-assembly-order": {"at0068": "NL1", "at0069": "NL2", "at0070": "NL3", "at0071": "NL4"},
+})
 
 
 # ---------------------------------------------------------------- ROLE
@@ -422,7 +441,10 @@ AGENT = archetype("openEHR-DEMOGRAPHIC-AGENT.generic_agent.v1", "a34ba558-6111-4
     "use": "Use for an actor that is not a person, an organisation or a group: an application that commits records, a device that records data, a service that exchanges records. Record the organisation the agent acts for as an acting on behalf relationship. For a medical device, add the CKM Medical device cluster.",
     "misuse": "Not for a person who uses a device or an application. Not for a device as clinical content about a patient, such as an implant: use the CKM Medical device cluster in the health record.",
     "keywords": ["agent", "software", "application", "device", "system", "service", "demographics"],
-    "references": "Aligned with %s and the published CKM cluster openEHR-EHR-CLUSTER.device.v1." % fhir("resource Device"),
+    "references": "Aligned with %s and the published CKM cluster openEHR-EHR-CLUSTER.device.v1. The coded lists are bound to the HL7 code systems they mirror." % fhir("resource Device"),
+}, bindings={
+    "device-status": {"at0012": "active", "at0013": "inactive", "at0014": "entered-in-error", "at0015": "unknown"},
+    "device-nametype": {"at0019": "user-friendly-name", "at0020": "manufacturer-name", "at0021": "model-name", "at0022": "other"},
 })
 
 
@@ -478,8 +500,9 @@ CARE_TEAM = archetype("openEHR-DEMOGRAPHIC-GROUP.care_team.v1", "348477f1-b9d4-4
     "use": "Use for a care team as a party in a demographic service. The team's members and patients are not listed in the team: each member records a membership relationship to the team, and each patient a care relationship to it, so the team is the target of both.",
     "misuse": "Not for an organisation with a legal or administrative standing: use an ORGANISATION. Not for a household or another informal group of persons who are not organised around care.",
     "keywords": ["care team", "team", "group", "multidisciplinary team", "demographics"],
-    "references": "Aligned with %s; the categories are its care-team-category codes, bound to LOINC." % fhir("resource CareTeam"),
-}, bindings={"LOINC": {"at0010": "LA27975-4", "at0011": "LA27976-2", "at0012": "LA27977-0", "at0013": "LA27978-8",
+    "references": "Aligned with %s; the categories are its care-team-category codes, bound to LOINC, and the statuses are bound to the FHIR code system care-team-status." % fhir("resource CareTeam"),
+}, bindings={"care-team-status": {"at0004": "proposed", "at0005": "active", "at0006": "suspended", "at0007": "inactive", "at0008": "entered-in-error"},
+            "LOINC": {"at0010": "LA27975-4", "at0011": "LA27976-2", "at0012": "LA27977-0", "at0013": "LA27978-8",
                        "at0014": "LA28865-6", "at0015": "LA28866-4", "at0016": "LA27980-4", "at0017": "LA28867-2"}})
 
 
@@ -557,7 +580,10 @@ ORGANISATION = archetype("openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.
     "use": "Use for any organisation with a legal or administrative standing that a demographic service holds: a hospital, a practice, a department or a ward, a laboratory, an insurer, a public body. Names are PARTY_IDENTITYs named by their kind; identifiers go in details. A part of an organisation records the organisation it is part of as a part of relationship, so a hierarchy is read from its smallest parts upwards.",
     "misuse": "Not for an informal or functional group of parties, such as a care team or a household: use a GROUP. Not for the location where care takes place, such as a room or a bed. Not for an organisation mentioned in clinical content: use the CKM Organisation cluster in the health record.",
     "keywords": ["organisation", "organization", "healthcare provider", "hospital", "department", "practice", "insurer", "demographics"],
-    "references": "Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with %s." % fhir("resource Organization"),
+    "references": "Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with %s. The coded lists are bound to the HL7 code systems they mirror." % fhir("resource Organization"),
+}, bindings={
+    "organization-type": {"at0004": "prov", "at0005": "dept", "at0006": "team", "at0007": "govt", "at0008": "ins", "at0009": "pay", "at0010": "edu", "at0011": "reli", "at0012": "crs", "at0013": "cg", "at0014": "bus", "at0015": "other"},
+    "address-use": {"at0032": "work", "at0033": "temp", "at0034": "old", "at0035": "billing"},
 })
 
 
@@ -617,8 +643,8 @@ GROUP = archetype("openEHR-DEMOGRAPHIC-GROUP.generic_group.v1", "8db8d241-5add-4
     "use": "Use for a group that has no legal or administrative standing of its own: a household, a patient cohort, a team that is not a care team, a group of devices. The group's members are not listed in the group: each member records a membership relationship to it, so the group is the target. A group may instead describe its members by the traits they share, without listing any.",
     "misuse": "Not for an organisation or a department with a legal or administrative standing: use an ORGANISATION. Not for a care team: use the care team archetype.",
     "keywords": ["group", "household", "cohort", "team", "members", "demographics"],
-    "references": "Aligned with %s." % fhir("resource Group"),
-})
+    "references": "Aligned with %s. The coded lists are bound to the HL7 code systems they mirror." % fhir("resource Group"),
+}, bindings={"group-type": {"at0004": "person", "at0005": "practitioner", "at0006": "device"}})
 
 
 # ---------------------------------------------------------------- PARTY_RELATIONSHIPs

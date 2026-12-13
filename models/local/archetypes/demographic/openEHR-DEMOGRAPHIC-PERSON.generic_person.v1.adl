@@ -24,7 +24,7 @@ description
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/), and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier.">
+		["references"] = <"Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/), and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier. The coded lists are bound to the HL7 code systems they mirror.">
 	>
 
 definition
@@ -313,7 +313,7 @@ definition
 	}
 
 ontology
-	terminologies_available = <"name-assembly-order">
+	terminologies_available = <"address-use", "administrative-gender", "name-assembly-order", "name-use", "v3-MaritalStatus">
 	term_definitions = <
 		["en"] = <
 			items = <
@@ -654,12 +654,54 @@ ontology
 		>
 	>
 	term_bindings = <
+		["address-use"] = <
+			items = <
+				["at0047"] = <[address-use::home]>
+				["at0048"] = <[address-use::work]>
+				["at0049"] = <[address-use::temp]>
+				["at0050"] = <[address-use::old]>
+				["at0051"] = <[address-use::billing]>
+			>
+		>
+		["administrative-gender"] = <
+			items = <
+				["at0005"] = <[administrative-gender::male]>
+				["at0006"] = <[administrative-gender::female]>
+				["at0007"] = <[administrative-gender::other]>
+				["at0008"] = <[administrative-gender::unknown]>
+			>
+		>
 		["name-assembly-order"] = <
 			items = <
 				["at0068"] = <[name-assembly-order::NL1]>
 				["at0069"] = <[name-assembly-order::NL2]>
 				["at0070"] = <[name-assembly-order::NL3]>
 				["at0071"] = <[name-assembly-order::NL4]>
+			>
+		>
+		["name-use"] = <
+			items = <
+				["at0032"] = <[name-use::usual]>
+				["at0033"] = <[name-use::official]>
+				["at0034"] = <[name-use::temp]>
+				["at0035"] = <[name-use::nickname]>
+				["at0036"] = <[name-use::anonymous]>
+				["at0037"] = <[name-use::old]>
+				["at0038"] = <[name-use::maiden]>
+			>
+		>
+		["v3-MaritalStatus"] = <
+			items = <
+				["at0012"] = <[v3-MaritalStatus::A]>
+				["at0013"] = <[v3-MaritalStatus::D]>
+				["at0014"] = <[v3-MaritalStatus::I]>
+				["at0015"] = <[v3-MaritalStatus::L]>
+				["at0016"] = <[v3-MaritalStatus::M]>
+				["at0017"] = <[v3-MaritalStatus::P]>
+				["at0018"] = <[v3-MaritalStatus::S]>
+				["at0019"] = <[v3-MaritalStatus::T]>
+				["at0020"] = <[v3-MaritalStatus::U]>
+				["at0021"] = <[v3-MaritalStatus::W]>
 			>
 		>
 	>

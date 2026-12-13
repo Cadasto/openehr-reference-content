@@ -13,7 +13,7 @@
     <other_details id="Owner">openehr-reference-content</other_details>
     <other_details id="Copyright">© openehr-reference-content contributors</other_details>
     <other_details id="Licence">This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</other_details>
-    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-DEMOGRAPHIC-PERSON.generic_person.v1, openEHR-EHR-CLUSTER.address.v1, openEHR-EHR-CLUSTER.electronic_communication.v1, openEHR-EHR-CLUSTER.structured_name.v1. Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/), and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier.</other_details>
+    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-DEMOGRAPHIC-PERSON.generic_person.v1, openEHR-EHR-CLUSTER.address.v1, openEHR-EHR-CLUSTER.electronic_communication.v1, openEHR-EHR-CLUSTER.structured_name.v1. Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/), and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier. The coded lists are bound to the HL7 code systems they mirror.</other_details>
     <details>
       <language>
         <terminology_id>
@@ -3393,6 +3393,82 @@
       <items id="description">Further text that follows the house number and its letter, such as a flat or a floor.</items>
       <items id="comment">Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.</items>
     </term_definitions>
+    <term_bindings terminology="address-use">
+      <items code="at0047">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>home</code_string>
+        </value>
+      </items>
+      <items code="at0048">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>work</code_string>
+        </value>
+      </items>
+      <items code="at0049">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>temp</code_string>
+        </value>
+      </items>
+      <items code="at0050">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>old</code_string>
+        </value>
+      </items>
+      <items code="at0051">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>billing</code_string>
+        </value>
+      </items>
+    </term_bindings>
+    <term_bindings terminology="administrative-gender">
+      <items code="at0005">
+        <value>
+          <terminology_id>
+            <value>administrative-gender</value>
+          </terminology_id>
+          <code_string>male</code_string>
+        </value>
+      </items>
+      <items code="at0006">
+        <value>
+          <terminology_id>
+            <value>administrative-gender</value>
+          </terminology_id>
+          <code_string>female</code_string>
+        </value>
+      </items>
+      <items code="at0007">
+        <value>
+          <terminology_id>
+            <value>administrative-gender</value>
+          </terminology_id>
+          <code_string>other</code_string>
+        </value>
+      </items>
+      <items code="at0008">
+        <value>
+          <terminology_id>
+            <value>administrative-gender</value>
+          </terminology_id>
+          <code_string>unknown</code_string>
+        </value>
+      </items>
+    </term_bindings>
     <term_bindings terminology="name-assembly-order">
       <items code="at0068">
         <value>
@@ -3424,6 +3500,146 @@
             <value>name-assembly-order</value>
           </terminology_id>
           <code_string>NL4</code_string>
+        </value>
+      </items>
+    </term_bindings>
+    <term_bindings terminology="name-use">
+      <items code="at0032">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>usual</code_string>
+        </value>
+      </items>
+      <items code="at0033">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>official</code_string>
+        </value>
+      </items>
+      <items code="at0034">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>temp</code_string>
+        </value>
+      </items>
+      <items code="at0035">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>nickname</code_string>
+        </value>
+      </items>
+      <items code="at0036">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>anonymous</code_string>
+        </value>
+      </items>
+      <items code="at0037">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>old</code_string>
+        </value>
+      </items>
+      <items code="at0038">
+        <value>
+          <terminology_id>
+            <value>name-use</value>
+          </terminology_id>
+          <code_string>maiden</code_string>
+        </value>
+      </items>
+    </term_bindings>
+    <term_bindings terminology="v3-MaritalStatus">
+      <items code="at0012">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>A</code_string>
+        </value>
+      </items>
+      <items code="at0013">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>D</code_string>
+        </value>
+      </items>
+      <items code="at0014">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>I</code_string>
+        </value>
+      </items>
+      <items code="at0015">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>L</code_string>
+        </value>
+      </items>
+      <items code="at0016">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>M</code_string>
+        </value>
+      </items>
+      <items code="at0017">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>P</code_string>
+        </value>
+      </items>
+      <items code="at0018">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>S</code_string>
+        </value>
+      </items>
+      <items code="at0019">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>T</code_string>
+        </value>
+      </items>
+      <items code="at0020">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>U</code_string>
+        </value>
+      </items>
+      <items code="at0021">
+        <value>
+          <terminology_id>
+            <value>v3-MaritalStatus</value>
+          </terminology_id>
+          <code_string>W</code_string>
         </value>
       </items>
     </term_bindings>

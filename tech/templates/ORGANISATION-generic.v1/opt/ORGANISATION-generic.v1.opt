@@ -13,7 +13,7 @@
     <other_details id="Owner">openehr-reference-content</other_details>
     <other_details id="Copyright">© openehr-reference-content contributors</other_details>
     <other_details id="Licence">This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</other_details>
-    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1, openEHR-DEMOGRAPHIC-CLUSTER.location.v1, openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1, openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-EHR-CLUSTER.address.v1, openEHR-EHR-CLUSTER.electronic_communication.v1, openEHR-EHR-CLUSTER.person.v1, openEHR-EHR-CLUSTER.structured_name.v1. Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Organization (https://hl7.org/fhir/R4/).</other_details>
+    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1, openEHR-DEMOGRAPHIC-CLUSTER.location.v1, openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1, openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-EHR-CLUSTER.address.v1, openEHR-EHR-CLUSTER.electronic_communication.v1, openEHR-EHR-CLUSTER.person.v1, openEHR-EHR-CLUSTER.structured_name.v1. Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Organization (https://hl7.org/fhir/R4/). The coded lists are bound to the HL7 code systems they mirror.</other_details>
     <details>
       <language>
         <terminology_id>
@@ -6222,5 +6222,137 @@
       <items id="description">Further text that follows the house number and its letter, such as a flat or a floor.</items>
       <items id="comment">Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.</items>
     </term_definitions>
+    <term_bindings terminology="address-use">
+      <items code="at0032">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>work</code_string>
+        </value>
+      </items>
+      <items code="at0033">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>temp</code_string>
+        </value>
+      </items>
+      <items code="at0034">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>old</code_string>
+        </value>
+      </items>
+      <items code="at0035">
+        <value>
+          <terminology_id>
+            <value>address-use</value>
+          </terminology_id>
+          <code_string>billing</code_string>
+        </value>
+      </items>
+    </term_bindings>
+    <term_bindings terminology="organization-type">
+      <items code="at0004">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>prov</code_string>
+        </value>
+      </items>
+      <items code="at0005">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>dept</code_string>
+        </value>
+      </items>
+      <items code="at0006">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>team</code_string>
+        </value>
+      </items>
+      <items code="at0007">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>govt</code_string>
+        </value>
+      </items>
+      <items code="at0008">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>ins</code_string>
+        </value>
+      </items>
+      <items code="at0009">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>pay</code_string>
+        </value>
+      </items>
+      <items code="at0010">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>edu</code_string>
+        </value>
+      </items>
+      <items code="at0011">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>reli</code_string>
+        </value>
+      </items>
+      <items code="at0012">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>crs</code_string>
+        </value>
+      </items>
+      <items code="at0013">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>cg</code_string>
+        </value>
+      </items>
+      <items code="at0014">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>bus</code_string>
+        </value>
+      </items>
+      <items code="at0015">
+        <value>
+          <terminology_id>
+            <value>organization-type</value>
+          </terminology_id>
+          <code_string>other</code_string>
+        </value>
+      </items>
+    </term_bindings>
   </definition>
 </template>

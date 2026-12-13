@@ -24,7 +24,7 @@ description
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Group (https://hl7.org/fhir/R4/).">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Group (https://hl7.org/fhir/R4/). The coded lists are bound to the HL7 code systems they mirror.">
 	>
 
 definition
@@ -151,6 +151,7 @@ definition
 	}
 
 ontology
+	terminologies_available = <"group-type">
 	term_definitions = <
 		["en"] = <
 			items = <
@@ -271,6 +272,15 @@ ontology
 					description = <"The group's membership of an organisation or of another group, such as the organisation that manages it.">
 					comment = <"Corresponds to FHIR Group.managingEntity, where that is an organisation. Members are not listed here: a member records its membership of the group as a relationship of its own.">
 				>
+			>
+		>
+	>
+	term_bindings = <
+		["group-type"] = <
+			items = <
+				["at0004"] = <[group-type::person]>
+				["at0005"] = <[group-type::practitioner]>
+				["at0006"] = <[group-type::device]>
 			>
 		>
 	>

@@ -13,7 +13,7 @@
     <other_details id="Owner">openehr-reference-content</other_details>
     <other_details id="Copyright">© openehr-reference-content contributors</other_details>
     <other_details id="Licence">This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</other_details>
-    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-AGENT.generic_agent.v1, openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1, openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.acting_on_behalf.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-EHR-CLUSTER.device.v1, openEHR-EHR-CLUSTER.electronic_communication.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Device (https://hl7.org/fhir/R4/) and the published CKM cluster openEHR-EHR-CLUSTER.device.v1.</other_details>
+    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-AGENT.generic_agent.v1, openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1, openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.acting_on_behalf.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-EHR-CLUSTER.device.v1, openEHR-EHR-CLUSTER.electronic_communication.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Device (https://hl7.org/fhir/R4/) and the published CKM cluster openEHR-EHR-CLUSTER.device.v1. The coded lists are bound to the HL7 code systems they mirror.</other_details>
     <details>
       <language>
         <terminology_id>
@@ -2716,5 +2716,73 @@
       <items id="text">Relationship</items>
       <items id="description">A relationship the agent holds to another party.</items>
     </term_definitions>
+    <term_bindings terminology="device-nametype">
+      <items code="at0019">
+        <value>
+          <terminology_id>
+            <value>device-nametype</value>
+          </terminology_id>
+          <code_string>user-friendly-name</code_string>
+        </value>
+      </items>
+      <items code="at0020">
+        <value>
+          <terminology_id>
+            <value>device-nametype</value>
+          </terminology_id>
+          <code_string>manufacturer-name</code_string>
+        </value>
+      </items>
+      <items code="at0021">
+        <value>
+          <terminology_id>
+            <value>device-nametype</value>
+          </terminology_id>
+          <code_string>model-name</code_string>
+        </value>
+      </items>
+      <items code="at0022">
+        <value>
+          <terminology_id>
+            <value>device-nametype</value>
+          </terminology_id>
+          <code_string>other</code_string>
+        </value>
+      </items>
+    </term_bindings>
+    <term_bindings terminology="device-status">
+      <items code="at0012">
+        <value>
+          <terminology_id>
+            <value>device-status</value>
+          </terminology_id>
+          <code_string>active</code_string>
+        </value>
+      </items>
+      <items code="at0013">
+        <value>
+          <terminology_id>
+            <value>device-status</value>
+          </terminology_id>
+          <code_string>inactive</code_string>
+        </value>
+      </items>
+      <items code="at0014">
+        <value>
+          <terminology_id>
+            <value>device-status</value>
+          </terminology_id>
+          <code_string>entered-in-error</code_string>
+        </value>
+      </items>
+      <items code="at0015">
+        <value>
+          <terminology_id>
+            <value>device-status</value>
+          </terminology_id>
+          <code_string>unknown</code_string>
+        </value>
+      </items>
+    </term_bindings>
   </definition>
 </template>

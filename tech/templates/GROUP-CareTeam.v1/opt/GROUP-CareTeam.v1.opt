@@ -13,7 +13,7 @@
     <other_details id="Owner">openehr-reference-content</other_details>
     <other_details id="Copyright">© openehr-reference-content contributors</other_details>
     <other_details id="Licence">This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</other_details>
-    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-GROUP.care_team.v1, openEHR-EHR-CLUSTER.electronic_communication.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource CareTeam (https://hl7.org/fhir/R4/); the categories are its care-team-category codes, bound to LOINC.</other_details>
+    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-GROUP.care_team.v1, openEHR-EHR-CLUSTER.electronic_communication.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource CareTeam (https://hl7.org/fhir/R4/); the categories are its care-team-category codes, bound to LOINC, and the statuses are bound to the FHIR code system care-team-status.</other_details>
     <details>
       <language>
         <terminology_id>
@@ -1133,6 +1133,48 @@
             <value>LOINC</value>
           </terminology_id>
           <code_string>LA28867-2</code_string>
+        </value>
+      </items>
+    </term_bindings>
+    <term_bindings terminology="care-team-status">
+      <items code="at0004">
+        <value>
+          <terminology_id>
+            <value>care-team-status</value>
+          </terminology_id>
+          <code_string>proposed</code_string>
+        </value>
+      </items>
+      <items code="at0005">
+        <value>
+          <terminology_id>
+            <value>care-team-status</value>
+          </terminology_id>
+          <code_string>active</code_string>
+        </value>
+      </items>
+      <items code="at0006">
+        <value>
+          <terminology_id>
+            <value>care-team-status</value>
+          </terminology_id>
+          <code_string>suspended</code_string>
+        </value>
+      </items>
+      <items code="at0007">
+        <value>
+          <terminology_id>
+            <value>care-team-status</value>
+          </terminology_id>
+          <code_string>inactive</code_string>
+        </value>
+      </items>
+      <items code="at0008">
+        <value>
+          <terminology_id>
+            <value>care-team-status</value>
+          </terminology_id>
+          <code_string>entered-in-error</code_string>
         </value>
       </items>
     </term_bindings>

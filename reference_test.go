@@ -23,12 +23,12 @@ var shipped = []struct {
 	constant string
 	sha256   string
 }{
-	{reference.AgentTemplateID, "2063fa4bf2d6c45681f693e4ca8c83639e2f250f4782105d192f1c0c21caafe9"},
-	{reference.CareTeamTemplateID, "e0ed7ec18bdb9c87d7b76eecd380d7b9a0b9f573f0423f45f9a786de50a7e25d"},
-	{reference.GroupTemplateID, "4212cdaba12422762f07ac321390c5fcb2f049a211ba16267319cfeb84b13922"},
-	{reference.OrganisationTemplateID, "670537e4e37355c97c0195b54c2c79cfb8433c13871aade34fdb0e89c0868cc4"},
-	{reference.CareProviderTemplateID, "8aeabb6e2b4f504846c5d850744dd92bcba3e42e991b1c08efe5130684aa899f"},
-	{reference.PatientTemplateID, "844076596e0911d93469c5995e630e7044ff02aad0da5ccf35fbb47de809ceff"},
+	{reference.AgentTemplateID, "da09e48dfbe255b489858aec03a12968f0deefba394d3167411e3ef7055271e5"},
+	{reference.CareTeamTemplateID, "3f92b7b8120c4688633db174da7fed2ce63b126d65f52c575a20c3101b7b1861"},
+	{reference.GroupTemplateID, "944765c3859d77cd4d5e104dee2012caaf7b1fb64c0c68efc51ea2cd13bf3a61"},
+	{reference.OrganisationTemplateID, "d59880738d0eb83a8a693bbd752dc3c90f7ec9b056a26f1a2df5fb92bfa0ebe7"},
+	{reference.CareProviderTemplateID, "5705f5d589c6f2e48364627a567857e4257b03e5a17ddf2c8c523f5e4f96996c"},
+	{reference.PatientTemplateID, "ec21fc248137d13e5b2c96f9cf969f324d2c162bc26e2a4fdc3fba7ce7a5c6a5"},
 	{reference.RoleTemplateID, "6f3008d019d2d3963aefd73a8135ee85e9ed2ad8b78f03ee6246869eb77aa41a"},
 	{reference.EHRStatusTemplateID, "4bbcaa6944a382424bf87df07b67f7ad509328e098decc42ca79b252d52e0ccb"},
 	{reference.FolderTemplateID, "ff87664de7c39ec07a62e5536aa32d28c35a85f748630d9af303fbfdc21d5839"},
