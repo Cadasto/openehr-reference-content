@@ -834,9 +834,25 @@ LOCATION = archetype("openEHR-DEMOGRAPHIC-CLUSTER.location.v1", "cde57a90-ba97-4
     "location-status": {"at0004": "active", "at0005": "suspended", "at0006": "inactive"},
 })
 
+def _annotations():
+    return C("CLUSTER", "at0000", "Annotations",
+             "Short annotations about a party, each kept under a key that a deployment chooses.", [ITEMS(
+        E("at0001", "Annotation", "One annotation: its name is its key, its value the annotation.",
+          [DV("DV_TEXT")], occ=(0, STAR),
+          comment="The ELEMENT's name is the key, and a deployment chooses its keys; a query names one as items[at0001, 'key']. FHIR R4 has no core element for such values: it records them as extensions."))])
+
+
+ANNOTATIONS = archetype("openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1", "ae64602d-8ebf-429d-93a6-128af162e751", _annotations, {
+    "purpose": "To record short annotations about a party, each under a key that a deployment chooses, such as a code another system uses for the party or a note for planning.",
+    "use": "Use in the details of an organisation, an agent or a group, one cluster for the party, with one Annotation element for each key. The element's name is the key: keep each key's meaning in the deployment's documentation. Settings for how a party is displayed, such as a colour, may instead be kept as item tags, where the service supports them.",
+    "misuse": "Not for an identifying value, such as a person's name or a national number: it would escape the masking a service applies to identifying elements. Not for anything another archetype or node holds, such as an identifier, an address or a scheduling detail. Not for clinical content.",
+    "keywords": ["annotation", "note", "label", "key", "extension"],
+    "references": "FHIR R4 (4.0.1) has no core element for such values: it records them as extensions (https://hl7.org/fhir/R4/extensibility.html).",
+})
+
 LOCAL = [EHR_STATUS, FOLDER, PERSON, ROLE, AGENT, CARE_TEAM, ORGANISATION, GROUP,
          CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF,
-         HEALTH_INSURANCE, IDENTITY_DOCUMENT, SCHEDULING, LOCATION]
+         HEALTH_INSURANCE, IDENTITY_DOCUMENT, SCHEDULING, LOCATION, ANNOTATIONS]
 
 
 # ---------------------------------------------------------------- templates
@@ -916,8 +932,9 @@ def generic_role():
 def generic_agent():
     t = instantiate(AGENT)
     d = "/details[at0001]/items"
-    fill(t, d + "[at0017]", SCHEDULING)
+    fill(t, d + "[at0017]", SCHEDULING, ANNOTATIONS)
     occurrences(t, d + "[%s]" % SCHEDULING.archetype_id, 0, 1)
+    occurrences(t, d + "[%s]" % ANNOTATIONS.archetype_id, 0, 1)
     fill(t, d + "[at0016]", CKM["device"])
     _fill_electronic(t, "at0025", "at0026", "at0027", "at0028")
     fill(t, "/relationships[at0029]", ACTING_ON_BEHALF, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT)
@@ -935,8 +952,9 @@ def care_team():
 def generic_organisation():
     t = instantiate(ORGANISATION)
     d = "/details[at0001]/items"
-    fill(t, d + "[at0019]", LOCATION, SCHEDULING)
+    fill(t, d + "[at0019]", LOCATION, SCHEDULING, ANNOTATIONS)
     occurrences(t, d + "[%s]" % SCHEDULING.archetype_id, 0, 1)
+    occurrences(t, d + "[%s]" % ANNOTATIONS.archetype_id, 0, 1)
     room = d + "[%s]/items" % LOCATION.archetype_id
     fill(t, room + "[at0010]", LOCATION)
     fill(t, room + "[at0026]", SCHEDULING)
@@ -951,7 +969,8 @@ def generic_organisation():
 
 def generic_group():
     t = instantiate(GROUP)
-    drop(t, "/details[at0001]/items[at0017]")
+    fill(t, "/details[at0001]/items[at0017]", ANNOTATIONS)
+    occurrences(t, "/details[at0001]/items[%s]" % ANNOTATIONS.archetype_id, 0, 1)
     _fill_electronic(t, "at0021", "at0022", "at0023", "at0024")
     existence(t, "/", "relationships", 0, 0)
     return t
@@ -991,7 +1010,7 @@ TEMPLATES = [
         "keywords": ["role", "function", "capability", "permission"],
     }),
     ("AGENT-generic-agent.v1", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", generic_agent, {
-        "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts, how it can be planned and the parties it acts for.",
+        "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts, how it can be planned, annotations and the parties it acts for.",
         "use": "Use for an application, a device or a service that acts in its own name. A device that is planned, such as one booked for an examination, records that in its scheduling cluster, with the code of the location it stands in. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
         "misuse": "Not for a person who uses an application or a device.",
         "keywords": ["agent", "software", "application", "device", "service"],
@@ -1003,13 +1022,13 @@ TEMPLATES = [
         "keywords": ["care team", "team", "group"],
     }),
     ("ORGANISATION-generic.v1", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", generic_organisation, {
-        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
+        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, annotations, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
         "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
         "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use GROUP-CareTeam.v1 or GROUP-generic.v1.",
         "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
     }),
     ("GROUP-generic.v1", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", generic_group, {
-        "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, and its electronic contacts.",
+        "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.",
         "use": "Use for a household, a patient cohort, a team that is not a care team, or a group of devices. The group holds no relationships: members record a membership of the group, and patients a care relationship to it, in their own parties.",
         "misuse": "Not for an organisation or a department with a legal or administrative standing: use ORGANISATION-generic.v1. Not for a care team: use GROUP-CareTeam.v1.",
         "keywords": ["group", "household", "cohort", "team"],

@@ -12,10 +12,11 @@ import (
 )
 
 const (
-	insuranceCluster  = "openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1"
-	documentCluster   = "openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1"
-	locationCluster   = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
-	schedulingCluster = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+	insuranceCluster   = "openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1"
+	documentCluster    = "openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1"
+	locationCluster    = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
+	schedulingCluster  = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+	annotationsCluster = "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1"
 )
 
 // holds reports whether v holds, at any depth, a node whose
@@ -66,6 +67,9 @@ func TestGeneratedPartiesHoldTheNewNodes(t *testing.T) {
 		{template: reference.OrganisationTemplateID, path: []string{locationCluster, locationCluster, schedulingCluster}},
 		{template: reference.OrganisationTemplateID, path: []string{schedulingCluster}},
 		{template: reference.AgentTemplateID, path: []string{schedulingCluster}},
+		{template: reference.OrganisationTemplateID, path: []string{annotationsCluster}},
+		{template: reference.AgentTemplateID, path: []string{annotationsCluster}},
+		{template: reference.GroupTemplateID, path: []string{annotationsCluster}},
 	}
 	for _, tc := range tests {
 		name := tc.template + " " + strings.Join(tc.path, " > ")

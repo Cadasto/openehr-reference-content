@@ -1,0 +1,56 @@
+archetype (adl_version=1.4; uid=ae64602d-8ebf-429d-93a6-128af162e751)
+	openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1
+
+concept
+	[at0000]	-- Annotations
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"openehr-reference-content">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record short annotations about a party, each under a key that a deployment chooses, such as a code another system uses for the party or a note for planning.">
+			use = <"Use in the details of an organisation, an agent or a group, one cluster for the party, with one Annotation element for each key. The element's name is the key: keep each key's meaning in the deployment's documentation. Settings for how a party is displayed, such as a colour, may instead be kept as item tags, where the service supports them.">
+			keywords = <"annotation", "note", "label", "key", "extension">
+			misuse = <"Not for an identifying value, such as a person's name or a national number: it would escape the masking a service applies to identifying elements. Not for anything another archetype or node holds, such as an identifier, an address or a scheduling detail. Not for clinical content.">
+			copyright = <"© openehr-reference-content contributors">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"FHIR R4 (4.0.1) has no core element for such values: it records them as extensions (https://hl7.org/fhir/R4/extensibility.html).">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Annotations
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..*} matches {	-- Annotation
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Annotations">
+					description = <"Short annotations about a party, each kept under a key that a deployment chooses.">
+				>
+				["at0001"] = <
+					text = <"Annotation">
+					description = <"One annotation: its name is its key, its value the annotation.">
+					comment = <"The ELEMENT's name is the key, and a deployment chooses its keys; a query names one as items[at0001, 'key']. FHIR R4 has no core element for such values: it records them as extensions.">
+				>
+			>
+		>
+	>

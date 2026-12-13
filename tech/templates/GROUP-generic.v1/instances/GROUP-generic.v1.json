@@ -266,6 +266,36 @@
           "_type": "DV_TEXT",
           "value": "Characteristic"
         }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Annotation"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Annotation"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Annotations"
+        }
       }
     ],
     "name": {

@@ -123,19 +123,20 @@ func identityOf(t *testing.T, party map[string]any, nodeID string) map[string]an
 func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 	t.Parallel()
 	const (
-		patient      = reference.PatientTemplateID
-		provider     = reference.CareProviderTemplateID
-		role         = reference.RoleTemplateID
-		agent        = reference.AgentTemplateID
-		careTeam     = reference.CareTeamTemplateID
-		org          = reference.OrganisationTemplateID
-		group        = reference.GroupTemplateID
-		careRel      = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1"
-		assignRel    = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1"
-		memberRel    = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1"
-		partOfRel    = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1"
-		locationID   = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
-		schedulingID = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+		patient       = reference.PatientTemplateID
+		provider      = reference.CareProviderTemplateID
+		role          = reference.RoleTemplateID
+		agent         = reference.AgentTemplateID
+		careTeam      = reference.CareTeamTemplateID
+		org           = reference.OrganisationTemplateID
+		group         = reference.GroupTemplateID
+		careRel       = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1"
+		assignRel     = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1"
+		memberRel     = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1"
+		partOfRel     = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1"
+		locationID    = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
+		schedulingID  = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+		annotationsID = "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1"
 	)
 	compiled := map[string]*templatecompile.Compiled{}
 	for _, id := range []string{patient, provider, role, agent, careTeam, org, group} {
@@ -165,7 +166,7 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 			name: "patient with a cluster its template does not name", template: patient,
 			mutate: func(p map[string]any) {
 				d := p["details"].(map[string]any)
-				d["items"] = append(detailItems(t, p), clusterOf(t, party(agent), "openEHR-EHR-CLUSTER.device.v1"))
+				d["items"] = append(detailItems(t, p), clusterOf(t, party(org), annotationsID))
 			},
 			wantPath: "/details/items", wantCode: "slot_fill",
 		},
@@ -284,6 +285,14 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 			name: "group with a member list", template: group,
 			mutate:   func(p map[string]any) { p["relationships"] = party(provider)["relationships"] },
 			wantPath: "/relationships", wantCode: "prohibited",
+		},
+		{
+			name: "group with two annotations clusters", template: group,
+			mutate: func(p map[string]any) {
+				d := p["details"].(map[string]any)
+				d["items"] = append(detailItems(t, p), clusterOf(t, party(group), annotationsID))
+			},
+			wantPath: "/details/items[" + annotationsID + "]", wantCode: "cardinality",
 		},
 		{
 			name: "group characteristic without a value", template: group,
