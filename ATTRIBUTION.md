@@ -26,10 +26,16 @@ The local archetypes follow the structure of the CKM demographic drafts `openEHR
 The organisation's kinds of name (`openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.v1`, at0021 to at0028) are adapted from `organisation_name.v0`, which takes them from ISO/DTS 27527:2007 Provider Identification.
 CC-BY-SA 3.0 lets an adaptation be licensed under a later version of the licence, as these archetypes are.
 
-## HL7 FHIR R4 value sets
+## HL7 FHIR R4, HL7 v2 and HL7 v3 code systems
 
-The coded lists mirror value sets of HL7 FHIR R4 (4.0.1), <https://hl7.org/fhir/R4/>: AdministrativeGender, NameUse, AddressUse, ContactPointUse, marital-status (HL7 v3 MaritalStatus), DeviceNameType, FHIRDeviceStatus, CareTeamStatus, care-team-category, organization-type and GroupType.
+The coded lists mirror value sets of HL7 FHIR R4 (4.0.1), <https://hl7.org/fhir/R4/>: AdministrativeGender, NameUse, AddressUse, ContactPointUse, marital-status (HL7 v3 MaritalStatus), DeviceNameType, FHIRDeviceStatus, CareTeamStatus, care-team-category, organization-type, GroupType, LocationType (location-physical-type) and LocationStatus, and the HL7 code system name-assembly-order, <https://terminology.hl7.org/>.
+Their codes are bound in the archetypes' `term_bindings`, as are the HL7 v2 table 0203 identifier types of a passport (PPN) and a driving licence (DL); [`docs/design/demographic-model.md`](docs/design/demographic-model.md) lists each terminology id with its canonical URL.
+Elements name the FHIR R4 extensions they correspond to, such as patient-nationality, patient-religion, the HumanName extensions and the ADXP extensions on Address.line, and copy no content from them.
 FHIR® is a registered trademark of Health Level Seven International.
+
+## ISO 3166-1
+
+A person's nationality names ISO 3166-1 alpha-2 country codes, under openEHR's terminology id `ISO_3166-1`, as the code system to prefer; the archetypes hold no country codes.
 
 ## LOINC
 

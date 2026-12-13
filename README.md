@@ -30,15 +30,15 @@ Compile a document with the openEHR SDK of your choice, for example [openehr-sdk
 |---|---|---|
 | `generic_ehr_status.v1` | EHR_STATUS | The archetype id a CDR gives an EHR_STATUS by default, `openEHR-EHR-EHR_STATUS.generic.v1`, with an ITEM_TREE as other details, plain or defined by an archetype |
 | `generic_folder.v1` | FOLDER | The default `openEHR-EHR-FOLDER.generic.v1`, with an ITEM_TREE as details, plain or defined by an archetype, and any sub-folders and items |
-| `PERSON-Patient.v1` | PERSON | A patient, as one party: identifiers (at least one, such as the patient number), names, a pseudonym, date of birth, gender, death, marital status, addresses, telecom, languages, contact persons; care relationships and role assignments. Every element can be stored masked |
-| `PERSON-CareProvider.v1` | PERSON | A care provider: names, identifiers, qualifications, contacts, languages; memberships and role assignments |
+| `PERSON-Patient.v1` | PERSON | A patient, as one party: identifiers (at least one, such as the patient number), names with their national parts, a pseudonym, date of birth, gender, death, marital status, nationality, religion or belief, addresses with street and house number, telecom, languages, contact persons, health insurance, identity documents; care relationships and role assignments. Every element can be stored masked |
+| `PERSON-CareProvider.v1` | PERSON | A care provider: names, identifiers, qualifications, contacts, languages; memberships, with specialty and a preferred one, and role assignments |
 | `ROLE-generic-role.v1` | ROLE | A function actors perform, with its capabilities |
-| `AGENT-generic-agent.v1` | AGENT | A software application, a device or a service, with the parties it acts for |
+| `AGENT-generic-agent.v1` | AGENT | A software application, a device or a service, with how it can be planned, annotations and the parties it acts for |
 | `GROUP-CareTeam.v1` | GROUP | A care team: status, categories, period, reasons |
-| `ORGANISATION-generic.v1` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, contact persons; the organisation it is part of |
-| `GROUP-generic.v1` | GROUP | Any other group, such as a household or a cohort, with the traits its members share |
+| `ORGANISATION-generic.v1` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, contact persons, the places where it provides care, such as rooms and their beds, how it and they can be planned, annotations; the organisation it is part of |
+| `GROUP-generic.v1` | GROUP | Any other group, such as a household or a cohort, with the traits its members share and annotations |
 
-The demographic templates are built on thirteen local archetypes, under [`models/local/archetypes/`](models/local/archetypes/), and five published CKM clusters, under [`models/remote/org.openehr/`](models/remote/org.openehr/).
+The demographic templates are built on sixteen local archetypes, under [`models/local/archetypes/`](models/local/archetypes/), and five published CKM clusters, under [`models/remote/org.openehr/`](models/remote/org.openehr/).
 [`docs/design/demographic-model.md`](docs/design/demographic-model.md) explains their shape: why a patient is one party whose identifying values a service can mask, why each relationship type is an archetype held by its source party, and what each template keeps out.
 [`docs/reference/sources.md`](docs/reference/sources.md) lists what they were built from and checked against.
 
@@ -83,4 +83,4 @@ The generator needs Python 3.9 or later with its standard library only; the Go m
 
 The archetypes and templates are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](LICENSE), the licence of the CKM content they embed.
 The Go and Python code, the Makefile and the CI workflow are [MIT](LICENSE-MIT).
-[`ATTRIBUTION.md`](ATTRIBUTION.md) credits the openEHR CKM, HL7 FHIR and LOINC content they use.
+[`ATTRIBUTION.md`](ATTRIBUTION.md) credits the openEHR CKM, HL7 and LOINC content they use.

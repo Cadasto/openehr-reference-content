@@ -23,6 +23,7 @@ A template id never starts refusing an instance it accepted before: a change tha
 - **Templates:** `PERSON-CareProvider.v1`, `AGENT-generic-agent.v1` and `ORGANISATION-generic.v1` take a membership's specialty and preferred flag; all three still accept every instance they accepted.
 - **Tooling:** the generator lists the code systems a term binding may use, each with its canonical URL, and refuses a binding to any other, or one whose code the bound term's description does not name.
 - **Templates:** every template that embeds a newly bound archetype carries its bindings; none accepts or refuses anything it did not before.
+- **Docs:** the demographic model describes the five clusters and where each goes, the national name and address parts, the bindings with each terminology id's canonical URL, why one human being who is both patient and care provider is two parties, and what is still left out.
 - **Conformance:** a check that each template's generated instance holds the nodes it gained, and a check that the patient refuses a cluster its template does not name.
 
 ## [0.3.1] - 2026-12-09
