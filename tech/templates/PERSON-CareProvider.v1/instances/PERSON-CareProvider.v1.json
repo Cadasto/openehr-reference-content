@@ -767,6 +767,30 @@
               "_type": "DV_TEXT",
               "value": "Comment"
             }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Specialty"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Specialty"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0005",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Preferred"
+            },
+            "value": {
+              "_type": "DV_BOOLEAN",
+              "value": true
+            }
           }
         ],
         "name": {

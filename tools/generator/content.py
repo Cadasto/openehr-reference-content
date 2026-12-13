@@ -651,8 +651,12 @@ def _care_details():
 def _membership_details():
     return [
         E("at0002", "Member role", "The part the member plays in the group or organisation.", [DV("DV_TEXT")],
-          occ=(0, STAR), comment="Coding is preferred, for example with SNOMED CT. Corresponds to FHIR CareTeam.participant.role."),
+          occ=(0, STAR), comment="Coding is preferred, for example with SNOMED CT. Corresponds to FHIR CareTeam.participant.role and PractitionerRole.code."),
         E("at0003", "Comment", "A note about the membership.", [DV("DV_TEXT")]),
+        E("at0004", "Specialty", "A specialty in which the member works in the group or organisation.", [DV("DV_TEXT")],
+          occ=(0, STAR), comment="Coding is preferred. Corresponds to FHIR PractitionerRole.specialty."),
+        E("at0005", "Preferred", "Whether this is the membership whose role is shown and used by default, where the member holds several.",
+          [DV("DV_BOOLEAN")], comment="FHIR R4 has no element for it."),
     ]
 
 

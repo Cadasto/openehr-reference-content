@@ -17,6 +17,7 @@ const (
 	locationCluster    = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
 	schedulingCluster  = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
 	annotationsCluster = "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1"
+	membership         = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1"
 )
 
 // holds reports whether v holds, at any depth, a node whose
@@ -70,6 +71,8 @@ func TestGeneratedPartiesHoldTheNewNodes(t *testing.T) {
 		{template: reference.OrganisationTemplateID, path: []string{annotationsCluster}},
 		{template: reference.AgentTemplateID, path: []string{annotationsCluster}},
 		{template: reference.GroupTemplateID, path: []string{annotationsCluster}},
+		{template: reference.CareProviderTemplateID, path: []string{membership, "at0004"}},
+		{template: reference.CareProviderTemplateID, path: []string{membership, "at0005"}},
 		{template: reference.PatientTemplateID, path: []string{"at0052", "at0072"}},
 		{template: reference.PatientTemplateID, path: []string{"at0052", "at0073"}},
 		{template: reference.PatientTemplateID, path: []string{"at0052", "at0074"}},
