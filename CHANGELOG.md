@@ -12,10 +12,12 @@ A template id never starts refusing an instance it accepted before: a change tha
 - **Archetypes:** `CLUSTER.location.v1`, a place where care takes place, such as a room or a bed, with the places within it (FHIR Location), and `CLUSTER.scheduling.v1`, whether and how a location, a device or a unit can be planned (FHIR Schedule).
 - **Archetypes:** `CLUSTER.annotations.v1`, short annotations about a party, each under a key a deployment chooses, as the element's name.
 - **Archetypes:** `PERSON.generic_person` gains Nationality and Religion or belief in its details, and the national parts of a name (initials, call name, own and partner prefix and family name, and their assembly order, bound to HL7 name-assembly-order), all optional.
+- **Archetypes:** `PERSON.generic_person` and `ORGANISATION.generic_organisation` hold a postal address's street name, house number, house number letter and house number addition beside its address cluster, all optional.
 - **Templates:** `PERSON-Patient.v1` holds health insurance and identity documents in its additional details, and no other cluster there; it still accepts every instance it accepted.
 - **Templates:** `ORGANISATION-generic.v1` holds its locations, each with the locations within it and a bed holding none, and scheduling for itself and each location; `AGENT-generic-agent.v1` holds its scheduling; both still accept every instance they accepted.
 - **Templates:** `ORGANISATION-generic.v1`, `AGENT-generic-agent.v1` and `GROUP-generic.v1` hold one annotations cluster each; the patient holds none; all three still accept every instance they accepted.
 - **Templates:** `PERSON-Patient.v1` holds nationality, religion or belief and the national name parts; `PERSON-CareProvider.v1` holds the name parts and leaves nationality and religion out; both still accept every instance they accepted.
+- **Templates:** `PERSON-Patient.v1`, `PERSON-CareProvider.v1` and `ORGANISATION-generic.v1` hold the street name and house number parts of a postal address; all three still accept every instance they accepted.
 - **Tooling:** the generator lists the code systems a term binding may use, each with its canonical URL, and refuses a binding to any other.
 - **Conformance:** a check that each template's generated instance holds the nodes it gained, and a check that the patient refuses a cluster its template does not name.
 

@@ -254,10 +254,30 @@ definition
 					ADDRESS[at0052] occurrences matches {0..*} matches {	-- Postal address
 						details matches {
 							ITEM_TREE[at0053] occurrences matches {1..1} matches {	-- Postal address details
-								items cardinality matches {1..1; unordered} matches {
+								items cardinality matches {1..*; unordered} matches {
 									allow_archetype CLUSTER[at0054] occurrences matches {1..1} matches {	-- Address
 										include
 											archetype_id/value matches {/openEHR-EHR-CLUSTER\.address(-[a-zA-Z0-9_]+)*\.v1/}
+									}
+									ELEMENT[at0072] occurrences matches {0..1} matches {	-- Street name
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0073] occurrences matches {0..1} matches {	-- House number
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0074] occurrences matches {0..1} matches {	-- House number letter
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0075] occurrences matches {0..1} matches {	-- House number addition
+										value matches {
+											DV_TEXT matches {*}
+										}
 									}
 								}
 							}
@@ -609,6 +629,26 @@ ontology
 				["at0071"] = <
 					text = <"Own name followed by partner name">
 					description = <"The person's own family name, followed by the partner's. HL7 name-assembly-order code NL4.">
+				>
+				["at0072"] = <
+					text = <"Street name">
+					description = <"The name of the street, without the house number.">
+					comment = <"Corresponds to the FHIR iso21090-ADXP-streetName extension on Address.line.">
+				>
+				["at0073"] = <
+					text = <"House number">
+					description = <"The number of the building on the street, without its letter or addition.">
+					comment = <"Corresponds to the FHIR iso21090-ADXP-houseNumber extension on Address.line.">
+				>
+				["at0074"] = <
+					text = <"House number letter">
+					description = <"A letter that follows the house number, such as the A of 12A.">
+					comment = <"Corresponds, with the house number addition, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.">
+				>
+				["at0075"] = <
+					text = <"House number addition">
+					description = <"Further text that follows the house number and its letter, such as a flat or a floor.">
+					comment = <"Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.">
 				>
 			>
 		>

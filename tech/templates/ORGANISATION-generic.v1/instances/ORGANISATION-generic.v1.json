@@ -228,6 +228,54 @@
                   "_type": "DV_TEXT",
                   "value": "Address"
                 }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0043",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Street name"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "Street name"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0044",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "House number"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "House number"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0045",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "House number letter"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "House number letter"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0046",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "House number addition"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "House number addition"
+                }
               }
             ],
             "name": {

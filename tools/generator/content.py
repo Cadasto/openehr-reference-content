@@ -81,10 +81,30 @@ def _contact_use():
     )]
 
 
-def postal_and_electronic_contact(code, description, uses, comment, postal, electronic):
-    """A CONTACT named by its use that holds postal addresses, each a CKM address cluster, and
-    electronic addresses, each a CKM electronic communication cluster. postal and electronic
-    are the codes of the ADDRESS, its ITEM_TREE and its slot."""
+def _address_parts(parts):
+    """The street name and house number of a postal address, beside its CKM address cluster:
+    parts are the codes of Street name, House number, House number letter and House number
+    addition."""
+    street, number, letter, addition = parts
+    return [
+        E(street, "Street name", "The name of the street, without the house number.", [DV("DV_TEXT")],
+          comment="Corresponds to the FHIR iso21090-ADXP-streetName extension on Address.line."),
+        E(number, "House number", "The number of the building on the street, without its letter or addition.",
+          [DV("DV_TEXT")], comment="Corresponds to the FHIR iso21090-ADXP-houseNumber extension on Address.line."),
+        E(letter, "House number letter", "A letter that follows the house number, such as the A of 12A.",
+          [DV("DV_TEXT")],
+          comment="Corresponds, with the house number addition, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line."),
+        E(addition, "House number addition", "Further text that follows the house number and its letter, such as a flat or a floor.",
+          [DV("DV_TEXT")],
+          comment="Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line."),
+    ]
+
+
+def postal_and_electronic_contact(code, description, uses, comment, postal, electronic, parts):
+    """A CONTACT named by its use that holds postal addresses, each a CKM address cluster with
+    the street name and house number beside it, and electronic addresses, each a CKM electronic
+    communication cluster. postal and electronic are the codes of the ADDRESS, its ITEM_TREE and
+    its slot; parts the codes of the street name and house number elements."""
     return C("CONTACT", code, "Contact", description, [
         A("name", uses + [DV("DV_TEXT")]),
         A("addresses", [
@@ -92,7 +112,8 @@ def postal_and_electronic_contact(code, description, uses, comment, postal, elec
                 A("details", [C("ITEM_TREE", postal[1], "Postal address details",
                                 "The structure that holds the address.", [
                     ITEMS(SLOT("CLUSTER", postal[2], "Address", "The address.",
-                               [CKM_SLOT("address")], occ=(1, 1)), card=(1, 1, False, False))])])],
+                               [CKM_SLOT("address")], occ=(1, 1)), *_address_parts(parts),
+                          card=(1, STAR, False, False))])])],
               occ=(0, STAR)),
             C("ADDRESS", electronic[0], "Electronic communication",
               "An electronic address, such as a telephone number or an email address.", [
@@ -279,7 +300,8 @@ def _person():
             "at0046", "A group of addresses at which the person can be reached for one purpose, with the period in which they are valid.",
             _contact_use(),
             "The name of the CONTACT is its purpose. The codes match FHIR AddressUse and ContactPointUse; the CONTACT's time_validity is the period of use.",
-            ("at0052", "at0053", "at0054"), ("at0055", "at0056", "at0057"))],
+            ("at0052", "at0053", "at0054"), ("at0055", "at0056", "at0057"),
+            ("at0072", "at0073", "at0074", "at0075"))],
           existence=(0, 1)),
         A("relationships", [SLOT("PARTY_RELATIONSHIP", "at0058", "Relationship",
                                  "A relationship the person holds to another party.",
@@ -519,7 +541,8 @@ def _organisation():
                    ("at0034", "Old", "Addresses that are no longer in use. Corresponds to FHIR use old."),
                    ("at0035", "Billing", "Addresses for invoices and payment. Corresponds to FHIR AddressUse billing."))],
             "The name of the CONTACT is its purpose. The codes match FHIR AddressUse and ContactPointUse, without home, which FHIR does not allow for an organisation; the CONTACT's time_validity is the period of use. Corresponds to FHIR Organization.address and Organization.telecom.",
-            ("at0036", "at0037", "at0038"), ("at0039", "at0040", "at0041"))],
+            ("at0036", "at0037", "at0038"), ("at0039", "at0040", "at0041"),
+            ("at0043", "at0044", "at0045", "at0046"))],
           existence=(0, 1)),
         A("relationships", [SLOT("PARTY_RELATIONSHIP", "at0042", "Relationship",
                                  "A relationship the organisation holds to another party, such as the organisation it is part of.",
