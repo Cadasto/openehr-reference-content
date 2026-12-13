@@ -2,7 +2,7 @@
 
 package conformance_test
 
-// The generic EHR_STATUS and FOLDER templates accept an ITEM_TREE as the one
+// The EHR_STATUS and FOLDER templates accept an ITEM_TREE as the one
 // attribute they constrain, plain or archetyped, and no other item structure.
 
 import (
@@ -16,9 +16,9 @@ import (
 	"github.com/cadasto/openehr-sdk-go/openehr/validation"
 )
 
-// genericTemplates are the two templates, each with the attribute it
+// itemTreeTemplates are the two templates, each with the attribute it
 // constrains.
-var genericTemplates = []struct{ id, attr string }{
+var itemTreeTemplates = []struct{ id, attr string }{
 	{reference.EHRStatusTemplateID, "other_details"},
 	{reference.FolderTemplateID, "details"},
 }
@@ -66,7 +66,7 @@ var (
 	byType     = []string{"alternative_mismatch", "rm_type_mismatch"}
 )
 
-func TestGenericTemplatesAcceptOnlyAnItemTree(t *testing.T) {
+func TestItemTreeTemplatesAcceptOnlyAnItemTree(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name      string
@@ -86,7 +86,7 @@ func TestGenericTemplatesAcceptOnlyAnItemTree(t *testing.T) {
 		{name: "plain ITEM_TABLE", rmType: "ITEM_TABLE", nodeID: "at0001", refusedBy: byType},
 		{name: "archetyped ITEM_TABLE", rmType: "ITEM_TABLE", nodeID: "openEHR-EHR-ITEM_TABLE.example.v1", refusedBy: byType},
 	}
-	for _, tmpl := range genericTemplates {
+	for _, tmpl := range itemTreeTemplates {
 		c := mustTemplate(t, tmpl.id)
 		for _, tc := range tests {
 			t.Run(tmpl.id+"/"+tc.name, func(t *testing.T) {
@@ -118,12 +118,12 @@ func TestGenericTemplatesAcceptOnlyAnItemTree(t *testing.T) {
 	}
 }
 
-// TestGenericTemplatesRequiredInstanceLeavesDetailsOut holds the attribute
+// TestItemTreeTemplatesRequiredInstanceLeavesDetailsOut holds the attribute
 // optional: an instance generated with only its required parts leaves it
 // out.
-func TestGenericTemplatesRequiredInstanceLeavesDetailsOut(t *testing.T) {
+func TestItemTreeTemplatesRequiredInstanceLeavesDetailsOut(t *testing.T) {
 	t.Parallel()
-	for _, tmpl := range genericTemplates {
+	for _, tmpl := range itemTreeTemplates {
 		doc := generatedJSON(t, mustTemplate(t, tmpl.id), instance.Required)
 		if v, ok := doc[tmpl.attr]; ok {
 			t.Errorf("Generate(%s, Required) holds %s = %v, want it left out", tmpl.id, tmpl.attr, v)

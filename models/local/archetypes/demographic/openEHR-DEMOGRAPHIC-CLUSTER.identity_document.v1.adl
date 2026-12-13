@@ -8,9 +8,11 @@ language
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +20,13 @@ description
 			use = <"Use in the details of a patient's party, one cluster for each document. Where a service must establish a patient's identity from a document before it provides care, the verifier and the verified time record that it did.">
 			keywords = <"identity document", "passport", "identity card", "driving licence", "residence permit", "identification">
 			misuse = <"Not for an image or a scan of the document: record its data only. Not for the person's other identifiers, such as a national person number: record those as the person's identifiers.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"The document types are bound to HL7 v2 table 0203 where it has a code for them (PPN, DL). FHIR R4 has no resource for an identity document: its number corresponds to an identifier of that type, as in the HL7 FHIR R4 (4.0.1) element Patient.identifier (https://hl7.org/fhir/R4/).">
+		["references"] = <"The document types are bound to HL7 v2 table 0203 where it has a code for them (PPN, DL). FHIR R4 has no resource for an identity document: its number corresponds to an identifier of that type, as in the HL7 FHIR R4 (4.0.1) element Patient.identifier (https://hl7.org/fhir/R4/). Inspired by Code24's CLUSTER.person_identifier_wid.v2, whose at-codes it keeps; at0006, its image of the document, is left unused.">
 	>
 
 definition
@@ -92,7 +94,7 @@ definition
 	}
 
 ontology
-	terminologies_available = <"v2-0203">
+	terminologies_available = <"v2-0203", ...>
 	term_definitions = <
 		["en"] = <
 			items = <

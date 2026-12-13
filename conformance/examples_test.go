@@ -34,14 +34,14 @@ func examplePath(id string) string {
 // instance the SDK generates from it under the Medium policy, its default,
 // with example values (generatedJSON), indented by two spaces, with two
 // changes for a reader who copies it. The SDK leaves out an ITEM_TREE a
-// template leaves open, so a generic template's example adds a plain one,
+// template leaves open, so the example of the EHR_STATUS or FOLDER template adds a plain one,
 // named as its node at0001, as the details the template is about. And the
 // example values make an EHR_STATUS neither queryable nor modifiable, so its
 // example sets both to true, as a CDR's default EHR_STATUS has them.
 func example(t *testing.T, id string, c *templatecompile.Compiled) []byte {
 	t.Helper()
 	doc := generatedJSON(t, c, instance.Medium)
-	for _, g := range genericTemplates {
+	for _, g := range itemTreeTemplates {
 		if g.id != id {
 			continue
 		}

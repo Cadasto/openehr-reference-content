@@ -8,7 +8,8 @@ language
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
 	details = <
@@ -18,7 +19,7 @@ description
 			use = <"Use for a folder of an EHR's directory, or of a demographic service's, that needs no structure beyond the Reference Model's.">
 			keywords = <"folder", "directory", "episode", "grouping">
 			misuse = <"Not where a folder's details must follow one structure: fill the slot with that structure's ITEM_TREE archetype in a template, or specialise this archetype. Not where its sub-folders or items have a structure of their own: specialise this archetype or author another.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">

@@ -299,7 +299,9 @@ def _adl_attr(a, ind, terms, out):
 
 
 def _odin_list(values):
-    return ", ".join(_q(v) for v in values)
+    """An ODIN list of strings; a list of one ends with ", ..." so it reads as a list."""
+    values = list(values)
+    return ", ".join(_q(v) for v in values) + (", ..." if len(values) == 1 else "")
 
 
 def write_adl(arch, meta):
@@ -312,8 +314,10 @@ def write_adl(arch, meta):
            "description",
            "\toriginal_author = <",
            '\t\t["name"] = <%s>' % _q(meta["author"]),
+           '\t\t["organisation"] = <%s>' % _q(meta["organisation"]),
            '\t\t["date"] = <%s>' % _q(meta["date"]),
            "\t>",
+           ] + (["\tother_contributors = <%s>" % _odin_list(d["contributors"])] if d.get("contributors") else []) + [
            "\tdetails = <",
            '\t\t["en"] = <',
            "\t\t\tlanguage = <[ISO_639-1::en]>",

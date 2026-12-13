@@ -41,9 +41,10 @@ CKM_CLUSTERS = {
 }
 
 META = {
-    "author": "openehr-reference-content",
+    "author": "Cadasto",
+    "organisation": "Cadasto",
     "date": "2026-11-19",
-    "copyright": "© openehr-reference-content contributors",
+    "copyright": "© Cadasto",
     "licence": "This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.",
     "lifecycle_state": "in_development",
     "opt_lifecycle_state": "Initial",

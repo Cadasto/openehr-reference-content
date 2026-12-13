@@ -8,9 +8,11 @@ language
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +20,13 @@ description
 			use = <"Use in the actor's party, with the actor as source and a ROLE as target, where a service keeps one ROLE per function and records who holds it. The relationship is held by its source party and versioned with it; its time_validity is the period in which it is active. The archetype id is the relationship's type.">
 			keywords = <"role assignment", "role", "function", "practitioner role">
 			misuse = <"Not where each ROLE names its own performer: the ROLE's performer already says who holds it.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource PractitionerRole: its practitioner, code, specialty and period (https://hl7.org/fhir/R4/).">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource PractitionerRole: its practitioner, code, specialty and period (https://hl7.org/fhir/R4/). Inspired by the role relationship of Code24's demographic model.">
 	>
 
 definition

@@ -8,9 +8,11 @@ language
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", "Nictiz, the Netherlands (zibs)">
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +20,13 @@ description
 			use = <"Use in the details of a patient's party, one cluster for each cover. The payer may be an insurer or another payer, such as a public body that pays for a person's care under a payment agreement or by where the person lives: record its identifier and name as the payer's, and the period it pays for as the period of cover. Record the last check of the cover with the payer or a register as the last verified time.">
 			keywords = <"health insurance", "coverage", "insurer", "payer", "policy", "member number">
 			misuse = <"Not for claims or invoices. Not for the payer's own details: they belong to the payer's ORGANISATION party. Not for an image or a scan of an insurance card.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Coverage (https://hl7.org/fhir/R4/). Identifier types from HL7 v2 table 0203.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Coverage (https://hl7.org/fhir/R4/). Identifier types from HL7 v2 table 0203. Inspired by Code24's CLUSTER.person_identifier_insurance.v2, whose at-codes it keeps, and ADDRESS.residence_principle.v2. Aligned with the zibs Payer (Nictiz, https://zibs.nl).">
 	>
 
 definition

@@ -11,31 +11,30 @@ import (
 
 // The template ids of the operational templates the module ships.
 const (
-	// EHRStatusTemplateID is the template id of the generic EHR_STATUS
-	// template.
-	EHRStatusTemplateID = "generic_ehr_status.v1"
-	// FolderTemplateID is the template id of the generic FOLDER template.
-	FolderTemplateID = "generic_folder.v1"
+	// EHRStatusTemplateID is the template id of the EHR_STATUS template.
+	EHRStatusTemplateID = "ehr_status.v1"
+	// FolderTemplateID is the template id of the FOLDER template.
+	FolderTemplateID = "folder.v1"
 	// PatientTemplateID is the template id of the patient template: the one
 	// PERSON that stands for a patient.
-	PatientTemplateID = "PERSON-Patient.v1"
+	PatientTemplateID = "patient.v1"
 	// CareProviderTemplateID is the template id of the care provider
 	// template, a PERSON.
-	CareProviderTemplateID = "PERSON-CareProvider.v1"
+	CareProviderTemplateID = "care_provider.v1"
 	// RoleTemplateID is the template id of the role template.
-	RoleTemplateID = "ROLE-generic-role.v1"
+	RoleTemplateID = "role.v1"
 	// AgentTemplateID is the template id of the agent template: a software
 	// application, a device or a service.
-	AgentTemplateID = "AGENT-generic-agent.v1"
+	AgentTemplateID = "agent.v1"
 	// CareTeamTemplateID is the template id of the care team template, a
 	// GROUP.
-	CareTeamTemplateID = "GROUP-CareTeam.v1"
+	CareTeamTemplateID = "care_team.v1"
 	// OrganisationTemplateID is the template id of the organisation
 	// template.
-	OrganisationTemplateID = "ORGANISATION-generic.v1"
+	OrganisationTemplateID = "organisation.v1"
 	// GroupTemplateID is the template id of the template of a group other
 	// than a care team.
-	GroupTemplateID = "GROUP-generic.v1"
+	GroupTemplateID = "group.v1"
 )
 
 // templates holds tech/templates/{template-id}/opt/{template-id}.opt for

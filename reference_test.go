@@ -23,15 +23,15 @@ var shipped = []struct {
 	constant string
 	sha256   string
 }{
-	{reference.AgentTemplateID, "da09e48dfbe255b489858aec03a12968f0deefba394d3167411e3ef7055271e5"},
-	{reference.CareTeamTemplateID, "3f92b7b8120c4688633db174da7fed2ce63b126d65f52c575a20c3101b7b1861"},
-	{reference.GroupTemplateID, "944765c3859d77cd4d5e104dee2012caaf7b1fb64c0c68efc51ea2cd13bf3a61"},
-	{reference.OrganisationTemplateID, "d59880738d0eb83a8a693bbd752dc3c90f7ec9b056a26f1a2df5fb92bfa0ebe7"},
-	{reference.CareProviderTemplateID, "5705f5d589c6f2e48364627a567857e4257b03e5a17ddf2c8c523f5e4f96996c"},
-	{reference.PatientTemplateID, "174864002fe3fd9bba702934b309f1c341fdd2ef087e957053c1f9cc4174934a"},
-	{reference.RoleTemplateID, "6f3008d019d2d3963aefd73a8135ee85e9ed2ad8b78f03ee6246869eb77aa41a"},
-	{reference.EHRStatusTemplateID, "4bbcaa6944a382424bf87df07b67f7ad509328e098decc42ca79b252d52e0ccb"},
-	{reference.FolderTemplateID, "ff87664de7c39ec07a62e5536aa32d28c35a85f748630d9af303fbfdc21d5839"},
+	{reference.AgentTemplateID, "bf1beb23430d966f9c418d34d7b90b32abb5e1a22a337607bc314291e5bb3736"},
+	{reference.CareTeamTemplateID, "74f62b5ac38b7cf445ef1b59abee36e7e39ae7c5eeabb525e6a51c9440d7ab76"},
+	{reference.GroupTemplateID, "a62d5ad986664aabc19a946c7fd097aa282c7f8a321413e445ff779a21467061"},
+	{reference.OrganisationTemplateID, "0c7d679aa6ea312822bb77f632a499b21c96d90977bc8ec0a6477f36f50cf006"},
+	{reference.CareProviderTemplateID, "d8ffac7c60c0a36bacf98053a00a26262a754abf529c512283aae7eedbabea1c"},
+	{reference.PatientTemplateID, "899e3034c04f793234f5bd604d642b922321463bb6bbc00708e35e933f40c597"},
+	{reference.RoleTemplateID, "91fd311799e742c4d85331d3d6757d2fa1040b82b9e43b90af22886ead5f3ea8"},
+	{reference.EHRStatusTemplateID, "3246cabe93565efe40f4845d1f33f4510c2284c913cb6a0c16a157062799f330"},
+	{reference.FolderTemplateID, "7e66c5a1dc789ee30a109b7839e0c47cdc7d5513591cd182e03411ed8a0ce6f6"},
 }
 
 // TestTemplateIDsListEveryFolder holds TemplateIDs to the constants and to
@@ -105,7 +105,7 @@ func TestOPTIsTheFileInANewSlice(t *testing.T) {
 
 func TestOPTRefusesAnIDItDoesNotShip(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{"", "PERSON-Patient.v1.opt", "person-patient.v1", "PERSON-Patient.v2", "../PERSON-Patient.v1", "*"} {
+	for _, id := range []string{"", "patient.v1.opt", "Patient.v1", "patient.v2", "../patient.v1", "*"} {
 		if b, ok := reference.OPT(id); ok || b != nil {
 			t.Errorf("OPT(%q) = %d bytes, %t, want nil, false", id, len(b), ok)
 		}
@@ -154,15 +154,15 @@ func ExampleTemplateIDs() {
 		fmt.Println(id)
 	}
 	// Output:
-	// AGENT-generic-agent.v1
-	// GROUP-CareTeam.v1
-	// GROUP-generic.v1
-	// ORGANISATION-generic.v1
-	// PERSON-CareProvider.v1
-	// PERSON-Patient.v1
-	// ROLE-generic-role.v1
-	// generic_ehr_status.v1
-	// generic_folder.v1
+	// agent.v1
+	// care_provider.v1
+	// care_team.v1
+	// ehr_status.v1
+	// folder.v1
+	// group.v1
+	// organisation.v1
+	// patient.v1
+	// role.v1
 }
 
 // A template's document, for upload to a server.

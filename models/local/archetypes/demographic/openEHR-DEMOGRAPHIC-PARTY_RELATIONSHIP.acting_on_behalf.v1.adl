@@ -8,7 +8,8 @@ language
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
 	details = <
@@ -18,7 +19,7 @@ description
 			use = <"Use in the acting party, with the actor as source: a software agent and the organisation that operates it, a representative and the person represented. The relationship is held by its source party and versioned with it; its time_validity is the period in which it is active. The archetype id is the relationship's type.">
 			keywords = <"acting on behalf", "agent", "owner", "representative", "mandate", "guardian">
 			misuse = <"Not for membership of a group or an organisation: use a membership.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
