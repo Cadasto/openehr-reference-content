@@ -7,6 +7,31 @@ from aom import (A, ITEMS, C, CODED, DV, E, SLOT, CKM_SLOT, PARTY_REF, STAR, Arc
 REL = r"openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP\.%s(-[a-zA-Z0-9_]+)*\.v1"
 ANY_CLUSTER = r".*"
 
+
+def LOCAL_SLOT(name):
+    """The include pattern of a slot for one of this repository's demographic clusters."""
+    return r"openEHR-DEMOGRAPHIC-CLUSTER\.%s(-[a-zA-Z0-9_]+)*\.v1" % name
+
+
+# The external code systems the term bindings use: terminology id -> canonical URL. An HL7 code
+# system's terminology id is its own id, the last segment of its canonical URL.
+TERMINOLOGY = {
+    "LOINC": "http://loinc.org",
+    "v2-0203": "http://terminology.hl7.org/CodeSystem/v2-0203",
+    "administrative-gender": "http://hl7.org/fhir/administrative-gender",
+    "name-use": "http://hl7.org/fhir/name-use",
+    "address-use": "http://hl7.org/fhir/address-use",
+    "contact-point-use": "http://hl7.org/fhir/contact-point-use",
+    "organization-type": "http://terminology.hl7.org/CodeSystem/organization-type",
+    "device-nametype": "http://hl7.org/fhir/device-nametype",
+    "device-status": "http://hl7.org/fhir/device-status",
+    "location-physical-type": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+    "location-status": "http://hl7.org/fhir/location-status",
+    "name-assembly-order": "http://terminology.hl7.org/CodeSystem/name-assembly-order",
+    "v3-MaritalStatus": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+}
+
+
 def fhir(what):
     return "the HL7 FHIR R4 (4.0.1) %s (https://hl7.org/fhir/R4/)" % what
 
@@ -17,6 +42,9 @@ CKM_V0 = ("the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person
 
 
 def archetype(archetype_id, uid, build, description, bindings=None):
+    for tid in bindings or {}:
+        if tid not in TERMINOLOGY:
+            raise ValueError("%s binds to %s, which TERMINOLOGY does not list" % (archetype_id, tid))
     begin_terms()
     definition = build()
     return Archetype(archetype_id, definition, end_terms(), uid=uid,
