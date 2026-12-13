@@ -88,13 +88,13 @@ ontology
 				>
 				["at0001"] = <
 					text = <"Coverage identifier">
-					description = <"An identifier of the cover, as the payer or another system knows it.">
+					description = <"Another identifier of the cover, such as a policy or certificate number, or the cover's identifier in another system.">
 					comment = <"Corresponds to FHIR Coverage.identifier.">
 				>
 				["at0002"] = <
 					text = <"Insured member number">
 					description = <"The number under which the payer knows the insured person.">
-					comment = <"Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.subscriberId.">
+					comment = <"Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.identifier of type MB, and also to Coverage.subscriberId where the insured person is the subscriber.">
 				>
 				["at0003"] = <
 					text = <"Insurance type">

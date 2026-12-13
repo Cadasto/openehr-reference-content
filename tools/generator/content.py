@@ -768,11 +768,12 @@ PART_OF = archetype(
 def _health_insurance():
     return C("CLUSTER", "at0000", "Health insurance",
              "Cover for the cost of a person's care by an insurer or another payer.", [ITEMS(
-        E("at0001", "Coverage identifier", "An identifier of the cover, as the payer or another system knows it.",
+        E("at0001", "Coverage identifier",
+          "Another identifier of the cover, such as a policy or certificate number, or the cover's identifier in another system.",
           [DV("DV_IDENTIFIER")], occ=(0, STAR), comment="Corresponds to FHIR Coverage.identifier."),
         E("at0002", "Insured member number", "The number under which the payer knows the insured person.",
           [DV("DV_IDENTIFIER")],
-          comment="Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.subscriberId."),
+          comment="Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.identifier of type MB, and also to Coverage.subscriberId where the insured person is the subscriber."),
         E("at0003", "Insurance type", "The kind of cover, such as basic or supplementary health insurance.",
           [DV("DV_TEXT")], comment="Coding is preferred. Corresponds to FHIR Coverage.type."),
         E("at0004", "Last verified", "When the cover was last checked with the payer or a register.",

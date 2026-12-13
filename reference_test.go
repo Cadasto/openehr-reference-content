@@ -28,7 +28,7 @@ var shipped = []struct {
 	{reference.GroupTemplateID, "944765c3859d77cd4d5e104dee2012caaf7b1fb64c0c68efc51ea2cd13bf3a61"},
 	{reference.OrganisationTemplateID, "d59880738d0eb83a8a693bbd752dc3c90f7ec9b056a26f1a2df5fb92bfa0ebe7"},
 	{reference.CareProviderTemplateID, "5705f5d589c6f2e48364627a567857e4257b03e5a17ddf2c8c523f5e4f96996c"},
-	{reference.PatientTemplateID, "ec21fc248137d13e5b2c96f9cf969f324d2c162bc26e2a4fdc3fba7ce7a5c6a5"},
+	{reference.PatientTemplateID, "174864002fe3fd9bba702934b309f1c341fdd2ef087e957053c1f9cc4174934a"},
 	{reference.RoleTemplateID, "6f3008d019d2d3963aefd73a8135ee85e9ed2ad8b78f03ee6246869eb77aa41a"},
 	{reference.EHRStatusTemplateID, "4bbcaa6944a382424bf87df07b67f7ad509328e098decc42ca79b252d52e0ccb"},
 	{reference.FolderTemplateID, "ff87664de7c39ec07a62e5536aa32d28c35a85f748630d9af303fbfdc21d5839"},

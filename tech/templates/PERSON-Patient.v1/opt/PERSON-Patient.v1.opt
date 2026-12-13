@@ -3097,13 +3097,13 @@
             </term_definitions>
             <term_definitions code="at0001">
               <items id="text">Coverage identifier</items>
-              <items id="description">An identifier of the cover, as the payer or another system knows it.</items>
+              <items id="description">Another identifier of the cover, such as a policy or certificate number, or the cover's identifier in another system.</items>
               <items id="comment">Corresponds to FHIR Coverage.identifier.</items>
             </term_definitions>
             <term_definitions code="at0002">
               <items id="text">Insured member number</items>
               <items id="description">The number under which the payer knows the insured person.</items>
-              <items id="comment">Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.subscriberId.</items>
+              <items id="comment">Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.identifier of type MB, and also to Coverage.subscriberId where the insured person is the subscriber.</items>
             </term_definitions>
             <term_definitions code="at0003">
               <items id="text">Insurance type</items>
