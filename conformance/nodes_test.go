@@ -70,6 +70,22 @@ func TestGeneratedPartiesHoldTheNewNodes(t *testing.T) {
 		{template: reference.OrganisationTemplateID, path: []string{annotationsCluster}},
 		{template: reference.AgentTemplateID, path: []string{annotationsCluster}},
 		{template: reference.GroupTemplateID, path: []string{annotationsCluster}},
+		{template: reference.PatientTemplateID, path: []string{"at0059"}},
+		{template: reference.PatientTemplateID, path: []string{"at0060"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0061"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0062"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0063"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0064"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0065"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0066"}},
+		{template: reference.PatientTemplateID, path: []string{"at0031", "at0067"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0061"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0062"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0063"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0064"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0065"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0066"}},
+		{template: reference.CareProviderTemplateID, path: []string{"at0031", "at0067"}},
 	}
 	for _, tc := range tests {
 		name := tc.template + " " + strings.Join(tc.path, " > ")

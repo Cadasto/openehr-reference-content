@@ -210,6 +210,32 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 			wantPath: "/target/type", wantCode: "primitive_not_in_list",
 		},
 		{
+			// Nationality and religion are patient facts: the care provider keeps them out.
+			name: "care provider with a nationality", template: provider,
+			mutate: func(p map[string]any) {
+				d := p["details"].(map[string]any)
+				d["items"] = append(detailItems(t, p), detailElement(t, party(patient), "at0059"))
+			},
+			wantPath: "/details/items[at0059]", wantCode: "slot_fill",
+		},
+		{
+			name: "care provider with a religion or belief", template: provider,
+			mutate: func(p map[string]any) {
+				d := p["details"].(map[string]any)
+				d["items"] = append(detailItems(t, p), detailElement(t, party(patient), "at0060"))
+			},
+			wantPath: "/details/items[at0060]", wantCode: "slot_fill",
+		},
+		{
+			name: "name assembly order outside its codes", template: patient,
+			mutate: func(p map[string]any) {
+				name := identityOf(t, p, "at0031")["details"].(map[string]any)
+				code := itemOf(t, name, "at0067")["value"].(map[string]any)["defining_code"].(map[string]any)
+				code["code_string"] = "at0005"
+			},
+			wantPath: "/items[at0067]/value/defining_code", wantCode: "primitive_not_in_list",
+		},
+		{
 			name: "care provider with a care relationship", template: provider,
 			mutate: func(p map[string]any) {
 				p["relationships"] = append(p["relationships"].([]any), relationshipOf(t, party(patient), careRel))

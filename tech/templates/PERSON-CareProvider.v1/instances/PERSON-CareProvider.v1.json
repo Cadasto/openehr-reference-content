@@ -557,6 +557,98 @@
               "upper_included": false,
               "upper_unbounded": true
             }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0061",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Initials"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Initials"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0062",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Call name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Call name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0063",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Own prefix"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Own prefix"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0064",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Own family name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Own family name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0065",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Partner prefix"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Partner prefix"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0066",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Partner family name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Partner family name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0067",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Name assembly order"
+            },
+            "value": {
+              "_type": "DV_CODED_TEXT",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "code_string": "at0068",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "local"
+                }
+              },
+              "value": "Own name"
+            }
           }
         ],
         "name": {

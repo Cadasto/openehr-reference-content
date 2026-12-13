@@ -13,7 +13,7 @@
     <other_details id="Owner">openehr-reference-content</other_details>
     <other_details id="Copyright">© openehr-reference-content contributors</other_details>
     <other_details id="Licence">This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</other_details>
-    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1, openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-DEMOGRAPHIC-PERSON.generic_person.v1, openEHR-EHR-CLUSTER.address.v1, openEHR-EHR-CLUSTER.electronic_communication.v1, openEHR-EHR-CLUSTER.person.v1, openEHR-EHR-CLUSTER.structured_name.v1. Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/).</other_details>
+    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1, openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1, openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1, openEHR-DEMOGRAPHIC-PERSON.generic_person.v1, openEHR-EHR-CLUSTER.address.v1, openEHR-EHR-CLUSTER.electronic_communication.v1, openEHR-EHR-CLUSTER.person.v1, openEHR-EHR-CLUSTER.structured_name.v1. Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/), and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier.</other_details>
     <details>
       <language>
         <terminology_id>
@@ -21,7 +21,7 @@
         </terminology_id>
         <code_string>en</code_string>
       </language>
-      <purpose>A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth and place of birth; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.</purpose>
+      <purpose>A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.</purpose>
       <keywords>patient</keywords>
       <keywords>person</keywords>
       <keywords>name</keywords>
@@ -3625,6 +3625,72 @@
               </items>
             </term_bindings>
           </children>
+          <children xsi:type="C_COMPLEX_OBJECT">
+            <rm_type_name>ELEMENT</rm_type_name>
+            <occurrences>
+              <lower_included>true</lower_included>
+              <lower_unbounded>false</lower_unbounded>
+              <upper_unbounded>true</upper_unbounded>
+              <lower>0</lower>
+            </occurrences>
+            <node_id>at0059</node_id>
+            <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+              <rm_attribute_name>value</rm_attribute_name>
+              <existence>
+                <lower_included>true</lower_included>
+                <upper_included>true</upper_included>
+                <lower_unbounded>false</lower_unbounded>
+                <upper_unbounded>false</upper_unbounded>
+                <lower>0</lower>
+                <upper>1</upper>
+              </existence>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>DV_TEXT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>1</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id />
+              </children>
+            </attributes>
+          </children>
+          <children xsi:type="C_COMPLEX_OBJECT">
+            <rm_type_name>ELEMENT</rm_type_name>
+            <occurrences>
+              <lower_included>true</lower_included>
+              <lower_unbounded>false</lower_unbounded>
+              <upper_unbounded>true</upper_unbounded>
+              <lower>0</lower>
+            </occurrences>
+            <node_id>at0060</node_id>
+            <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+              <rm_attribute_name>value</rm_attribute_name>
+              <existence>
+                <lower_included>true</lower_included>
+                <upper_included>true</upper_included>
+                <lower_unbounded>false</lower_unbounded>
+                <upper_unbounded>false</upper_unbounded>
+                <lower>0</lower>
+                <upper>1</upper>
+              </existence>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>DV_TEXT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>1</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id />
+              </children>
+            </attributes>
+          </children>
           <cardinality>
             <is_ordered>false</is_ordered>
             <is_unique>false</is_unique>
@@ -4015,6 +4081,281 @@
                       <upper>1</upper>
                     </occurrences>
                     <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0061</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0062</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0063</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0064</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0065</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0066</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <upper_included>true</upper_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>false</upper_unbounded>
+                  <lower>0</lower>
+                  <upper>1</upper>
+                </occurrences>
+                <node_id>at0067</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_CODED_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                    <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                      <rm_attribute_name>defining_code</rm_attribute_name>
+                      <existence>
+                        <lower_included>true</lower_included>
+                        <upper_included>true</upper_included>
+                        <lower_unbounded>false</lower_unbounded>
+                        <upper_unbounded>false</upper_unbounded>
+                        <lower>1</lower>
+                        <upper>1</upper>
+                      </existence>
+                      <children xsi:type="C_CODE_PHRASE">
+                        <rm_type_name>CODE_PHRASE</rm_type_name>
+                        <occurrences>
+                          <lower_included>true</lower_included>
+                          <upper_included>true</upper_included>
+                          <lower_unbounded>false</lower_unbounded>
+                          <upper_unbounded>false</upper_unbounded>
+                          <lower>1</lower>
+                          <upper>1</upper>
+                        </occurrences>
+                        <node_id />
+                        <terminology_id>
+                          <value>local</value>
+                        </terminology_id>
+                        <code_list>at0068</code_list>
+                        <code_list>at0069</code_list>
+                        <code_list>at0070</code_list>
+                        <code_list>at0071</code_list>
+                      </children>
+                    </attributes>
                   </children>
                 </attributes>
               </children>
@@ -6256,5 +6597,100 @@
       <items id="text">Relationship</items>
       <items id="description">A relationship the person holds to another party.</items>
     </term_definitions>
+    <term_definitions code="at0059">
+      <items id="text">Nationality</items>
+      <items id="description">A country of which the person is a national.</items>
+      <items id="comment">Coding with ISO 3166-1 alpha-2 country codes, terminology id ISO_3166-1, is preferred. Corresponds to the FHIR patient-nationality extension, its code.</items>
+    </term_definitions>
+    <term_definitions code="at0060">
+      <items id="text">Religion or belief</items>
+      <items id="description">A religion or a belief the person declares.</items>
+      <items id="comment">Coding is preferred, for example with HL7 v3 ReligiousAffiliation. A religious or philosophical belief is sensitive personal data in many jurisdictions, such as under the GDPR, Art. 9(1). Corresponds to the FHIR patient-religion extension.</items>
+    </term_definitions>
+    <term_definitions code="at0061">
+      <items id="text">Initials</items>
+      <items id="description">The initials of the person's given names.</items>
+      <items id="comment">Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code IN.</items>
+    </term_definitions>
+    <term_definitions code="at0062">
+      <items id="text">Call name</items>
+      <items id="description">The given name by which the person is called, where it differs from the given names.</items>
+      <items id="comment">Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code CL.</items>
+    </term_definitions>
+    <term_definitions code="at0063">
+      <items id="text">Own prefix</items>
+      <items id="description">The prefix of the person's own family name, such as van or de.</items>
+      <items id="comment">Corresponds to the FHIR humanname-own-prefix extension.</items>
+    </term_definitions>
+    <term_definitions code="at0064">
+      <items id="text">Own family name</items>
+      <items id="description">The person's own family name, without its prefix: the name given at birth or by law, not taken from a partner.</items>
+      <items id="comment">Corresponds to the FHIR humanname-own-name extension.</items>
+    </term_definitions>
+    <term_definitions code="at0065">
+      <items id="text">Partner prefix</items>
+      <items id="description">The prefix of the family name of the person's partner, where the person uses that name.</items>
+      <items id="comment">Corresponds to the FHIR humanname-partner-prefix extension.</items>
+    </term_definitions>
+    <term_definitions code="at0066">
+      <items id="text">Partner family name</items>
+      <items id="description">The family name of the person's partner, without its prefix, where the person uses that name.</items>
+      <items id="comment">Corresponds to the FHIR humanname-partner-name extension.</items>
+    </term_definitions>
+    <term_definitions code="at0067">
+      <items id="text">Name assembly order</items>
+      <items id="description">The order in which the person's own family name and the partner's are combined into the family name the person uses.</items>
+      <items id="comment">The codes match the HL7 name-assembly-order code system that the FHIR humanname-assembly-order extension uses.</items>
+    </term_definitions>
+    <term_definitions code="at0068">
+      <items id="text">Own name</items>
+      <items id="description">The person's own family name only. HL7 name-assembly-order code NL1.</items>
+    </term_definitions>
+    <term_definitions code="at0069">
+      <items id="text">Partner name</items>
+      <items id="description">The partner's family name only. HL7 name-assembly-order code NL2.</items>
+    </term_definitions>
+    <term_definitions code="at0070">
+      <items id="text">Partner name followed by maiden name</items>
+      <items id="description">The partner's family name, followed by the person's own. HL7 name-assembly-order code NL3.</items>
+    </term_definitions>
+    <term_definitions code="at0071">
+      <items id="text">Own name followed by partner name</items>
+      <items id="description">The person's own family name, followed by the partner's. HL7 name-assembly-order code NL4.</items>
+    </term_definitions>
+    <term_bindings terminology="name-assembly-order">
+      <items code="at0068">
+        <value>
+          <terminology_id>
+            <value>name-assembly-order</value>
+          </terminology_id>
+          <code_string>NL1</code_string>
+        </value>
+      </items>
+      <items code="at0069">
+        <value>
+          <terminology_id>
+            <value>name-assembly-order</value>
+          </terminology_id>
+          <code_string>NL2</code_string>
+        </value>
+      </items>
+      <items code="at0070">
+        <value>
+          <terminology_id>
+            <value>name-assembly-order</value>
+          </terminology_id>
+          <code_string>NL3</code_string>
+        </value>
+      </items>
+      <items code="at0071">
+        <value>
+          <terminology_id>
+            <value>name-assembly-order</value>
+          </terminology_id>
+          <code_string>NL4</code_string>
+        </value>
+      </items>
+    </term_bindings>
   </definition>
 </template>

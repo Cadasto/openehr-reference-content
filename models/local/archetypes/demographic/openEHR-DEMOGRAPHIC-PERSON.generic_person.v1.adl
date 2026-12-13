@@ -14,7 +14,7 @@ description
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
-			purpose = <"To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender and contacts, and the relationships the person holds to other parties.">
+			purpose = <"To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender, nationality, religion or belief and contacts, and the relationships the person holds to other parties.">
 			use = <"Use for any person a demographic service holds: a patient, a care provider, a contact person. The archetype carries no role: a template selects what a use needs, such as a patient or a care provider. Names are PARTY_IDENTITYs; identifiers issued for the person go in details. A person's relationships to care providers, care teams, organisations and roles are PARTY_RELATIONSHIP archetypes in the relationships slot.">
 			keywords = <"person", "patient", "care provider", "name", "identifier", "date of birth", "gender", "contact", "demographics">
 			misuse = <"Not for clinical observations about the person, such as sex, gender identity, ethnicity or occupation: record those in the health record. Not for an organisation, a group or a device: use ORGANISATION, GROUP or AGENT archetypes.">
@@ -24,7 +24,7 @@ description
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/).">
+		["references"] = <"Structure derived from the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person.v0, PERSON.person-patient.v0, PARTY_IDENTITY.person_name.v0, ROLE.individual_provider.v0, CAPABILITY.individual_credentials.v0). Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resources Patient, Practitioner and RelatedPerson (https://hl7.org/fhir/R4/), and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier.">
 	>
 
 definition
@@ -127,6 +127,16 @@ definition
 						include
 							archetype_id/value matches {/.*/}
 					}
+					ELEMENT[at0059] occurrences matches {0..*} matches {	-- Nationality
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0060] occurrences matches {0..*} matches {	-- Religion or belief
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
 				}
 			}
 		}
@@ -162,6 +172,49 @@ definition
 							ELEMENT[at0042] occurrences matches {0..1} matches {	-- Period of use
 								value matches {
 									DV_INTERVAL<DV_DATE> matches {*}
+								}
+							}
+							ELEMENT[at0061] occurrences matches {0..1} matches {	-- Initials
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0062] occurrences matches {0..1} matches {	-- Call name
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0063] occurrences matches {0..1} matches {	-- Own prefix
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0064] occurrences matches {0..1} matches {	-- Own family name
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0065] occurrences matches {0..1} matches {	-- Partner prefix
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0066] occurrences matches {0..1} matches {	-- Partner family name
+								value matches {
+									DV_TEXT matches {*}
+								}
+							}
+							ELEMENT[at0067] occurrences matches {0..1} matches {	-- Name assembly order
+								value matches {
+									DV_CODED_TEXT matches {
+										defining_code matches {
+											[local::
+											at0068,	-- Own name
+											at0069,	-- Partner name
+											at0070,	-- Partner name followed by maiden name
+											at0071]	-- Own name followed by partner name
+										}
+									}
 								}
 							}
 						}
@@ -240,6 +293,7 @@ definition
 	}
 
 ontology
+	terminologies_available = <"name-assembly-order">
 	term_definitions = <
 		["en"] = <
 			items = <
@@ -495,6 +549,77 @@ ontology
 					text = <"Relationship">
 					description = <"A relationship the person holds to another party.">
 				>
+				["at0059"] = <
+					text = <"Nationality">
+					description = <"A country of which the person is a national.">
+					comment = <"Coding with ISO 3166-1 alpha-2 country codes, terminology id ISO_3166-1, is preferred. Corresponds to the FHIR patient-nationality extension, its code.">
+				>
+				["at0060"] = <
+					text = <"Religion or belief">
+					description = <"A religion or a belief the person declares.">
+					comment = <"Coding is preferred, for example with HL7 v3 ReligiousAffiliation. A religious or philosophical belief is sensitive personal data in many jurisdictions, such as under the GDPR, Art. 9(1). Corresponds to the FHIR patient-religion extension.">
+				>
+				["at0061"] = <
+					text = <"Initials">
+					description = <"The initials of the person's given names.">
+					comment = <"Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code IN.">
+				>
+				["at0062"] = <
+					text = <"Call name">
+					description = <"The given name by which the person is called, where it differs from the given names.">
+					comment = <"Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code CL.">
+				>
+				["at0063"] = <
+					text = <"Own prefix">
+					description = <"The prefix of the person's own family name, such as van or de.">
+					comment = <"Corresponds to the FHIR humanname-own-prefix extension.">
+				>
+				["at0064"] = <
+					text = <"Own family name">
+					description = <"The person's own family name, without its prefix: the name given at birth or by law, not taken from a partner.">
+					comment = <"Corresponds to the FHIR humanname-own-name extension.">
+				>
+				["at0065"] = <
+					text = <"Partner prefix">
+					description = <"The prefix of the family name of the person's partner, where the person uses that name.">
+					comment = <"Corresponds to the FHIR humanname-partner-prefix extension.">
+				>
+				["at0066"] = <
+					text = <"Partner family name">
+					description = <"The family name of the person's partner, without its prefix, where the person uses that name.">
+					comment = <"Corresponds to the FHIR humanname-partner-name extension.">
+				>
+				["at0067"] = <
+					text = <"Name assembly order">
+					description = <"The order in which the person's own family name and the partner's are combined into the family name the person uses.">
+					comment = <"The codes match the HL7 name-assembly-order code system that the FHIR humanname-assembly-order extension uses.">
+				>
+				["at0068"] = <
+					text = <"Own name">
+					description = <"The person's own family name only. HL7 name-assembly-order code NL1.">
+				>
+				["at0069"] = <
+					text = <"Partner name">
+					description = <"The partner's family name only. HL7 name-assembly-order code NL2.">
+				>
+				["at0070"] = <
+					text = <"Partner name followed by maiden name">
+					description = <"The partner's family name, followed by the person's own. HL7 name-assembly-order code NL3.">
+				>
+				["at0071"] = <
+					text = <"Own name followed by partner name">
+					description = <"The person's own family name, followed by the partner's. HL7 name-assembly-order code NL4.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["name-assembly-order"] = <
+			items = <
+				["at0068"] = <[name-assembly-order::NL1]>
+				["at0069"] = <[name-assembly-order::NL2]>
+				["at0070"] = <[name-assembly-order::NL3]>
+				["at0071"] = <[name-assembly-order::NL4]>
 			>
 		>
 	>

@@ -218,7 +218,11 @@ def _person():
                  comment="Record how the contact relates to this person in the cluster's Role element, for example with HL7 v2 table 0131 (C emergency contact, N next of kin). Corresponds to FHIR Patient.contact."),
             SLOT("CLUSTER", "at0030", "Additional details",
                  "Further details about the person that a particular use needs.",
-                 [ANY_CLUSTER], occ=(0, STAR)))])], existence=(0, 1)),
+                 [ANY_CLUSTER], occ=(0, STAR)),
+            E("at0059", "Nationality", "A country of which the person is a national.", [DV("DV_TEXT")], occ=(0, STAR),
+              comment="Coding with ISO 3166-1 alpha-2 country codes, terminology id ISO_3166-1, is preferred. Corresponds to the FHIR patient-nationality extension, its code."),
+            E("at0060", "Religion or belief", "A religion or a belief the person declares.", [DV("DV_TEXT")], occ=(0, STAR),
+              comment="Coding is preferred, for example with HL7 v3 ReligiousAffiliation. A religious or philosophical belief is sensitive personal data in many jurisdictions, such as under the GDPR, Art. 9(1). Corresponds to the FHIR patient-religion extension."))])], existence=(0, 1)),
         A("identities", [
             C("PARTY_IDENTITY", "at0031", "Person name", "A name by which the person is known.", [
                 A("name", [CODED(
@@ -236,7 +240,30 @@ def _person():
                     SLOT("CLUSTER", "at0041", "Structured name", "The name in its parts.",
                          [CKM_SLOT("structured_name")]),
                     E("at0042", "Period of use", "The period in which the name was or is in use.",
-                      [DV("DV_INTERVAL<DV_DATE>")], comment="Corresponds to FHIR HumanName.period."))])])],
+                      [DV("DV_INTERVAL<DV_DATE>")], comment="Corresponds to FHIR HumanName.period."),
+                    E("at0061", "Initials", "The initials of the person's given names.", [DV("DV_TEXT")],
+                      comment="Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code IN."),
+                    E("at0062", "Call name", "The given name by which the person is called, where it differs from the given names.",
+                      [DV("DV_TEXT")],
+                      comment="Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code CL."),
+                    E("at0063", "Own prefix", "The prefix of the person's own family name, such as van or de.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-own-prefix extension."),
+                    E("at0064", "Own family name",
+                      "The person's own family name, without its prefix: the name given at birth or by law, not taken from a partner.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-own-name extension."),
+                    E("at0065", "Partner prefix", "The prefix of the family name of the person's partner, where the person uses that name.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-partner-prefix extension."),
+                    E("at0066", "Partner family name",
+                      "The family name of the person's partner, without its prefix, where the person uses that name.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-partner-name extension."),
+                    E("at0067", "Name assembly order",
+                      "The order in which the person's own family name and the partner's are combined into the family name the person uses.",
+                      [CODED(
+                          ("at0068", "Own name", "The person's own family name only. HL7 name-assembly-order code NL1."),
+                          ("at0069", "Partner name", "The partner's family name only. HL7 name-assembly-order code NL2."),
+                          ("at0070", "Partner name followed by maiden name", "The partner's family name, followed by the person's own. HL7 name-assembly-order code NL3."),
+                          ("at0071", "Own name followed by partner name", "The person's own family name, followed by the partner's. HL7 name-assembly-order code NL4."))],
+                      comment="The codes match the HL7 name-assembly-order code system that the FHIR humanname-assembly-order extension uses."))])])],
               occ=(0, STAR),
               comment="The name of the PARTY_IDENTITY is its purpose: the use of the name. The codes match FHIR NameUse."),
             C("PARTY_IDENTITY", "at0043", "Pseudonym",
@@ -264,12 +291,12 @@ def _person():
 
 
 PERSON = archetype("openEHR-DEMOGRAPHIC-PERSON.generic_person.v1", "bed1d1ae-9a34-44ef-818d-cdea610c0d64", _person, {
-    "purpose": "To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender and contacts, and the relationships the person holds to other parties.",
+    "purpose": "To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender, nationality, religion or belief and contacts, and the relationships the person holds to other parties.",
     "use": "Use for any person a demographic service holds: a patient, a care provider, a contact person. The archetype carries no role: a template selects what a use needs, such as a patient or a care provider. Names are PARTY_IDENTITYs; identifiers issued for the person go in details. A person's relationships to care providers, care teams, organisations and roles are PARTY_RELATIONSHIP archetypes in the relationships slot.",
     "misuse": "Not for clinical observations about the person, such as sex, gender identity, ethnicity or occupation: record those in the health record. Not for an organisation, a group or a device: use ORGANISATION, GROUP or AGENT archetypes.",
     "keywords": ["person", "patient", "care provider", "name", "identifier", "date of birth", "gender", "contact", "demographics"],
-    "references": "Structure derived from %s. Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with %s." % (CKM_V0, fhir("resources Patient, Practitioner and RelatedPerson")),
-})
+    "references": "Structure derived from %s. Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with %s, and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier." % (CKM_V0, fhir("resources Patient, Practitioner and RelatedPerson")),
+}, bindings={"name-assembly-order": {"at0068": "NL1", "at0069": "NL2", "at0070": "NL3", "at0071": "NL4"}})
 
 
 # ---------------------------------------------------------------- ROLE
@@ -912,7 +939,7 @@ def care_provider():
     t = instantiate(PERSON)
     d = "/details[at0001]/items"
     drop(t, d + "[at0009]", d + "[at0010]", d + "[at0011]", d + "[at0022]", d + "[at0023]",
-         d + "[at0029]", d + "[at0030]")
+         d + "[at0029]", d + "[at0030]", d + "[at0059]", d + "[at0060]")
     drop(t, "/identities[at0043]")
     occurrences(t, "/identities[at0031]", 1, STAR)
     _fill_name(t, "/identities[at0031]")
@@ -992,7 +1019,7 @@ TEMPLATES = [
         "keywords": ["folder", "directory", "default"],
     }),
     ("PERSON-Patient.v1", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
-        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth and place of birth; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
+        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
         "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
         "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a PERSON-CareProvider.v1 party as well. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
         "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
