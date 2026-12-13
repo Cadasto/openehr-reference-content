@@ -816,6 +816,451 @@
           "_type": "DV_TEXT",
           "value": "Person"
         }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.location.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Location code"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0007",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0008",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Physical type"
+            },
+            "value": {
+              "_type": "DV_CODED_TEXT",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "code_string": "at0011",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "local"
+                }
+              },
+              "value": "Site"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0003",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Status"
+            },
+            "value": {
+              "_type": "DV_CODED_TEXT",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "code_string": "at0004",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "local"
+                }
+              },
+              "value": "Active"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0002",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Blocked period"
+            },
+            "value": {
+              "_type": "DV_INTERVAL",
+              "lower_included": false,
+              "lower_unbounded": true,
+              "upper_included": false,
+              "upper_unbounded": true
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0025",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Default characteristic"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Default characteristic"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0009",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            }
+          },
+          {
+            "_type": "CLUSTER",
+            "archetype_details": {
+              "_type": "ARCHETYPED",
+              "archetype_id": {
+                "_type": "ARCHETYPE_ID",
+                "value": "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
+              },
+              "rm_version": "1.2.0"
+            },
+            "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.location.v1",
+            "items": [
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0001",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Location code"
+                },
+                "value": {
+                  "_type": "DV_IDENTIFIER",
+                  "id": "ID-0001",
+                  "issuer": "Example issuer"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0007",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Name"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "Name"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0008",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Physical type"
+                },
+                "value": {
+                  "_type": "DV_CODED_TEXT",
+                  "defining_code": {
+                    "_type": "CODE_PHRASE",
+                    "code_string": "at0011",
+                    "terminology_id": {
+                      "_type": "TERMINOLOGY_ID",
+                      "value": "local"
+                    }
+                  },
+                  "value": "Site"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0003",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Status"
+                },
+                "value": {
+                  "_type": "DV_CODED_TEXT",
+                  "defining_code": {
+                    "_type": "CODE_PHRASE",
+                    "code_string": "at0004",
+                    "terminology_id": {
+                      "_type": "TERMINOLOGY_ID",
+                      "value": "local"
+                    }
+                  },
+                  "value": "Active"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0002",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Blocked period"
+                },
+                "value": {
+                  "_type": "DV_INTERVAL",
+                  "lower_included": false,
+                  "lower_unbounded": true,
+                  "upper_included": false,
+                  "upper_unbounded": true
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0025",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Default characteristic"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "Default characteristic"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0009",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Comment"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "Comment"
+                }
+              },
+              {
+                "_type": "CLUSTER",
+                "archetype_details": {
+                  "_type": "ARCHETYPED",
+                  "archetype_id": {
+                    "_type": "ARCHETYPE_ID",
+                    "value": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+                  },
+                  "rm_version": "1.2.0"
+                },
+                "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1",
+                "items": [
+                  {
+                    "_type": "ELEMENT",
+                    "archetype_node_id": "at0001",
+                    "name": {
+                      "_type": "DV_TEXT",
+                      "value": "Plannable"
+                    },
+                    "value": {
+                      "_type": "DV_BOOLEAN",
+                      "value": true
+                    }
+                  },
+                  {
+                    "_type": "ELEMENT",
+                    "archetype_node_id": "at0002",
+                    "name": {
+                      "_type": "DV_TEXT",
+                      "value": "Capacity"
+                    },
+                    "value": {
+                      "_type": "DV_COUNT",
+                      "magnitude": 10
+                    }
+                  },
+                  {
+                    "_type": "ELEMENT",
+                    "archetype_node_id": "at0003",
+                    "name": {
+                      "_type": "DV_TEXT",
+                      "value": "Location"
+                    },
+                    "value": {
+                      "_type": "DV_IDENTIFIER",
+                      "id": "ID-0001",
+                      "issuer": "Example issuer"
+                    }
+                  },
+                  {
+                    "_type": "ELEMENT",
+                    "archetype_node_id": "at0004",
+                    "name": {
+                      "_type": "DV_TEXT",
+                      "value": "Comment"
+                    },
+                    "value": {
+                      "_type": "DV_TEXT",
+                      "value": "Comment"
+                    }
+                  }
+                ],
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Scheduling"
+                }
+              }
+            ],
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Location"
+            }
+          },
+          {
+            "_type": "CLUSTER",
+            "archetype_details": {
+              "_type": "ARCHETYPED",
+              "archetype_id": {
+                "_type": "ARCHETYPE_ID",
+                "value": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+              },
+              "rm_version": "1.2.0"
+            },
+            "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1",
+            "items": [
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0001",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Plannable"
+                },
+                "value": {
+                  "_type": "DV_BOOLEAN",
+                  "value": true
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0002",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Capacity"
+                },
+                "value": {
+                  "_type": "DV_COUNT",
+                  "magnitude": 10
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0003",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Location"
+                },
+                "value": {
+                  "_type": "DV_IDENTIFIER",
+                  "id": "ID-0001",
+                  "issuer": "Example issuer"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0004",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Comment"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "Comment"
+                }
+              }
+            ],
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Scheduling"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Location"
+        }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Plannable"
+            },
+            "value": {
+              "_type": "DV_BOOLEAN",
+              "value": true
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0002",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Capacity"
+            },
+            "value": {
+              "_type": "DV_COUNT",
+              "magnitude": 10
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0003",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Location"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Scheduling"
+        }
       }
     ],
     "name": {

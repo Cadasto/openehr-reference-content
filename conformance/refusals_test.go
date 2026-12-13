@@ -83,6 +83,19 @@ func clusterOf(t *testing.T, party map[string]any, archetypeID string) map[strin
 	return nil
 }
 
+// itemOf is the item of cluster whose archetype_node_id is nodeID.
+func itemOf(t *testing.T, cluster map[string]any, nodeID string) map[string]any {
+	t.Helper()
+	items, _ := cluster["items"].([]any)
+	for _, it := range items {
+		if e := it.(map[string]any); e["archetype_node_id"] == nodeID {
+			return e
+		}
+	}
+	t.Fatalf("generated cluster %v has no item %s", cluster["archetype_node_id"], nodeID)
+	return nil
+}
+
 func relationshipOf(t *testing.T, party map[string]any, archetypeID string) map[string]any {
 	t.Helper()
 	rels, _ := party["relationships"].([]any)
@@ -110,17 +123,19 @@ func identityOf(t *testing.T, party map[string]any, nodeID string) map[string]an
 func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 	t.Parallel()
 	const (
-		patient   = reference.PatientTemplateID
-		provider  = reference.CareProviderTemplateID
-		role      = reference.RoleTemplateID
-		agent     = reference.AgentTemplateID
-		careTeam  = reference.CareTeamTemplateID
-		org       = reference.OrganisationTemplateID
-		group     = reference.GroupTemplateID
-		careRel   = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1"
-		assignRel = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1"
-		memberRel = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1"
-		partOfRel = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1"
+		patient      = reference.PatientTemplateID
+		provider     = reference.CareProviderTemplateID
+		role         = reference.RoleTemplateID
+		agent        = reference.AgentTemplateID
+		careTeam     = reference.CareTeamTemplateID
+		org          = reference.OrganisationTemplateID
+		group        = reference.GroupTemplateID
+		careRel      = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1"
+		assignRel    = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1"
+		memberRel    = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1"
+		partOfRel    = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1"
+		locationID   = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
+		schedulingID = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
 	)
 	compiled := map[string]*templatecompile.Compiled{}
 	for _, id := range []string{patient, provider, role, agent, careTeam, org, group} {
@@ -224,6 +239,32 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 				code["code_string"] = "at0010"
 			},
 			wantPath: "/details/items[at0003]/value/defining_code", wantCode: "primitive_not_in_list",
+		},
+		{
+			// A location nests one level: a bed holds no location.
+			name: "bed holding a location", template: org,
+			mutate: func(p map[string]any) {
+				room := clusterOf(t, p, locationID)
+				bed := itemOf(t, room, locationID)
+				bed["items"] = append(bed["items"].([]any), itemOf(t, clusterOf(t, party(org), locationID), locationID))
+			},
+			wantPath: "/items[" + locationID + "]", wantCode: "slot_fill",
+		},
+		{
+			name: "organisation with two scheduling clusters", template: org,
+			mutate: func(p map[string]any) {
+				d := p["details"].(map[string]any)
+				d["items"] = append(detailItems(t, p), clusterOf(t, party(org), schedulingID))
+			},
+			wantPath: "/details/items[" + schedulingID + "]", wantCode: "cardinality",
+		},
+		{
+			name: "location status outside its codes", template: org,
+			mutate: func(p map[string]any) {
+				code := itemOf(t, clusterOf(t, p, locationID), "at0003")["value"].(map[string]any)["defining_code"].(map[string]any)
+				code["code_string"] = "at0011"
+			},
+			wantPath: "/items[at0003]/value/defining_code", wantCode: "primitive_not_in_list",
 		},
 		{
 			name: "organisation part of a person", template: org,

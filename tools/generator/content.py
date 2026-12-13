@@ -756,9 +756,87 @@ IDENTITY_DOCUMENT = archetype("openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1"
     "references": "The document types are bound to HL7 v2 table 0203 where it has a code for them (PPN, DL). FHIR R4 has no resource for an identity document: its number corresponds to an identifier of that type, as in %s." % fhir("element Patient.identifier"),
 }, bindings={"v2-0203": {"at0010": "PPN", "at0012": "DL"}})
 
+def _scheduling():
+    return C("CLUSTER", "at0000", "Scheduling", "Whether and how a resource can be planned.", [ITEMS(
+        E("at0001", "Plannable", "Whether the resource can be planned.", [DV("DV_BOOLEAN")],
+          comment="Corresponds to FHIR Schedule.active."),
+        E("at0002", "Capacity", "How many appointments or stays the resource takes at one time.", [DV("DV_COUNT")],
+          comment="FHIR R4 Schedule has no element for it."),
+        E("at0003", "Location", "For a device or another resource that is moved about: the code of the location it is in, as that location's code records it.",
+          [DV("DV_IDENTIFIER")], comment="Corresponds to FHIR Device.location."),
+        E("at0004", "Comment", "A note about planning the resource.", [DV("DV_TEXT")],
+          comment="Corresponds to FHIR Schedule.comment."))])
+
+
+SCHEDULING = archetype("openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1", "24f4af2e-09e0-477d-9041-79b1a8390480", _scheduling, {
+    "purpose": "To record whether and how a resource can be planned: a location, a device or a unit of an organisation.",
+    "use": "Use in the details of the party or the location that is the resource, one cluster for it: the resource is what the cluster sits on, as FHIR Schedule.actor names it. A device that stands in a room or at a bed records that location's code.",
+    "misuse": "Not for appointments, slots or opening hours: they belong to a scheduling service. Not for a person's availability.",
+    "keywords": ["scheduling", "planning", "capacity", "resource", "appointment"],
+    "references": "Aligned with %s." % fhir("resources Schedule and Device"),
+})
+
+
+def _location():
+    return C("CLUSTER", "at0000", "Location",
+             "A place where care takes place, such as a ward, a room or a bed.", [ITEMS(
+        E("at0001", "Location code", "A code that identifies the location within the organisation that manages it.",
+          [DV("DV_IDENTIFIER")], comment="Corresponds to FHIR Location.identifier."),
+        E("at0007", "Name", "The name of the location, as people use it.", [DV("DV_TEXT")],
+          comment="Corresponds to FHIR Location.name."),
+        E("at0008", "Physical type", "The kind of place.", [CODED(
+            ("at0011", "Site", "A collection of buildings or other locations, such as a site or a campus. FHIR location-physical-type code si."),
+            ("at0012", "Building", "Any building or structure, which may contain rooms, corridors and wings. FHIR location-physical-type code bu."),
+            ("at0013", "Wing", "A wing within a building, which often contains levels, rooms and corridors. FHIR location-physical-type code wi."),
+            ("at0014", "Ward", "A section of a medical facility that may contain rooms and other kinds of location. FHIR location-physical-type code wa."),
+            ("at0015", "Level", "A level in a building or structure of several levels. FHIR location-physical-type code lvl."),
+            ("at0016", "Corridor", "A corridor within a building, which may connect rooms. FHIR location-physical-type code co."),
+            ("at0017", "Room", "A space allocated as a room, with or without walls and a roof. FHIR location-physical-type code ro."),
+            ("at0018", "Bed", "A space allocated for sleeping or lying on: not the bed or trolley that may be moved about, but the space it occupies. FHIR location-physical-type code bd."),
+            ("at0019", "Vehicle", "A means of transport. FHIR location-physical-type code ve."),
+            ("at0020", "House", "A dwelling, usually where a person or a patient lives. FHIR location-physical-type code ho."),
+            ("at0021", "Cabinet", "A container that stores goods, equipment, medications or other items. FHIR location-physical-type code ca."),
+            ("at0022", "Road", "A named path between two points. FHIR location-physical-type code rd."),
+            ("at0023", "Area", "A defined physical boundary, such as a flood risk zone, a region or a postcode. FHIR location-physical-type code area."),
+            ("at0024", "Jurisdiction", "A wide scope that covers a conceptual domain, such as a nation, a province or state, or a business, not only a physical boundary. FHIR location-physical-type code jdn.")),
+            DV("DV_TEXT")],
+          comment="The codes match the FHIR R4 location-physical-type code system one to one. Corresponds to FHIR Location.physicalType."),
+        E("at0003", "Status", "Whether the location is in use.", [CODED(
+            ("at0004", "Active", "The location is operational. FHIR LocationStatus code active."),
+            ("at0005", "Suspended", "The location is temporarily closed. FHIR LocationStatus code suspended."),
+            ("at0006", "Inactive", "The location is no longer used. FHIR LocationStatus code inactive."))],
+          comment="The codes match FHIR LocationStatus. Corresponds to FHIR Location.status."),
+        E("at0002", "Blocked period", "A period in which the location may not be used, such as for maintenance.",
+          [DV("DV_INTERVAL<DV_DATE>")], occ=(0, STAR),
+          comment="FHIR R4 has no element for it. Whether the location is occupied is not recorded here: it follows from admissions."),
+        E("at0025", "Default characteristic",
+          "A characteristic that a stay in the location has unless stated otherwise, such as a level of care or of security.",
+          [DV("DV_TEXT")], occ=(0, STAR), comment="Coding is preferred. FHIR R4 has no element for it."),
+        E("at0009", "Comment", "A note about the location.", [DV("DV_TEXT")],
+          comment="Corresponds to FHIR Location.description."),
+        SLOT("CLUSTER", "at0010", "Sub-location", "A location within this one, such as a bed in a room.",
+             [LOCAL_SLOT("location")], occ=(0, STAR),
+             comment="Corresponds to FHIR Location.partOf, read from the part."),
+        SLOT("CLUSTER", "at0026", "Scheduling", "Whether and how the location can be planned.",
+             [LOCAL_SLOT("scheduling")]))])
+
+
+LOCATION = archetype("openEHR-DEMOGRAPHIC-CLUSTER.location.v1", "cde57a90-ba97-4db2-854c-21c2ea23c47f", _location, {
+    "purpose": "To record a place where care takes place, such as a ward, a room or a bed: its code, name, kind and status, the periods in which it may not be used, the places within it and how it can be planned.",
+    "use": "Use in the details of the ORGANISATION that manages the place, one cluster for each place. A location holds the places within it as sub-locations, such as a room its beds.",
+    "misuse": "Not for a site, a building or a wing with an identity of its own, such as its own identifiers or contacts: that is an ORGANISATION, linked to the one it belongs to by a part of relationship. Not for a person's address: use an address. Not for whether a place is occupied: that follows from admissions.",
+    "keywords": ["location", "ward", "room", "bed", "facility"],
+    "references": "Aligned with %s. The physical types and statuses are bound to the FHIR code systems location-physical-type and location-status." % fhir("resource Location"),
+}, bindings={
+    "location-physical-type": {"at0011": "si", "at0012": "bu", "at0013": "wi", "at0014": "wa", "at0015": "lvl",
+                               "at0016": "co", "at0017": "ro", "at0018": "bd", "at0019": "ve", "at0020": "ho",
+                               "at0021": "ca", "at0022": "rd", "at0023": "area", "at0024": "jdn"},
+    "location-status": {"at0004": "active", "at0005": "suspended", "at0006": "inactive"},
+})
+
 LOCAL = [EHR_STATUS, FOLDER, PERSON, ROLE, AGENT, CARE_TEAM, ORGANISATION, GROUP,
          CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF,
-         HEALTH_INSURANCE, IDENTITY_DOCUMENT]
+         HEALTH_INSURANCE, IDENTITY_DOCUMENT, SCHEDULING, LOCATION]
 
 
 # ---------------------------------------------------------------- templates
@@ -837,8 +915,10 @@ def generic_role():
 
 def generic_agent():
     t = instantiate(AGENT)
-    drop(t, "/details[at0001]/items[at0017]")
-    fill(t, "/details[at0001]/items[at0016]", CKM["device"])
+    d = "/details[at0001]/items"
+    fill(t, d + "[at0017]", SCHEDULING)
+    occurrences(t, d + "[%s]" % SCHEDULING.archetype_id, 0, 1)
+    fill(t, d + "[at0016]", CKM["device"])
     _fill_electronic(t, "at0025", "at0026", "at0027", "at0028")
     fill(t, "/relationships[at0029]", ACTING_ON_BEHALF, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT)
     return t
@@ -855,7 +935,14 @@ def care_team():
 def generic_organisation():
     t = instantiate(ORGANISATION)
     d = "/details[at0001]/items"
-    drop(t, d + "[at0019]")
+    fill(t, d + "[at0019]", LOCATION, SCHEDULING)
+    occurrences(t, d + "[%s]" % SCHEDULING.archetype_id, 0, 1)
+    room = d + "[%s]/items" % LOCATION.archetype_id
+    fill(t, room + "[at0010]", LOCATION)
+    fill(t, room + "[at0026]", SCHEDULING)
+    bed = room + "[%s]/items" % LOCATION.archetype_id
+    drop(t, bed + "[at0010]")
+    fill(t, bed + "[at0026]", SCHEDULING)
     _fill_contact_person(t, d + "[at0018]")
     _fill_contacts(t, "/contacts[at0031]", ("at0036", "at0037", "at0038"), ("at0039", "at0040", "at0041"))
     fill(t, "/relationships[at0042]", PART_OF, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT)
@@ -904,8 +991,8 @@ TEMPLATES = [
         "keywords": ["role", "function", "capability", "permission"],
     }),
     ("AGENT-generic-agent.v1", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", generic_agent, {
-        "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts and the parties it acts for.",
-        "use": "Use for an application, a device or a service that acts in its own name. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
+        "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts, how it can be planned and the parties it acts for.",
+        "use": "Use for an application, a device or a service that acts in its own name. A device that is planned, such as one booked for an examination, records that in its scheduling cluster, with the code of the location it stands in. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
         "misuse": "Not for a person who uses an application or a device.",
         "keywords": ["agent", "software", "application", "device", "service"],
     }),
@@ -916,8 +1003,8 @@ TEMPLATES = [
         "keywords": ["care team", "team", "group"],
     }),
     ("ORGANISATION-generic.v1", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", generic_organisation, {
-        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
-        "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
+        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
+        "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
         "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use GROUP-CareTeam.v1 or GROUP-generic.v1.",
         "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
     }),
