@@ -1,0 +1,178 @@
+archetype (adl_version=1.4; uid=fc2d354b-e731-414a-ba1b-0e02bb12924c)
+	openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1
+
+concept
+	[at0000]	-- Identity document
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"openehr-reference-content">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record a document that establishes a person's identity, such as a passport, an identity card or a driving licence: its kind, number and validity, a check against a register of lost and stolen documents, and who established the identity from it and when.">
+			use = <"Use in the details of a patient's party, one cluster for each document. Where a service must establish a patient's identity from a document before it provides care, the verifier and the verified time record that it did.">
+			keywords = <"identity document", "passport", "identity card", "driving licence", "residence permit", "identification">
+			misuse = <"Not for an image or a scan of the document: record its data only. Not for the person's other identifiers, such as a national person number: record those as the person's identifiers.">
+			copyright = <"© openehr-reference-content contributors">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"The document types are bound to HL7 v2 table 0203 where it has a code for them (PPN, DL). FHIR R4 has no resource for an identity document: its number corresponds to an identifier of that type, as in the HL7 FHIR R4 (4.0.1) element Patient.identifier (https://hl7.org/fhir/R4/).">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Identity document
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Document identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Document type
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0010,	-- Passport
+							at0011,	-- National identity card
+							at0012,	-- Driving licence
+							at0013,	-- Residence permit
+							at0014]	-- Other
+						}
+					}
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Valid until
+				value matches {
+					DV_DATE matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Register checked at
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {	-- Register check result
+				value matches {
+					DV_CODED_TEXT matches {
+						defining_code matches {
+							[local::
+							at0015,	-- Not reported
+							at0016,	-- Reported lost or stolen
+							at0017]	-- Unknown
+						}
+					}
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0007] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0008] occurrences matches {0..1} matches {	-- Verified by
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0009] occurrences matches {0..1} matches {	-- Verified at
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	terminologies_available = <"v2-0203">
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Identity document">
+					description = <"A document that establishes a person's identity, such as a passport or an identity card, as it was presented and checked.">
+				>
+				["at0001"] = <
+					text = <"Document identifier">
+					description = <"The number of the document.">
+					comment = <"Record the issuing country or authority in issuer, and the document's HL7 v2 table 0203 code, where it has one, in type. FHIR R4 records it as a Patient.identifier of that type.">
+				>
+				["at0002"] = <
+					text = <"Document type">
+					description = <"The kind of document.">
+				>
+				["at0003"] = <
+					text = <"Valid until">
+					description = <"The last date on which the document is valid.">
+				>
+				["at0004"] = <
+					text = <"Register checked at">
+					description = <"When the document was checked against a register of lost and stolen documents.">
+				>
+				["at0005"] = <
+					text = <"Register check result">
+					description = <"What the check against a register of lost and stolen documents found.">
+				>
+				["at0007"] = <
+					text = <"Comment">
+					description = <"A note about the document or its check.">
+				>
+				["at0008"] = <
+					text = <"Verified by">
+					description = <"An identifier of the person who saw the document and established the person's identity from it, such as a care provider's registration number.">
+				>
+				["at0009"] = <
+					text = <"Verified at">
+					description = <"When a member of staff saw the document and established the person's identity from it.">
+				>
+				["at0010"] = <
+					text = <"Passport">
+					description = <"A passport. HL7 v2 table 0203 code PPN.">
+				>
+				["at0011"] = <
+					text = <"National identity card">
+					description = <"An identity card that a state issues to its citizens or residents.">
+				>
+				["at0012"] = <
+					text = <"Driving licence">
+					description = <"A driving licence. HL7 v2 table 0203 code DL.">
+				>
+				["at0013"] = <
+					text = <"Residence permit">
+					description = <"A document that permits a foreign national to reside in a country.">
+				>
+				["at0014"] = <
+					text = <"Other">
+					description = <"Another document that establishes a person's identity.">
+				>
+				["at0015"] = <
+					text = <"Not reported">
+					description = <"The register does not report the document as lost or stolen.">
+				>
+				["at0016"] = <
+					text = <"Reported lost or stolen">
+					description = <"The register reports the document as lost or stolen.">
+				>
+				["at0017"] = <
+					text = <"Unknown">
+					description = <"The register gave no answer about the document.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["v2-0203"] = <
+			items = <
+				["at0010"] = <[v2-0203::PPN]>
+				["at0012"] = <[v2-0203::DL]>
+			>
+		>
+	>

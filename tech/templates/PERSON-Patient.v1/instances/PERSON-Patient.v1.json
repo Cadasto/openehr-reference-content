@@ -1065,6 +1065,270 @@
           "_type": "DV_TEXT",
           "value": "Person"
         }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Coverage identifier"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0002",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Insured member number"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0003",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Insurance type"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Insurance type"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Last verified"
+            },
+            "value": {
+              "_type": "DV_DATE_TIME",
+              "value": "2026-11-19T12:00:00Z"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0005",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Plan"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Plan"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0006",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Period of cover"
+            },
+            "value": {
+              "_type": "DV_INTERVAL",
+              "lower_included": false,
+              "lower_unbounded": true,
+              "upper_included": false,
+              "upper_unbounded": true
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0007",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Payer identifier"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0008",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Payer name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Payer name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0009",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Health insurance"
+        }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Document identifier"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0002",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Document type"
+            },
+            "value": {
+              "_type": "DV_CODED_TEXT",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "code_string": "at0010",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "local"
+                }
+              },
+              "value": "Passport"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0003",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Valid until"
+            },
+            "value": {
+              "_type": "DV_DATE",
+              "value": "2020-01-01"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Register checked at"
+            },
+            "value": {
+              "_type": "DV_DATE_TIME",
+              "value": "2026-11-19T12:00:00Z"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0005",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Register check result"
+            },
+            "value": {
+              "_type": "DV_CODED_TEXT",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "code_string": "at0015",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "local"
+                }
+              },
+              "value": "Not reported"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0007",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0008",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Verified by"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0009",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Verified at"
+            },
+            "value": {
+              "_type": "DV_DATE_TIME",
+              "value": "2026-11-19T12:00:00Z"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Identity document"
+        }
       }
     ],
     "name": {

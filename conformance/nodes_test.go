@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: MIT
+
+package conformance_test
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/cadasto/openehr-sdk-go/openehr/instance"
+
+	reference "github.com/cadasto/openehr-reference-content"
+)
+
+const (
+	insuranceCluster = "openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1"
+	documentCluster  = "openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1"
+)
+
+// holds reports whether v holds, at any depth, a node whose
+// archetype_node_id is ids[0], below it one whose id is ids[1], and so on.
+func holds(v any, ids ...string) bool {
+	if len(ids) == 0 {
+		return true
+	}
+	switch n := v.(type) {
+	case map[string]any:
+		if n["archetype_node_id"] == ids[0] {
+			for k, child := range n {
+				if k != "archetype_node_id" && holds(child, ids[1:]...) {
+					return true
+				}
+			}
+			if len(ids) == 1 {
+				return true
+			}
+		}
+		for _, child := range n {
+			if holds(child, ids...) {
+				return true
+			}
+		}
+	case []any:
+		for _, child := range n {
+			if holds(child, ids...) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// TestGeneratedPartiesHoldTheNewNodes checks that each template admits the
+// nodes it gained: the SDK's Large instance of the template holds each one,
+// at the place the template puts it.
+func TestGeneratedPartiesHoldTheNewNodes(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		template string
+		path     []string
+	}{
+		{template: reference.PatientTemplateID, path: []string{insuranceCluster}},
+		{template: reference.PatientTemplateID, path: []string{documentCluster}},
+	}
+	for _, tc := range tests {
+		name := tc.template + " " + strings.Join(tc.path, " > ")
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			p := generatedJSON(t, mustTemplate(t, tc.template), instance.Large)
+			if !holds(p, tc.path...) {
+				t.Errorf("generated Large %s holds no %s, want it", tc.template, strings.Join(tc.path, " > "))
+			}
+		})
+	}
+}

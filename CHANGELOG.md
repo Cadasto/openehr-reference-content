@@ -6,6 +6,13 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+### Added
+
+- **Archetypes:** `CLUSTER.health_insurance.v1`, a person's cover for the cost of care by an insurer or another payer (FHIR Coverage), and `CLUSTER.identity_document.v1`, a document that establishes a person's identity and its checks, with no image of it.
+- **Templates:** `PERSON-Patient.v1` holds health insurance and identity documents in its additional details, and no other cluster there; it still accepts every instance it accepted.
+- **Tooling:** the generator lists the code systems a term binding may use, each with its canonical URL, and refuses a binding to any other.
+- **Conformance:** a check that each template's generated instance holds the nodes it gained, and a check that the patient refuses a cluster its template does not name.
+
 ## [0.3.1] - 2026-12-09
 
 ### Fixed

@@ -683,8 +683,82 @@ PART_OF = archetype(
         "references": "Derived from the relationship between an organisation and its divisions in the CKM draft openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0. Aligned with %s." % fhir("element Organization.partOf"),
     })
 
+# ---------------------------------------------------------------- CLUSTERs in a party's details
+
+def _health_insurance():
+    return C("CLUSTER", "at0000", "Health insurance",
+             "Cover for the cost of a person's care by an insurer or another payer.", [ITEMS(
+        E("at0001", "Coverage identifier", "An identifier of the cover, as the payer or another system knows it.",
+          [DV("DV_IDENTIFIER")], occ=(0, STAR), comment="Corresponds to FHIR Coverage.identifier."),
+        E("at0002", "Insured member number", "The number under which the payer knows the insured person.",
+          [DV("DV_IDENTIFIER")],
+          comment="Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.subscriberId."),
+        E("at0003", "Insurance type", "The kind of cover, such as basic or supplementary health insurance.",
+          [DV("DV_TEXT")], comment="Coding is preferred. Corresponds to FHIR Coverage.type."),
+        E("at0004", "Last verified", "When the cover was last checked with the payer or a register.",
+          [DV("DV_DATE_TIME")],
+          comment="FHIR R4 Coverage has no element for it; a CoverageEligibilityResponse records such a check."),
+        E("at0005", "Plan", "The plan or policy within the kind of cover, such as a named package.",
+          [DV("DV_TEXT")],
+          comment="Coding is preferred. Corresponds to FHIR Coverage.class of type plan: its value and name."),
+        E("at0006", "Period of cover", "The period in which the cover holds.", [DV("DV_INTERVAL<DV_DATE>")],
+          comment="Whether the cover is current follows from the period. Corresponds to FHIR Coverage.period."),
+        E("at0007", "Payer identifier", "An identifier of the insurer or other payer.", [DV("DV_IDENTIFIER")],
+          comment="Record the scheme, such as a national register of insurers, in type and the register in issuer. A reader finds the payer's ORGANISATION party by the same identifier. Corresponds to FHIR Coverage.payor."),
+        E("at0008", "Payer name", "The name of the insurer or other payer.", [DV("DV_TEXT")],
+          comment="Corresponds to the display of FHIR Coverage.payor."),
+        E("at0009", "Comment", "A note about the cover.", [DV("DV_TEXT")]))])
+
+
+HEALTH_INSURANCE = archetype("openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1", "a7e25375-3f80-4253-8d63-6dad08b2ac50",
+                             _health_insurance, {
+    "purpose": "To record a person's cover for the cost of care: who pays, under which number and plan, and for which period.",
+    "use": "Use in the details of a patient's party, one cluster for each cover. The payer may be an insurer or another payer, such as a public body that pays for a person's care under a payment agreement or by where the person lives: record its identifier and name as the payer's, and the period it pays for as the period of cover. Record the last check of the cover with the payer or a register as the last verified time.",
+    "misuse": "Not for claims or invoices. Not for the payer's own details: they belong to the payer's ORGANISATION party. Not for an image or a scan of an insurance card.",
+    "keywords": ["health insurance", "coverage", "insurer", "payer", "policy", "member number"],
+    "references": "Aligned with %s. Identifier types from HL7 v2 table 0203." % fhir("resource Coverage"),
+})
+
+
+def _identity_document():
+    return C("CLUSTER", "at0000", "Identity document",
+             "A document that establishes a person's identity, such as a passport or an identity card, as it was presented and checked.", [ITEMS(
+        E("at0001", "Document identifier", "The number of the document.", [DV("DV_IDENTIFIER")],
+          comment="Record the issuing country or authority in issuer, and the document's HL7 v2 table 0203 code, where it has one, in type. FHIR R4 records it as a Patient.identifier of that type."),
+        E("at0002", "Document type", "The kind of document.", [CODED(
+            ("at0010", "Passport", "A passport. HL7 v2 table 0203 code PPN."),
+            ("at0011", "National identity card", "An identity card that a state issues to its citizens or residents."),
+            ("at0012", "Driving licence", "A driving licence. HL7 v2 table 0203 code DL."),
+            ("at0013", "Residence permit", "A document that permits a foreign national to reside in a country."),
+            ("at0014", "Other", "Another document that establishes a person's identity.")),
+            DV("DV_TEXT")]),
+        E("at0003", "Valid until", "The last date on which the document is valid.", [DV("DV_DATE")]),
+        E("at0004", "Register checked at", "When the document was checked against a register of lost and stolen documents.",
+          [DV("DV_DATE_TIME")]),
+        E("at0005", "Register check result", "What the check against a register of lost and stolen documents found.", [CODED(
+            ("at0015", "Not reported", "The register does not report the document as lost or stolen."),
+            ("at0016", "Reported lost or stolen", "The register reports the document as lost or stolen."),
+            ("at0017", "Unknown", "The register gave no answer about the document.")),
+            DV("DV_TEXT")]),
+        E("at0007", "Comment", "A note about the document or its check.", [DV("DV_TEXT")]),
+        E("at0008", "Verified by", "An identifier of the person who saw the document and established the person's identity from it, such as a care provider's registration number.",
+          [DV("DV_IDENTIFIER")]),
+        E("at0009", "Verified at", "When a member of staff saw the document and established the person's identity from it.",
+          [DV("DV_DATE_TIME")]))])
+
+
+IDENTITY_DOCUMENT = archetype("openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1", "fc2d354b-e731-414a-ba1b-0e02bb12924c",
+                              _identity_document, {
+    "purpose": "To record a document that establishes a person's identity, such as a passport, an identity card or a driving licence: its kind, number and validity, a check against a register of lost and stolen documents, and who established the identity from it and when.",
+    "use": "Use in the details of a patient's party, one cluster for each document. Where a service must establish a patient's identity from a document before it provides care, the verifier and the verified time record that it did.",
+    "misuse": "Not for an image or a scan of the document: record its data only. Not for the person's other identifiers, such as a national person number: record those as the person's identifiers.",
+    "keywords": ["identity document", "passport", "identity card", "driving licence", "residence permit", "identification"],
+    "references": "The document types are bound to HL7 v2 table 0203 where it has a code for them (PPN, DL). FHIR R4 has no resource for an identity document: its number corresponds to an identifier of that type, as in %s." % fhir("element Patient.identifier"),
+}, bindings={"v2-0203": {"at0010": "PPN", "at0012": "DL"}})
+
 LOCAL = [EHR_STATUS, FOLDER, PERSON, ROLE, AGENT, CARE_TEAM, ORGANISATION, GROUP,
-         CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF]
+         CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF,
+         HEALTH_INSURANCE, IDENTITY_DOCUMENT]
 
 
 # ---------------------------------------------------------------- templates
@@ -729,8 +803,9 @@ def patient():
     d = "/details[at0001]/items"
     existence(t, "/", "details", 1, 1)
     occurrences(t, d + "[at0002]", 1, STAR)
-    drop(t, d + "[at0024]", d + "[at0030]")
+    drop(t, d + "[at0024]")
     fill(t, d + "[at0023]", CKM["address"])
+    fill(t, d + "[at0030]", HEALTH_INSURANCE, IDENTITY_DOCUMENT)
     _fill_contact_person(t, d + "[at0029]")
     _fill_name(t, "/identities[at0031]")
     occurrences(t, "/identities[at0043]", 0, 1)
@@ -811,9 +886,9 @@ TEMPLATES = [
         "keywords": ["folder", "directory", "default"],
     }),
     ("PERSON-Patient.v1", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
-        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth and place of birth; addresses, telecom, languages and contact persons; and the patient's relationships to care providers, care teams, organisations and roles.",
-        "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
-        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a PERSON-CareProvider.v1 party as well. Not for clinical observations about the patient.",
+        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth and place of birth; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
+        "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
+        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a PERSON-CareProvider.v1 party as well. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
         "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
     }),
     ("PERSON-CareProvider.v1", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {

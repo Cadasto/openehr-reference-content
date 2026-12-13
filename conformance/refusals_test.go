@@ -11,11 +11,12 @@ import (
 	"testing"
 	"time"
 
-	reference "github.com/cadasto/openehr-reference-content"
 	"github.com/cadasto/openehr-sdk-go/openehr/instance"
 	"github.com/cadasto/openehr-sdk-go/openehr/serialize/canjson"
 	"github.com/cadasto/openehr-sdk-go/openehr/templatecompile"
 	"github.com/cadasto/openehr-sdk-go/openehr/validation"
+
+	reference "github.com/cadasto/openehr-reference-content"
 )
 
 // Each template makes a promise about the parties it accepts: a patient that
@@ -66,6 +67,19 @@ func detailElement(t *testing.T, party map[string]any, nodeID string) map[string
 		}
 	}
 	t.Fatalf("generated %v has no details item %s", party["_type"], nodeID)
+	return nil
+}
+
+// clusterOf is the details item of party whose archetype_node_id is
+// archetypeID: an archetyped cluster the party's template placed there.
+func clusterOf(t *testing.T, party map[string]any, archetypeID string) map[string]any {
+	t.Helper()
+	for _, it := range detailItems(t, party) {
+		if c := it.(map[string]any); c["archetype_node_id"] == archetypeID {
+			return c
+		}
+	}
+	t.Fatalf("generated %v has no details item %s", party["_type"], archetypeID)
 	return nil
 }
 
@@ -129,6 +143,16 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 				d["items"] = append(detailItems(t, p), detailElement(t, party(provider), "at0024"))
 			},
 			wantPath: "/details/items[at0024]", wantCode: "slot_fill",
+		},
+		{
+			// Additional details admits only the clusters the template names:
+			// any other cluster, such as one that could carry a photo, stays out.
+			name: "patient with a cluster its template does not name", template: patient,
+			mutate: func(p map[string]any) {
+				d := p["details"].(map[string]any)
+				d["items"] = append(detailItems(t, p), clusterOf(t, party(agent), "openEHR-EHR-CLUSTER.device.v1"))
+			},
+			wantPath: "/details/items", wantCode: "slot_fill",
 		},
 		{
 			name: "patient with a membership", template: patient,

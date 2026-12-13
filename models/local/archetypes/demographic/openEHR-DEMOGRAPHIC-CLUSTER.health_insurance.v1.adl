@@ -1,0 +1,135 @@
+archetype (adl_version=1.4; uid=a7e25375-3f80-4253-8d63-6dad08b2ac50)
+	openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1
+
+concept
+	[at0000]	-- Health insurance
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"openehr-reference-content">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record a person's cover for the cost of care: who pays, under which number and plan, and for which period.">
+			use = <"Use in the details of a patient's party, one cluster for each cover. The payer may be an insurer or another payer, such as a public body that pays for a person's care under a payment agreement or by where the person lives: record its identifier and name as the payer's, and the period it pays for as the period of cover. Record the last check of the cover with the payer or a register as the last verified time.">
+			keywords = <"health insurance", "coverage", "insurer", "payer", "policy", "member number">
+			misuse = <"Not for claims or invoices. Not for the payer's own details: they belong to the payer's ORGANISATION party. Not for an image or a scan of an insurance card.">
+			copyright = <"© openehr-reference-content contributors">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Coverage (https://hl7.org/fhir/R4/). Identifier types from HL7 v2 table 0203.">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Health insurance
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..*} matches {	-- Coverage identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Insured member number
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Insurance type
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Last verified
+				value matches {
+					DV_DATE_TIME matches {*}
+				}
+			}
+			ELEMENT[at0005] occurrences matches {0..1} matches {	-- Plan
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0006] occurrences matches {0..1} matches {	-- Period of cover
+				value matches {
+					DV_INTERVAL<DV_DATE> matches {*}
+				}
+			}
+			ELEMENT[at0007] occurrences matches {0..1} matches {	-- Payer identifier
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0008] occurrences matches {0..1} matches {	-- Payer name
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0009] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Health insurance">
+					description = <"Cover for the cost of a person's care by an insurer or another payer.">
+				>
+				["at0001"] = <
+					text = <"Coverage identifier">
+					description = <"An identifier of the cover, as the payer or another system knows it.">
+					comment = <"Corresponds to FHIR Coverage.identifier.">
+				>
+				["at0002"] = <
+					text = <"Insured member number">
+					description = <"The number under which the payer knows the insured person.">
+					comment = <"Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.subscriberId.">
+				>
+				["at0003"] = <
+					text = <"Insurance type">
+					description = <"The kind of cover, such as basic or supplementary health insurance.">
+					comment = <"Coding is preferred. Corresponds to FHIR Coverage.type.">
+				>
+				["at0004"] = <
+					text = <"Last verified">
+					description = <"When the cover was last checked with the payer or a register.">
+					comment = <"FHIR R4 Coverage has no element for it; a CoverageEligibilityResponse records such a check.">
+				>
+				["at0005"] = <
+					text = <"Plan">
+					description = <"The plan or policy within the kind of cover, such as a named package.">
+					comment = <"Coding is preferred. Corresponds to FHIR Coverage.class of type plan: its value and name.">
+				>
+				["at0006"] = <
+					text = <"Period of cover">
+					description = <"The period in which the cover holds.">
+					comment = <"Whether the cover is current follows from the period. Corresponds to FHIR Coverage.period.">
+				>
+				["at0007"] = <
+					text = <"Payer identifier">
+					description = <"An identifier of the insurer or other payer.">
+					comment = <"Record the scheme, such as a national register of insurers, in type and the register in issuer. A reader finds the payer's ORGANISATION party by the same identifier. Corresponds to FHIR Coverage.payor.">
+				>
+				["at0008"] = <
+					text = <"Payer name">
+					description = <"The name of the insurer or other payer.">
+					comment = <"Corresponds to the display of FHIR Coverage.payor.">
+				>
+				["at0009"] = <
+					text = <"Comment">
+					description = <"A note about the cover.">
+				>
+			>
+		>
+	>
