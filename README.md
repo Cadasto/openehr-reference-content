@@ -1,7 +1,7 @@
 # openehr-reference-content
 
 A reference set of openEHR archetypes and operational templates for the classes besides COMPOSITION whose instances name a template: EHR_STATUS and FOLDER, and one template for each party a demographic service holds.
-The templates are OPT 1.4 XML, in English, aligned with HL7 FHIR R4, and built on published openEHR CKM archetypes where CKM has them.
+The archetypes are in English and Dutch; the templates are OPT 1.4 XML, in English, aligned with HL7 FHIR R4, and built on published openEHR CKM archetypes where CKM has them.
 A clinical data repository installs them to create, build and validate these instances.
 
 ## Get the templates

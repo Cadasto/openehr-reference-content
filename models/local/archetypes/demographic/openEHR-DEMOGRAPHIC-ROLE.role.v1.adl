@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Role
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use for a role in a demographic service. A role may be held by one actor, named in its performer, or be shared: a service may keep one ROLE per function and record who holds it as a role assignment relationship from the actor. Capabilities name what the role permits, such as access scopes, and what it requires.">
 			keywords = <"role", "function", "capability", "permission", "practitioner role", "demographics">
 			misuse = <"Not for a person's own qualifications or registrations: record those on the PERSON. Not for the relationship between a patient and a care provider: use a care relationship.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen van een functie die actoren vervullen, zoals zorgverlener, patiënt of beheerder, met de bevoegdheden die zij meebrengt en de periode waarin zij geldt.">
+			use = <"Te gebruiken voor een rol in een demografische dienst. Een rol kan door één actor worden vervuld, die in performer wordt genoemd, of gedeeld zijn: een dienst kan per functie één ROLE bijhouden en vastleggen wie die rol vervult als relatie 'roltoewijzing' vanuit de actor. Bevoegdheden benoemen wat de rol toestaat, zoals toegangsscopes, en wat de rol vereist.">
+			keywords = <"rol", "functie", "bevoegdheid", "autorisatie", "zorgverlenersrol", "demografie">
+			misuse = <"Niet voor de eigen kwalificaties of registraties van een persoon: leg die vast bij de PERSON. Niet voor de relatie tussen een patiënt en een zorgverlener: gebruik daarvoor een zorgrelatie.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -214,6 +231,95 @@ ontology
 				["at0019"] = <
 					text = <"Electronic communication">
 					description = <"The electronic address.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Rol">
+					description = <"Een functie die actoren vervullen, zoals zorgverlener, patiënt of beheerder, met de bevoegdheden die daarbij horen.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de rol.">
+				>
+				["at0002"] = <
+					text = <"Rolcode">
+					description = <"Een code of naam voor de functie.">
+					comment = <"Codering heeft de voorkeur, bijvoorbeeld met de FHIR practitioner-role-codes, een beroep uit SNOMED CT of een lokale code. Komt overeen met FHIR PractitionerRole.code.">
+				>
+				["at0003"] = <
+					text = <"Specialisme">
+					description = <"Een specialisme binnen de functie.">
+					comment = <"Komt overeen met FHIR PractitionerRole.specialty.">
+				>
+				["at0004"] = <
+					text = <"Beschrijving">
+					description = <"Een beschrijving van de functie.">
+				>
+				["at0005"] = <
+					text = <"Identificatie">
+					description = <"Een identificatie van de rol, zoals de code van de rol in een ander systeem.">
+				>
+				["at0006"] = <
+					text = <"Actief">
+					description = <"Of de rol in gebruik is.">
+					comment = <"Komt overeen met FHIR PractitionerRole.active. De geldigheidsperiode is de time_validity van de ROLE.">
+				>
+				["at0007"] = <
+					text = <"Aanvullende details">
+					description = <"Verdere details over de rol die voor een bepaald gebruik nodig zijn.">
+				>
+				["at0008"] = <
+					text = <"Rolnaam">
+					description = <"De naam waaronder de rol bekend is.">
+				>
+				["at0009"] = <
+					text = <"Naamgegevens">
+					description = <"De naam.">
+				>
+				["at0010"] = <
+					text = <"Naam">
+					description = <"De naam van de rol, zoals die wordt weergegeven.">
+				>
+				["at0011"] = <
+					text = <"Bevoegdheid">
+					description = <"Iets wat een actor in de rol mag of kan doen.">
+					comment = <"De naam van de CAPABILITY is de bevoegdheid. De time_validity ervan is de periode waarin de bevoegdheid geldt.">
+				>
+				["at0012"] = <
+					text = <"Bewijs van bevoegdheid">
+					description = <"Wat de bevoegdheid verleent en wat zij vereist.">
+				>
+				["at0013"] = <
+					text = <"Autorisatie">
+					description = <"Een autorisatie die de bevoegdheid verleent, zoals een toegangsscope.">
+					comment = <"Bijvoorbeeld een SMART on openEHR-scope of een lokale autorisatiecode.">
+				>
+				["at0014"] = <
+					text = <"Vereiste kwalificatie">
+					description = <"Een kwalificatie die een actor nodig heeft om de bevoegdheid uit te oefenen.">
+				>
+				["at0015"] = <
+					text = <"Beschrijving">
+					description = <"Een beschrijving van de bevoegdheid.">
+				>
+				["at0016"] = <
+					text = <"Contact">
+					description = <"Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin zij geldig zijn.">
+				>
+				["at0017"] = <
+					text = <"Elektronisch contact">
+					description = <"Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL.">
+				>
+				["at0018"] = <
+					text = <"Gegevens elektronisch contact">
+					description = <"De structuur die het elektronische adres bevat.">
+				>
+				["at0019"] = <
+					text = <"Elektronisch contact">
+					description = <"Het elektronische adres.">
 				>
 			>
 		>

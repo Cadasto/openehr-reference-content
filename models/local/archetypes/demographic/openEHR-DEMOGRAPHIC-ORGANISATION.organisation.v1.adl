@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Organisation
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use for any organisation with a legal or administrative standing that a demographic service holds: a hospital, a practice, a department or a ward, a laboratory, an insurer, a public body. Names are PARTY_IDENTITYs named by their kind; identifiers go in details. A part of an organisation records the organisation it is part of as a part of relationship, so a hierarchy is read from its smallest parts upwards.">
 			keywords = <"organisation", "organization", "healthcare provider", "hospital", "department", "practice", "insurer", "demographics">
 			misuse = <"Not for an informal or functional group of parties, such as a care team or a household: use a GROUP. Not for the location where care takes place, such as a room or a bed. Not for an organisation mentioned in clinical content: use the CKM Organisation cluster in the health record.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen van een organisatie als partij in een demografische dienst: haar identificaties, namen, type, contacten en contactpersonen, en de relaties die zij heeft met andere partijen, zoals de organisatie waarvan zij onderdeel is.">
+			use = <"Te gebruiken voor elke organisatie met een juridische of administratieve status die een demografische dienst bijhoudt: een ziekenhuis, een praktijk, een afdeling of een verpleegafdeling, een laboratorium, een verzekeraar, een overheidsinstantie. Namen zijn PARTY_IDENTITY's die naar hun soort zijn benoemd; identificaties staan in details. Een onderdeel van een organisatie legt de organisatie waarvan het deel uitmaakt vast als relatie 'onderdeel van'. Zo wordt een hiërarchie gelezen vanaf de kleinste onderdelen naar boven.">
+			keywords = <"organisatie", "instelling", "zorgaanbieder", "ziekenhuis", "afdeling", "praktijk", "verzekeraar", "demografie">
+			misuse = <"Niet voor een informele of functionele groep partijen, zoals een zorgteam of een huishouden: gebruik daarvoor een GROUP. Niet voor de locatie waar zorg plaatsvindt, zoals een kamer of een bed. Niet voor een organisatie die in klinische inhoud wordt genoemd: gebruik daarvoor het CKM-cluster Organisation in het dossier.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -388,6 +405,209 @@ ontology
 					text = <"House number addition">
 					description = <"Further text that follows the house number and its letter, such as a flat or a floor.">
 					comment = <"Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Organisatie">
+					description = <"Een organisatie met een juridische of administratieve status, zoals een ziekenhuis, een praktijk, een afdeling van een van beide, een verzekeraar of een overheidsinstantie.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de organisatie, anders dan namen en contacten.">
+				>
+				["at0002"] = <
+					text = <"Identificatie">
+					description = <"Een identificatie die voor de organisatie is uitgegeven, zoals een nummer uit een nationaal zorgaanbiedersregister, een KvK-nummer of een fiscaal nummer.">
+					comment = <"Leg de soort identificatie vast in type (bijvoorbeeld HL7 v2-tabel 0203, code XX, organisatie-identificatie), de instantie tot wier schema zij behoort in issuer, en de organisatie die haar heeft toegekend in assigner. Komt overeen met FHIR Organization.identifier.">
+				>
+				["at0003"] = <
+					text = <"Organisatietype">
+					description = <"Het soort organisatie.">
+					comment = <"De codes komen overeen met die van de FHIR R4-waardelijst organization-type. Komt overeen met FHIR Organization.type.">
+				>
+				["at0004"] = <
+					text = <"Zorgaanbieder">
+					description = <"Een organisatie die zorgdiensten verleent. FHIR organization-type code prov.">
+				>
+				["at0005"] = <
+					text = <"Ziekenhuisafdeling">
+					description = <"Een afdeling of verpleegafdeling binnen een ziekenhuis. FHIR organization-type code dept.">
+				>
+				["at0006"] = <
+					text = <"Organisatorisch team">
+					description = <"Een team van zorgverleners dat binnen een organisatie een specifieke functie vervult. FHIR organization-type code team.">
+				>
+				["at0007"] = <
+					text = <"Overheid">
+					description = <"Een politiek orgaan, zoals een nationale, een regionale of een lokale overheid. FHIR organization-type code govt.">
+				>
+				["at0008"] = <
+					text = <"Verzekeringsmaatschappij">
+					description = <"Een bedrijf dat verzekeringen aanbiedt, mogelijk ook zorgverzekeringen. FHIR organization-type code ins.">
+				>
+				["at0009"] = <
+					text = <"Betaler">
+					description = <"Een organisatie die declaraties verwerkt of zorgaanbieders namens patiënten betaalt. FHIR organization-type code pay.">
+				>
+				["at0010"] = <
+					text = <"Onderwijsinstelling">
+					description = <"Een instelling die voorzieningen voor onderwijs of onderzoek biedt. FHIR organization-type code edu.">
+				>
+				["at0011"] = <
+					text = <"Religieuze instelling">
+					description = <"Een organisatie die deel uitmaakt van een religieuze instelling. FHIR organization-type code reli.">
+				>
+				["at0012"] = <
+					text = <"Sponsor van klinisch onderzoek">
+					description = <"Een farmaceutische sponsor of een sponsor van klinisch onderzoek. FHIR organization-type code crs.">
+				>
+				["at0013"] = <
+					text = <"Gemeenschapsgroep">
+					description = <"Een groep uit de gemeenschap zonder rechtspersoonlijkheid. FHIR organization-type code cg.">
+				>
+				["at0014"] = <
+					text = <"Bedrijf of onderneming buiten de zorg">
+					description = <"Een geregistreerd bedrijf of een geregistreerde onderneming die niet onder een ander type valt. FHIR organization-type code bus.">
+				>
+				["at0015"] = <
+					text = <"Overig">
+					description = <"Een ander soort organisatie. FHIR organization-type code other.">
+				>
+				["at0016"] = <
+					text = <"Actief">
+					description = <"Of de registratie van de organisatie in gebruik is.">
+					comment = <"Komt overeen met FHIR Organization.active.">
+				>
+				["at0017"] = <
+					text = <"Beschrijving">
+					description = <"Een beschrijving van de organisatie en van wat zij doet.">
+				>
+				["at0018"] = <
+					text = <"Contactpersoon">
+					description = <"Een persoon die bij de organisatie kan worden benaderd, bijvoorbeeld voor facturering of voor administratie.">
+					comment = <"Leg het doel van het contact vast in het element Rol van het cluster, bijvoorbeeld met de FHIR contactentity-type-codes (BILL, ADMIN, HR, PAYOR, PATINF, PRESS). Komt overeen met FHIR Organization.contact.">
+				>
+				["at0019"] = <
+					text = <"Aanvullende details">
+					description = <"Verdere details over de organisatie die voor een bepaald gebruik nodig zijn.">
+				>
+				["at0020"] = <
+					text = <"Organisatienaam">
+					description = <"Een naam waaronder de organisatie bekend is.">
+					comment = <"De naam van de PARTY_IDENTITY is de soort naam. De soorten zijn die van het CKM-concept openEHR-DEMOGRAPHIC-PARTY_IDENTITY.organisation_name.v0, ontleend aan ISO/DTS 27527 over de identificatie van zorgaanbieders.">
+				>
+				["at0021"] = <
+					text = <"Ondernemingsnaam">
+					description = <"De volledige naam van de organisatie, meestal gelijk aan haar geregistreerde naam. Komt overeen met FHIR Organization.name.">
+				>
+				["at0022"] = <
+					text = <"Handelsnaam">
+					description = <"Een naam waaronder handel wordt gedreven. Komt overeen met FHIR Organization.alias.">
+				>
+				["at0023"] = <
+					text = <"Lokaal gebruikte naam">
+					description = <"Een naam waaronder de organisatie lokaal bekend is, anders dan haar geregistreerde naam of haar handelsnaam. Komt overeen met FHIR Organization.alias.">
+				>
+				["at0024"] = <
+					text = <"Verkorte naam">
+					description = <"Een korte of afgekorte naam. Komt overeen met FHIR Organization.alias.">
+				>
+				["at0025"] = <
+					text = <"Naam van eenheid/sectie/divisie">
+					description = <"De naam van een eenheid, een sectie of een divisie met een eigen identiteit binnen de organisatie.">
+				>
+				["at0026"] = <
+					text = <"Naam van dienstlocatie">
+					description = <"Een naam waarvan de locatie van een dienst een belangrijk deel uitmaakt, zoals een mobiele eenheid op een genoemde plek.">
+				>
+				["at0027"] = <
+					text = <"Overig">
+					description = <"Een naam die tot geen van de bovenstaande soorten behoort.">
+				>
+				["at0028"] = <
+					text = <"Onbekend">
+					description = <"Een naam van een onbekende soort.">
+				>
+				["at0029"] = <
+					text = <"Naamgegevens">
+					description = <"De naam.">
+				>
+				["at0030"] = <
+					text = <"Naam">
+					description = <"De naam van de organisatie, zoals die wordt weergegeven.">
+				>
+				["at0031"] = <
+					text = <"Contact">
+					description = <"Een groep adressen waarop de organisatie voor één doel bereikbaar is, met de periode waarin zij geldig zijn.">
+					comment = <"De naam van het CONTACT is het doel ervan. De codes komen overeen met FHIR AddressUse en ContactPointUse, zonder home, dat FHIR voor een organisatie niet toestaat. De time_validity van het CONTACT is de gebruiksperiode. Komt overeen met FHIR Organization.address en Organization.telecom.">
+				>
+				["at0032"] = <
+					text = <"Werk">
+					description = <"De adressen waarop de organisatie werkzaam en bereikbaar is. Komt overeen met FHIR use work.">
+				>
+				["at0033"] = <
+					text = <"Tijdelijk">
+					description = <"Adressen die gedurende een beperkte periode in gebruik zijn. Komt overeen met FHIR use temp.">
+				>
+				["at0034"] = <
+					text = <"Oud">
+					description = <"Adressen die niet meer in gebruik zijn. Komt overeen met FHIR use old.">
+				>
+				["at0035"] = <
+					text = <"Facturering">
+					description = <"Adressen voor facturen en betalingen. Komt overeen met FHIR AddressUse billing.">
+				>
+				["at0036"] = <
+					text = <"Postadres">
+					description = <"Een fysiek adres of een postadres.">
+				>
+				["at0037"] = <
+					text = <"Postadresgegevens">
+					description = <"De structuur die het adres bevat.">
+				>
+				["at0038"] = <
+					text = <"Adres">
+					description = <"Het adres.">
+				>
+				["at0039"] = <
+					text = <"Elektronisch contact">
+					description = <"Een elektronisch adres, zoals een telefoonnummer of een e-mailadres.">
+				>
+				["at0040"] = <
+					text = <"Gegevens elektronisch contact">
+					description = <"De structuur die het elektronische adres bevat.">
+				>
+				["at0041"] = <
+					text = <"Elektronisch contact">
+					description = <"Het elektronische adres.">
+				>
+				["at0042"] = <
+					text = <"Relatie">
+					description = <"Een relatie die de organisatie heeft met een andere partij, zoals de organisatie waarvan zij onderdeel is.">
+					comment = <"Een organisatie legt de organisatie vast waarvan zij onderdeel is, niet haar onderdelen: een afdeling legt haar relatie met haar ziekenhuis vast.">
+				>
+				["at0043"] = <
+					text = <"Straatnaam">
+					description = <"De naam van de straat, zonder het huisnummer.">
+					comment = <"Komt overeen met de FHIR-extensie iso21090-ADXP-streetName op Address.line.">
+				>
+				["at0044"] = <
+					text = <"Huisnummer">
+					description = <"Het nummer van het gebouw in de straat, zonder huisletter of huisnummertoevoeging.">
+					comment = <"Komt overeen met de FHIR-extensie iso21090-ADXP-houseNumber op Address.line.">
+				>
+				["at0045"] = <
+					text = <"Huisletter">
+					description = <"Een letter die op het huisnummer volgt, zoals de A van 12A.">
+					comment = <"Komt samen met de huisnummertoevoeging overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line.">
+				>
+				["at0046"] = <
+					text = <"Huisnummertoevoeging">
+					description = <"Verdere tekst die op het huisnummer en de huisletter volgt, zoals een appartement of een verdieping.">
+					comment = <"Komt samen met de huisletter overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line.">
 				>
 			>
 		>

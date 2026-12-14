@@ -14,6 +14,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ### Added
 
+- **Archetypes:** every local archetype is in Dutch as well as English: its description, terms and comments, following the Dutch names of the zibs where a concept is the same. The templates stay English.
+- **Tooling:** the generator writes each archetype's translations from `tools/generator/translations/{language}.json` and refuses one that misses or adds a term.
 - **Archetypes:** `CLUSTER.health_insurance.v1`, a person's cover for the cost of care by an insurer or another payer (FHIR Coverage), and `CLUSTER.identity_document.v1`, a document that establishes a person's identity and its checks, with no image of it.
 - **Archetypes:** `CLUSTER.location.v1`, a place where care takes place, such as a room or a bed, with the places within it (FHIR Location), and `CLUSTER.scheduling.v1`, whether and how a location, a device or a unit can be planned (FHIR Schedule).
 - **Archetypes:** `CLUSTER.annotations.v1`, short annotations about a party, each under a key a deployment chooses, as the element's name.

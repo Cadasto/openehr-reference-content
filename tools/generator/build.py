@@ -72,6 +72,7 @@ def build(root):
     Returns the paths written, relative to root, and the problems found."""
     for name in CKM_CLUSTERS:
         content.CKM[name] = aom.load_ckm_xml(ckm_file(name, "xml"))
+    content.load_translations()
     written, problems = [], []
     for arch in content.LOCAL:
         path = archetype_path(arch)

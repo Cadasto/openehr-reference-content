@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Person
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use for any person a demographic service holds: a patient, a care provider, a contact person. The archetype carries no role: a template selects what a use needs, such as a patient or a care provider. Names are PARTY_IDENTITYs; identifiers issued for the person go in details. A person's relationships to care providers, care teams, organisations and roles are PARTY_RELATIONSHIP archetypes in the relationships slot.">
 			keywords = <"person", "patient", "care provider", "name", "identifier", "date of birth", "gender", "contact", "demographics">
 			misuse = <"Not for clinical observations about the person, such as sex, gender identity, ethnicity or occupation: record those in the health record. Not for an organisation, a group or a device: use ORGANISATION, GROUP or AGENT archetypes.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Een persoon vastleggen als partij in een demografische dienst: de identificaties, namen, geboorte en overlijden, het geslacht, de nationaliteit, de levensovertuiging en de contacten van de persoon, en de relaties die de persoon heeft met andere partijen.">
+			use = <"Te gebruiken voor elke persoon die een demografische dienst bijhoudt: een patiënt, een zorgverlener, een contactpersoon. Het archetype bevat geen rol: een template selecteert wat nodig is voor een bepaald gebruik, zoals voor een patiënt of een zorgverlener. Namen zijn PARTY_IDENTITY's; identificaties die voor de persoon zijn uitgegeven, worden vastgelegd in details. De relaties van een persoon met zorgverleners, zorgteams, organisaties en rollen zijn PARTY_RELATIONSHIP-archetypen in het slot relationships.">
+			keywords = <"persoon", "patiënt", "zorgverlener", "naam", "identificatie", "geboortedatum", "geslacht", "contact", "demografische gegevens">
+			misuse = <"Niet voor klinische observaties over de persoon, zoals biologisch geslacht, genderidentiteit, etniciteit of beroep: leg die vast in het dossier. Niet voor een organisatie, een groep of een apparaat: gebruik daarvoor ORGANISATION-, GROUP- of AGENT-archetypen.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -651,6 +668,343 @@ ontology
 					text = <"House number addition">
 					description = <"Further text that follows the house number and its letter, such as a flat or a floor.">
 					comment = <"Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Persoon">
+					description = <"Een mens die als partij in een demografische dienst is vastgelegd, los van de rol die de persoon vervult.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de persoon, behalve namen en contacten.">
+				>
+				["at0002"] = <
+					text = <"Identificatie">
+					description = <"Een identificatie die voor de persoon is uitgegeven, zoals een patiëntnummer, een pseudoniem, een nationaal persoonsnummer, een paspoortnummer of een beroepsregistratienummer.">
+					comment = <"Leg de soort identificatie vast in type (bijvoorbeeld een code uit HL7 v2-tabel 0203: MR, PI, ANON, NI, PPN, DL, PRN, NPI, LN), de autoriteit van het schema waartoe de identificatie behoort in issuer, en de organisatie die de identificatie heeft toegekend in assigner. Komt overeen met FHIR Patient.identifier en Practitioner.identifier.">
+				>
+				["at0003"] = <
+					text = <"Geboortedatum">
+					description = <"De datum waarop de persoon is geboren.">
+					comment = <"Een gedeeltelijke datum, zoals alleen het jaar, mag worden vastgelegd. Komt overeen met FHIR birthDate.">
+				>
+				["at0004"] = <
+					text = <"Geslacht">
+					description = <"Het geslacht van de persoon dat voor administratieve doeleinden wordt gebruikt.">
+					comment = <"De vier codes komen één op één overeen met FHIR AdministrativeGender. Het is geen observatie van het biologisch geslacht of van de genderidentiteit; die horen in het dossier.">
+				>
+				["at0005"] = <
+					text = <"Man">
+					description = <"Man. FHIR AdministrativeGender code male.">
+				>
+				["at0006"] = <
+					text = <"Vrouw">
+					description = <"Vrouw. FHIR AdministrativeGender code female.">
+				>
+				["at0007"] = <
+					text = <"Anders">
+					description = <"Anders dan man of vrouw. FHIR AdministrativeGender code other.">
+				>
+				["at0008"] = <
+					text = <"Onbekend">
+					description = <"Het geslacht is niet bekend. FHIR AdministrativeGender code unknown.">
+				>
+				["at0009"] = <
+					text = <"Overleden">
+					description = <"Of bekend is dat de persoon is overleden.">
+					comment = <"Komt overeen met FHIR deceasedBoolean.">
+				>
+				["at0010"] = <
+					text = <"Overlijdensdatum en -tijd">
+					description = <"Wanneer de persoon is overleden, zo nauwkeurig als bekend is.">
+					comment = <"Komt overeen met FHIR deceasedDateTime.">
+				>
+				["at0011"] = <
+					text = <"Burgerlijke staat">
+					description = <"De huwelijkse of burgerlijke staat van de persoon.">
+					comment = <"De codes zijn die van de FHIR R4-waardelijst marital-status. Komt overeen met FHIR Patient.maritalStatus.">
+				>
+				["at0012"] = <
+					text = <"Nietig verklaard">
+					description = <"Van het huwelijk is verklaard dat het nooit heeft bestaan. HL7 v3 MaritalStatus code A.">
+				>
+				["at0013"] = <
+					text = <"Gescheiden">
+					description = <"Het huwelijk is ontbonden. HL7 v3 MaritalStatus code D.">
+				>
+				["at0014"] = <
+					text = <"Voorlopig gescheiden">
+					description = <"Een echtscheiding wacht nog op een definitieve uitspraak. HL7 v3 MaritalStatus code I.">
+				>
+				["at0015"] = <
+					text = <"Van tafel en bed gescheiden">
+					description = <"Wettelijk van tafel en bed gescheiden. HL7 v3 MaritalStatus code L.">
+				>
+				["at0016"] = <
+					text = <"Gehuwd">
+					description = <"Er is een huidig huwelijkscontract van kracht. HL7 v3 MaritalStatus code M.">
+				>
+				["at0017"] = <
+					text = <"Polygaam">
+					description = <"Meer dan één huidige echtgenoot. HL7 v3 MaritalStatus code P.">
+				>
+				["at0018"] = <
+					text = <"Nooit gehuwd">
+					description = <"Er is nooit een huwelijkscontract aangegaan. HL7 v3 MaritalStatus code S.">
+				>
+				["at0019"] = <
+					text = <"Partnerschap">
+					description = <"Een persoon verklaart dat er een relatie met een samenwonende partner bestaat. HL7 v3 MaritalStatus code T.">
+				>
+				["at0020"] = <
+					text = <"Ongehuwd">
+					description = <"Op dit moment geen huwelijkscontract. HL7 v3 MaritalStatus code U.">
+				>
+				["at0021"] = <
+					text = <"Weduwe/weduwnaar">
+					description = <"De echtgenoot is overleden. HL7 v3 MaritalStatus code W.">
+				>
+				["at0022"] = <
+					text = <"Meerling">
+					description = <"Of de persoon is geboren als deel van een meerling, of de plaats van de persoon in de geboortevolgorde.">
+					comment = <"Leg een booleaanse waarde vast, of een getal voor de geboortevolgorde. Komt overeen met FHIR multipleBirth[x].">
+				>
+				["at0023"] = <
+					text = <"Geboorteplaats">
+					description = <"De plaats waar de persoon is geboren.">
+					comment = <"Komt overeen met de FHIR-extensie patient-birthPlace.">
+				>
+				["at0024"] = <
+					text = <"Kwalificatie">
+					description = <"Een kwalificatie, licentie of certificering die de persoon heeft, zoals een beroepsregistratie of een academische graad.">
+					comment = <"Komt overeen met FHIR Practitioner.qualification.">
+				>
+				["at0025"] = <
+					text = <"Kwalificatie">
+					description = <"De naam of de code van de kwalificatie.">
+					comment = <"Codering heeft de voorkeur, bijvoorbeeld met HL7 v2-tabel 0360 of met de codes van een nationaal register.">
+				>
+				["at0026"] = <
+					text = <"Identificatie kwalificatie">
+					description = <"Een identificatie van de kwalificatie, zoals een registratienummer.">
+				>
+				["at0027"] = <
+					text = <"Uitgevende instantie">
+					description = <"De organisatie die de kwalificatie heeft afgegeven.">
+				>
+				["at0028"] = <
+					text = <"Geldigheidsperiode">
+					description = <"De periode waarin de kwalificatie geldig is.">
+				>
+				["at0029"] = <
+					text = <"Contactpersoon">
+					description = <"Een persoon met wie over deze persoon contact kan worden opgenomen, zoals een naaste verwant of een contactpersoon voor noodgevallen.">
+					comment = <"Leg in het element Rol van het cluster vast hoe de contactpersoon zich tot deze persoon verhoudt, bijvoorbeeld met HL7 v2-tabel 0131 (C contactpersoon voor noodgevallen, N naaste verwant). Komt overeen met FHIR Patient.contact.">
+				>
+				["at0030"] = <
+					text = <"Aanvullende details">
+					description = <"Verdere details over de persoon die een bepaald gebruik nodig heeft.">
+				>
+				["at0031"] = <
+					text = <"Persoonsnaam">
+					description = <"Een naam waaronder de persoon bekend is.">
+					comment = <"De naam van de PARTY_IDENTITY is het doel ervan: het gebruik van de naam. De codes komen overeen met FHIR NameUse.">
+				>
+				["at0032"] = <
+					text = <"Gebruikelijk">
+					description = <"De naam waaronder de persoon gewoonlijk bekend is. FHIR NameUse code usual.">
+				>
+				["at0033"] = <
+					text = <"Officieel">
+					description = <"De officieel geregistreerde naam, zoals op een geboorteakte of een paspoort. FHIR NameUse code official.">
+				>
+				["at0034"] = <
+					text = <"Tijdelijk">
+					description = <"Een naam die gedurende een beperkte periode wordt gebruikt. FHIR NameUse code temp.">
+				>
+				["at0035"] = <
+					text = <"Bijnaam">
+					description = <"Een informele naam die de persoon gebruikt. FHIR NameUse code nickname.">
+				>
+				["at0036"] = <
+					text = <"Anoniem">
+					description = <"Een naam die wordt gebruikt om de persoon anoniem te houden. FHIR NameUse code anonymous.">
+				>
+				["at0037"] = <
+					text = <"Oud">
+					description = <"Een naam die niet meer in gebruik is. FHIR NameUse code old.">
+				>
+				["at0038"] = <
+					text = <"Meisjesnaam">
+					description = <"Een naam die vóór het huwelijk werd gebruikt. FHIR NameUse code maiden.">
+				>
+				["at0039"] = <
+					text = <"Naamgegevens">
+					description = <"De naam en de onderdelen ervan.">
+				>
+				["at0040"] = <
+					text = <"Volledige naam">
+					description = <"De hele naam, zoals die wordt weergegeven.">
+					comment = <"Komt overeen met FHIR HumanName.text.">
+				>
+				["at0041"] = <
+					text = <"Gestructureerde naam">
+					description = <"De naam, opgesplitst in onderdelen.">
+				>
+				["at0042"] = <
+					text = <"Gebruiksperiode">
+					description = <"De periode waarin de naam in gebruik was of is.">
+					comment = <"Komt overeen met FHIR HumanName.period.">
+				>
+				["at0043"] = <
+					text = <"Pseudoniem">
+					description = <"Een aanduiding waaronder de persoon bekend is in plaats van een naam.">
+					comment = <"Voor een persoon van wie de naam elders wordt bewaard, bijvoorbeeld waar de identiteit gescheiden van het dossier wordt gehouden.">
+				>
+				["at0044"] = <
+					text = <"Details pseudoniem">
+					description = <"Het pseudoniem.">
+				>
+				["at0045"] = <
+					text = <"Pseudoniem">
+					description = <"Een aanduiding die op zichzelf de persoon niet identificeert, zoals een patiëntnummer of een willekeurig toegekend label.">
+				>
+				["at0046"] = <
+					text = <"Contact">
+					description = <"Een groep adressen waarop de persoon voor één doel bereikbaar is, met de periode waarin ze geldig zijn.">
+					comment = <"De naam van het CONTACT is het doel ervan. De codes komen overeen met FHIR AddressUse en ContactPointUse; de time_validity van het CONTACT is de gebruiksperiode.">
+				>
+				["at0047"] = <
+					text = <"Thuis">
+					description = <"De adressen van de woning van de partij. Komt overeen met FHIR use home.">
+				>
+				["at0048"] = <
+					text = <"Werk">
+					description = <"De adressen waar de partij werkt. Komt overeen met FHIR use work.">
+				>
+				["at0049"] = <
+					text = <"Tijdelijk">
+					description = <"Adressen die gedurende een beperkte periode in gebruik zijn. Komt overeen met FHIR use temp.">
+				>
+				["at0050"] = <
+					text = <"Oud">
+					description = <"Adressen die niet meer in gebruik zijn. Komt overeen met FHIR use old.">
+				>
+				["at0051"] = <
+					text = <"Facturering">
+					description = <"Adressen voor facturen en betalingen. Komt overeen met FHIR AddressUse billing.">
+				>
+				["at0052"] = <
+					text = <"Postadres">
+					description = <"Een fysiek adres of een postadres.">
+				>
+				["at0053"] = <
+					text = <"Postadresgegevens">
+					description = <"De structuur die het adres bevat.">
+				>
+				["at0054"] = <
+					text = <"Adres">
+					description = <"Het adres.">
+				>
+				["at0055"] = <
+					text = <"Elektronisch contact">
+					description = <"Een elektronisch adres, zoals een telefoonnummer of een e-mailadres.">
+				>
+				["at0056"] = <
+					text = <"Gegevens elektronisch contact">
+					description = <"De structuur die het elektronische adres bevat.">
+				>
+				["at0057"] = <
+					text = <"Elektronisch contact">
+					description = <"Het elektronische adres.">
+				>
+				["at0058"] = <
+					text = <"Relatie">
+					description = <"Een relatie die de persoon heeft met een andere partij.">
+				>
+				["at0059"] = <
+					text = <"Nationaliteit">
+					description = <"Een land waarvan de persoon onderdaan is.">
+					comment = <"Codering met de landcodes van ISO 3166-1 alpha-2, terminologie-id ISO_3166-1, heeft de voorkeur. Komt overeen met de code van de FHIR-extensie patient-nationality.">
+				>
+				["at0060"] = <
+					text = <"Levensovertuiging">
+					description = <"Een religie of levensovertuiging die de persoon opgeeft.">
+					comment = <"Codering heeft de voorkeur, bijvoorbeeld met HL7 v3 ReligiousAffiliation. Een religieuze of levensbeschouwelijke overtuiging is in veel rechtsgebieden een bijzonder persoonsgegeven, zoals onder de AVG, art. 9, lid 1. Komt overeen met de FHIR-extensie patient-religion.">
+				>
+				["at0061"] = <
+					text = <"Initialen">
+					description = <"De initialen van de voornamen van de persoon.">
+					comment = <"Komt overeen met een FHIR HumanName.given die is gemarkeerd met de extensie iso21090-EN-qualifier, code IN.">
+				>
+				["at0062"] = <
+					text = <"Roepnaam">
+					description = <"De voornaam waarmee de persoon wordt aangesproken, als die afwijkt van de voornamen.">
+					comment = <"Komt overeen met een FHIR HumanName.given die is gemarkeerd met de extensie iso21090-EN-qualifier, code CL.">
+				>
+				["at0063"] = <
+					text = <"Voorvoegsel eigen geslachtsnaam">
+					description = <"Het voorvoegsel van de eigen geslachtsnaam van de persoon, zoals van of de.">
+					comment = <"Komt overeen met de FHIR-extensie humanname-own-prefix.">
+				>
+				["at0064"] = <
+					text = <"Eigen geslachtsnaam">
+					description = <"De eigen geslachtsnaam van de persoon, zonder voorvoegsel: de naam die bij de geboorte of bij wet is gegeven, niet overgenomen van een partner.">
+					comment = <"Komt overeen met de FHIR-extensie humanname-own-name.">
+				>
+				["at0065"] = <
+					text = <"Voorvoegsel geslachtsnaam partner">
+					description = <"Het voorvoegsel van de geslachtsnaam van de partner van de persoon, als de persoon die naam gebruikt.">
+					comment = <"Komt overeen met de FHIR-extensie humanname-partner-prefix.">
+				>
+				["at0066"] = <
+					text = <"Geslachtsnaam partner">
+					description = <"De geslachtsnaam van de partner van de persoon, zonder voorvoegsel, als de persoon die naam gebruikt.">
+					comment = <"Komt overeen met de FHIR-extensie humanname-partner-name.">
+				>
+				["at0067"] = <
+					text = <"Naamgebruik">
+					description = <"De volgorde waarin de eigen geslachtsnaam van de persoon en die van de partner worden gecombineerd tot de geslachtsnaam die de persoon gebruikt.">
+					comment = <"De codes komen overeen met het HL7-codesysteem name-assembly-order dat de FHIR-extensie humanname-assembly-order gebruikt.">
+				>
+				["at0068"] = <
+					text = <"Eigen geslachtsnaam">
+					description = <"Alleen de eigen geslachtsnaam van de persoon. HL7 name-assembly-order code NL1.">
+				>
+				["at0069"] = <
+					text = <"Geslachtsnaam partner">
+					description = <"Alleen de geslachtsnaam van de partner. HL7 name-assembly-order code NL2.">
+				>
+				["at0070"] = <
+					text = <"Geslachtsnaam partner gevolgd door eigen geslachtsnaam">
+					description = <"De geslachtsnaam van de partner, gevolgd door de eigen geslachtsnaam van de persoon. HL7 name-assembly-order code NL3.">
+				>
+				["at0071"] = <
+					text = <"Eigen geslachtsnaam gevolgd door geslachtsnaam partner">
+					description = <"De eigen geslachtsnaam van de persoon, gevolgd door die van de partner. HL7 name-assembly-order code NL4.">
+				>
+				["at0072"] = <
+					text = <"Straatnaam">
+					description = <"De naam van de straat, zonder het huisnummer.">
+					comment = <"Komt overeen met de FHIR-extensie iso21090-ADXP-streetName op Address.line.">
+				>
+				["at0073"] = <
+					text = <"Huisnummer">
+					description = <"Het nummer van het gebouw aan de straat, zonder huisletter of huisnummertoevoeging.">
+					comment = <"Komt overeen met de FHIR-extensie iso21090-ADXP-houseNumber op Address.line.">
+				>
+				["at0074"] = <
+					text = <"Huisletter">
+					description = <"Een letter die op het huisnummer volgt, zoals de A van 12A.">
+					comment = <"Komt, samen met de huisnummertoevoeging, overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line.">
+				>
+				["at0075"] = <
+					text = <"Huisnummertoevoeging">
+					description = <"Verdere tekst die volgt op het huisnummer en de huisletter, zoals een appartement of een verdieping.">
+					comment = <"Komt, samen met de huisletter, overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line.">
 				>
 			>
 		>

@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Agent
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use for an actor that is not a person, an organisation or a group: an application that commits records, a device that records data, a service that exchanges records. Record the organisation the agent acts for as an acting on behalf relationship. For a medical device, add the CKM Medical device cluster.">
 			keywords = <"agent", "software", "application", "device", "system", "service", "demographics">
 			misuse = <"Not for a person who uses a device or an application. Not for a device as clinical content about a patient, such as an implant: use the CKM Medical device cluster in the health record.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen van een niet-menselijke actor, zoals een softwaretoepassing, een apparaat of een dienst, als partij in een demografische dienst.">
+			use = <"Te gebruiken voor een actor die geen persoon, organisatie of groep is: een toepassing die vastleggingen indient, een apparaat dat gegevens registreert, een dienst die vastleggingen uitwisselt. Leg de organisatie namens wie de agent handelt vast als relatie 'handelt namens'. Voeg voor een medisch hulpmiddel het CKM-cluster Medical device toe.">
+			keywords = <"agent", "software", "softwaretoepassing", "toepassing", "apparaat", "systeem", "dienst", "demografie">
+			misuse = <"Niet voor een persoon die een apparaat of een toepassing gebruikt. Niet voor een apparaat als klinische inhoud over een patiënt, zoals een implantaat: gebruik daarvoor het CKM-cluster Medical device in het dossier.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -282,6 +299,137 @@ ontology
 				["at0029"] = <
 					text = <"Relationship">
 					description = <"A relationship the agent holds to another party.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Agent">
+					description = <"Een niet-menselijke actor, zoals een softwaretoepassing, een apparaat of een dienst, die deelneemt aan de zorg of aan de uitwisseling van vastleggingen.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de agent.">
+				>
+				["at0002"] = <
+					text = <"Identificatie">
+					description = <"Een identificatie van de agent, zoals een client-id, een serienummer of een unieke hulpmiddelidentificatie.">
+					comment = <"Komt overeen met FHIR Device.identifier.">
+				>
+				["at0003"] = <
+					text = <"Agenttype">
+					description = <"Het soort agent.">
+					comment = <"Komt overeen met FHIR Device.type.">
+				>
+				["at0004"] = <
+					text = <"Softwaretoepassing">
+					description = <"Een programma dat als actor optreedt, zoals een klinische toepassing of een integratie-engine.">
+				>
+				["at0005"] = <
+					text = <"Apparaat">
+					description = <"Een fysiek apparaat, zoals een medisch hulpmiddel of een monitor.">
+				>
+				["at0006"] = <
+					text = <"Dienst">
+					description = <"Een dienst die zelfstandig handelt, zoals een geplande taak of een systeem op afstand.">
+				>
+				["at0007"] = <
+					text = <"Beschrijving">
+					description = <"Een beschrijving van de agent.">
+				>
+				["at0008"] = <
+					text = <"Fabrikant">
+					description = <"De organisatie die de agent maakt of uitgeeft.">
+					comment = <"Komt overeen met FHIR Device.manufacturer.">
+				>
+				["at0009"] = <
+					text = <"Model">
+					description = <"De model- of productnaam.">
+					comment = <"Komt overeen met FHIR Device.modelNumber.">
+				>
+				["at0010"] = <
+					text = <"Versie">
+					description = <"Een versie van de agent of van een van zijn onderdelen.">
+					comment = <"Komt overeen met FHIR Device.version.">
+				>
+				["at0011"] = <
+					text = <"Status">
+					description = <"Of de agent in gebruik is.">
+					comment = <"De codes komen overeen met FHIR R4 FHIRDeviceStatus.">
+				>
+				["at0012"] = <
+					text = <"Actief">
+					description = <"De agent is in gebruik. FHIR FHIRDeviceStatus code active.">
+				>
+				["at0013"] = <
+					text = <"Inactief">
+					description = <"De agent is niet in gebruik. FHIR FHIRDeviceStatus code inactive.">
+				>
+				["at0014"] = <
+					text = <"Foutief ingevoerd">
+					description = <"De agent is per vergissing vastgelegd. FHIR FHIRDeviceStatus code entered-in-error.">
+				>
+				["at0015"] = <
+					text = <"Onbekend">
+					description = <"Het is niet bekend of de agent in gebruik is. FHIR FHIRDeviceStatus code unknown.">
+				>
+				["at0016"] = <
+					text = <"Apparaatdetails">
+					description = <"Details van het medisch hulpmiddel, wanneer de agent een medisch hulpmiddel is.">
+				>
+				["at0017"] = <
+					text = <"Aanvullende details">
+					description = <"Verdere details over de agent die voor een bepaald gebruik nodig zijn.">
+				>
+				["at0018"] = <
+					text = <"Agentnaam">
+					description = <"Een naam waaronder de agent bekend is.">
+					comment = <"De naam van de PARTY_IDENTITY is de soort naam. De codes komen overeen met FHIR R4 DeviceNameType.">
+				>
+				["at0019"] = <
+					text = <"Gebruiksvriendelijke naam">
+					description = <"De naam waaronder gebruikers de agent kennen. FHIR DeviceNameType code user-friendly-name.">
+				>
+				["at0020"] = <
+					text = <"Naam volgens fabrikant">
+					description = <"De naam die de fabrikant aan de agent geeft. FHIR DeviceNameType code manufacturer-name.">
+				>
+				["at0021"] = <
+					text = <"Modelnaam">
+					description = <"De naam van het model. FHIR DeviceNameType code model-name.">
+				>
+				["at0022"] = <
+					text = <"Overig">
+					description = <"Een ander soort naam. FHIR DeviceNameType code other.">
+				>
+				["at0023"] = <
+					text = <"Naamgegevens">
+					description = <"De naam.">
+				>
+				["at0024"] = <
+					text = <"Naam">
+					description = <"De naam van de agent, zoals die wordt weergegeven.">
+				>
+				["at0025"] = <
+					text = <"Contact">
+					description = <"Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin zij geldig zijn.">
+				>
+				["at0026"] = <
+					text = <"Elektronisch contact">
+					description = <"Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL.">
+				>
+				["at0027"] = <
+					text = <"Gegevens elektronisch contact">
+					description = <"De structuur die het elektronische adres bevat.">
+				>
+				["at0028"] = <
+					text = <"Elektronisch contact">
+					description = <"Het elektronische adres.">
+				>
+				["at0029"] = <
+					text = <"Relatie">
+					description = <"Een relatie die de agent heeft met een andere partij.">
 				>
 			>
 		>

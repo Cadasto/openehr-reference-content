@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Scheduling
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use in the details of the party or the location that is the resource, one cluster for it: the resource is what the cluster sits on, as FHIR Schedule.actor names it. A device that stands in a room or at a bed records that location's code.">
 			keywords = <"scheduling", "planning", "capacity", "resource", "appointment">
 			misuse = <"Not for appointments, slots or opening hours: they belong to a scheduling service. Not for a person's availability.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om vast te leggen of en hoe een middel planbaar is: een locatie, een apparaat of een eenheid van een organisatie.">
+			use = <"Te gebruiken in de details van de partij of de locatie die het middel is, één cluster daarvoor: het middel is datgene waarin het cluster is opgenomen, zoals FHIR Schedule.actor het benoemt. Een apparaat dat in een kamer of bij een bed staat, legt de code van die locatie vast.">
+			keywords = <"planning", "inplannen", "capaciteit", "middel", "afspraak">
+			misuse = <"Niet voor afspraken, tijdsloten of openingstijden: die horen bij een planningsdienst. Niet voor de beschikbaarheid van een persoon.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -82,6 +99,34 @@ ontology
 					text = <"Comment">
 					description = <"A note about planning the resource.">
 					comment = <"Corresponds to FHIR Schedule.comment.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Planning">
+					description = <"Of en hoe een middel planbaar is.">
+				>
+				["at0001"] = <
+					text = <"Planbaar">
+					description = <"Of het middel planbaar is.">
+					comment = <"Komt overeen met FHIR Schedule.active.">
+				>
+				["at0002"] = <
+					text = <"Capaciteit">
+					description = <"Hoeveel afspraken of verblijven het middel tegelijkertijd kan opnemen.">
+					comment = <"FHIR R4 Schedule heeft hiervoor geen element.">
+				>
+				["at0003"] = <
+					text = <"Locatie">
+					description = <"Voor een apparaat of een ander middel dat wordt verplaatst: de code van de locatie waar het zich bevindt, zoals vastgelegd in de locatiecode van die locatie.">
+					comment = <"Komt overeen met FHIR Device.location.">
+				>
+				["at0004"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over het plannen van het middel.">
+					comment = <"Komt overeen met FHIR Schedule.comment.">
 				>
 			>
 		>

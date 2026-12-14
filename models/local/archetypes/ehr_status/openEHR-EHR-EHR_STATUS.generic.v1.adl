@@ -5,6 +5,15 @@ concept
 	[at0000]	-- EHR Status
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -19,6 +28,14 @@ description
 			use = <"Use for the EHR_STATUS of an EHR that needs no structure beyond the Reference Model's: its subject, whether it is queryable and modifiable, and other details left open.">
 			keywords = <"EHR status", "subject", "queryable", "modifiable">
 			misuse = <"Not for data about the patient: record clinical data in compositions and who the patient is in a demographic service. Not where the other details must follow one structure: fill the slot with that structure's ITEM_TREE archetype in a template, or specialise this archetype.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Een EHR_STATUS de archetype-id geven die een CDR er standaard aan toekent, met een willekeurige ITEM_TREE als overige details, zonder archetype of door een archetype gedefinieerd.">
+			use = <"Te gebruiken voor de EHR_STATUS van een EHR die geen structuur nodig heeft buiten die van het referentiemodel: het subject, of de EHR bevraagbaar en wijzigbaar is, en overige details die open blijven.">
+			keywords = <"EHR-status", "subject", "bevraagbaar", "wijzigbaar">
+			misuse = <"Niet voor gegevens over de patiënt: leg klinische gegevens vast in composities, en wie de patiënt is in een demografische dienst. Niet als de overige details één structuur moeten volgen: vul het slot dan in een template met het ITEM_TREE-archetype van die structuur, of specialiseer dit archetype.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -54,6 +71,22 @@ ontology
 				["at0002"] = <
 					text = <"Archetyped other details">
 					description = <"Further details about the EHR status, as a tree of items that an archetype defines.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"EHR-status">
+					description = <"De status van een EHR: het subject, of de EHR mag worden bevraagd en gewijzigd, en overige details.">
+				>
+				["at0001"] = <
+					text = <"Overige details">
+					description = <"Verdere details over de EHR-status, als een boomstructuur van items.">
+				>
+				["at0002"] = <
+					text = <"Overige details volgens archetype">
+					description = <"Verdere details over de EHR-status, als een boomstructuur van items die een archetype definieert.">
 				>
 			>
 		>

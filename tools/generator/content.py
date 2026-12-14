@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 """The reference archetypes and the operational templates built from them."""
+import json
+import pathlib
 import re
 
 from aom import (A, ITEMS, C, CODED, DV, E, SLOT, CKM_SLOT, PARTY_REF, STAR, Archetype,
@@ -985,6 +987,45 @@ for _arch, (_who, _what) in CREDITS.items():
 LOCAL = [EHR_STATUS, FOLDER, PERSON, ROLE, AGENT, CARE_TEAM, ORGANISATION, GROUP,
          CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF,
          HEALTH_INSURANCE, IDENTITY_DOCUMENT, SCHEDULING, LOCATION, ANNOTATIONS]
+
+
+# ---------------------------------------------------------------- translations
+
+# The languages every local archetype is translated into besides its original English. Each
+# has a file, translations/<language>.json, that maps an archetype id to its description
+# (purpose, use, misuse, keywords) and its terms (at-code -> text, description, comment).
+LANGUAGES = ("nl",)
+TRANSLATIONS = pathlib.Path(__file__).resolve().parent / "translations"
+
+
+def load_translations():
+    """Attach each language's translation to every local archetype, and refuse one that
+    misses an archetype, a description field or a term, or adds one English lacks."""
+    for lang in LANGUAGES:
+        data = json.loads((TRANSLATIONS / ("%s.json" % lang)).read_text(encoding="utf-8"))
+        ids = {a.archetype_id for a in LOCAL}
+        for extra in sorted(set(data) - ids):
+            raise ValueError("%s.json translates %s, which is not a local archetype" % (lang, extra))
+        for arch in LOCAL:
+            if arch.archetype_id not in data:
+                raise ValueError("%s.json has no translation of %s" % (lang, arch.archetype_id))
+            tr = data[arch.archetype_id]
+            desc = tr["description"]
+            for key in ("purpose", "use", "misuse", "keywords"):
+                if not desc.get(key):
+                    raise ValueError("%s.json: %s has no %s" % (lang, arch.archetype_id, key))
+            terms = {}
+            for code, (text, description, comment) in arch.terms.items():
+                t = tr["terms"].get(code)
+                if t is None or not t.get("text") or not t.get("description"):
+                    raise ValueError("%s.json: %s has no %s" % (lang, arch.archetype_id, code))
+                if bool(comment) != bool(t.get("comment")):
+                    raise ValueError("%s.json: %s %s has a comment on one side only"
+                                     % (lang, arch.archetype_id, code))
+                terms[code] = (t["text"], t["description"], t.get("comment"))
+            for extra in sorted(set(tr["terms"]) - set(arch.terms)):
+                raise ValueError("%s.json: %s has no term %s in English" % (lang, arch.archetype_id, extra))
+            arch.translations[lang] = {"description": desc, "terms": terms}
 
 
 # ---------------------------------------------------------------- templates

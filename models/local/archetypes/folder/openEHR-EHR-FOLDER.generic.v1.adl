@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Folder
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -19,6 +28,14 @@ description
 			use = <"Use for a folder of an EHR's directory, or of a demographic service's, that needs no structure beyond the Reference Model's.">
 			keywords = <"folder", "directory", "episode", "grouping">
 			misuse = <"Not where a folder's details must follow one structure: fill the slot with that structure's ITEM_TREE archetype in a template, or specialise this archetype. Not where its sub-folders or items have a structure of their own: specialise this archetype or author another.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Een FOLDER de archetype-id geven die een CDR er standaard aan toekent, met een willekeurige ITEM_TREE als details, zonder archetype of door een archetype gedefinieerd, en met willekeurige submappen en items.">
+			use = <"Te gebruiken voor een map in de mappenstructuur van een EHR, of in die van een demografische dienst, die geen structuur nodig heeft buiten die van het referentiemodel.">
+			keywords = <"map", "mappenstructuur", "episode", "groepering">
+			misuse = <"Niet als de details van een map één structuur moeten volgen: vul het slot dan in een template met het ITEM_TREE-archetype van die structuur, of specialiseer dit archetype. Niet als de submappen of items een eigen structuur hebben: specialiseer dit archetype of stel een ander archetype op.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -54,6 +71,22 @@ ontology
 				["at0002"] = <
 					text = <"Archetyped details">
 					description = <"Further details about the folder, as a tree of items that an archetype defines.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Map">
+					description = <"Een map die geversioneerde items van een EHR en verdere mappen groepeert.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Verdere details over de map, als een boomstructuur van items.">
+				>
+				["at0002"] = <
+					text = <"Details volgens archetype">
+					description = <"Verdere details over de map, als een boomstructuur van items die een archetype definieert.">
 				>
 			>
 		>

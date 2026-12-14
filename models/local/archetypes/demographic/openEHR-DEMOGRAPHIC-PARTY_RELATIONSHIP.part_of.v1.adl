@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Part of
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use in the part's party, with the part as source and the organisation it belongs to as target, so each part names its parent and the hierarchy is read upwards. The relationship is held by its source party and versioned with it; its time_validity is the period in which it is active. The archetype id is the relationship's type.">
 			keywords = <"part of", "hierarchy", "department", "subsidiary", "parent organisation">
 			misuse = <"Not for membership of an organisation by a person, a group or an agent: use a membership. Not for a contract or an affiliation between independent organisations: use a membership of a group that stands for the network.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen dat een organisatie onderdeel is van een andere organisatie, zoals een afdeling van een ziekenhuis, een verpleegafdeling van een afdeling of een dochteronderneming van een bedrijf.">
+			use = <"Te gebruiken in de partij van het onderdeel, met het onderdeel als bron en de organisatie waartoe het behoort als doel, zodat elk onderdeel zijn bovenliggende organisatie noemt en de hiërarchie van onder naar boven wordt gelezen. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.">
+			keywords = <"onderdeel van", "hiërarchie", "afdeling", "dochteronderneming", "moederorganisatie">
+			misuse = <"Niet voor het lidmaatschap van een organisatie door een persoon, een groep of een agent: gebruik een lidmaatschap. Niet voor een contract of een samenwerkingsverband tussen onafhankelijke organisaties: gebruik een lidmaatschap van een groep die voor het netwerk staat.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -64,6 +81,22 @@ ontology
 				["at0002"] = <
 					text = <"Comment">
 					description = <"A note about the relationship.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Onderdeel van">
+					description = <"De bronorganisatie is onderdeel van de doelorganisatie, zoals een verpleegafdeling van een ziekenhuis of een dochteronderneming van een bedrijf.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de relatie.">
+				>
+				["at0002"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over de relatie.">
 				>
 			>
 		>

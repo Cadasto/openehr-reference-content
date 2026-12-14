@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Role assignment
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use in the actor's party, with the actor as source and a ROLE as target, where a service keeps one ROLE per function and records who holds it. The relationship is held by its source party and versioned with it; its time_validity is the period in which it is active. The archetype id is the relationship's type.">
 			keywords = <"role assignment", "role", "function", "practitioner role">
 			misuse = <"Not where each ROLE names its own performer: the ROLE's performer already says who holds it.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen dat een actor gedurende een periode een rol vervult, zoals die van zorgverlener of patiënt.">
+			use = <"Te gebruiken in de partij van de actor, met de actor als bron en een ROLE als doel, waar een dienst één ROLE per functie bijhoudt en vastlegt wie die rol vervult. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.">
+			keywords = <"roltoewijzing", "rol", "functie", "zorgverlenersrol">
+			misuse = <"Niet waar elke ROLE zijn eigen performer noemt: de performer van de ROLE geeft al aan wie de rol vervult.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -74,6 +91,27 @@ ontology
 				["at0003"] = <
 					text = <"Comment">
 					description = <"A note about the assignment.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Roltoewijzing">
+					description = <"De actor die de bron is, vervult de rol die het doel is.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de relatie.">
+				>
+				["at0002"] = <
+					text = <"Specialisme">
+					description = <"Het specialisme waarin de actor de rol vervult.">
+					comment = <"Komt overeen met FHIR PractitionerRole.specialty.">
+				>
+				["at0003"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over de toewijzing.">
 				>
 			>
 		>

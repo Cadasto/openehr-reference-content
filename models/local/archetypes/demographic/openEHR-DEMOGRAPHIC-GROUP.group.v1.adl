@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Group
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use for a group that has no legal or administrative standing of its own: a household, a patient cohort, a team that is not a care team, a group of devices. The group's members are not listed in the group: each member records a membership relationship to it, so the group is the target. A group may instead describe its members by the traits they share, without listing any.">
 			keywords = <"group", "household", "cohort", "team", "members", "demographics">
 			misuse = <"Not for an organisation or a department with a legal or administrative standing: use an ORGANISATION. Not for a care team: use the care team archetype.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen van een groep partijen als partij in een demografische dienst: de namen, de identificaties, het soort leden, de kenmerken die de leden delen en de elektronische contactgegevens.">
+			use = <"Te gebruiken voor een groep zonder eigen juridische of bestuurlijke status: een huishouden, een patiëntencohort, een team dat geen zorgteam is, een groep apparaten. De leden van de groep worden niet in de groep vermeld: elk lid legt een lidmaatschapsrelatie met de groep vast, zodat de groep de doelpartij is. Een groep kan haar leden in plaats daarvan beschrijven aan de hand van de kenmerken die ze delen, zonder er een te vermelden.">
+			keywords = <"groep", "huishouden", "cohort", "team", "leden", "demografie">
+			misuse = <"Niet voor een organisatie of een afdeling met een juridische of bestuurlijke status: gebruik een ORGANISATION. Niet voor een zorgteam: gebruik het archetype voor een zorgteam.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -273,6 +290,127 @@ ontology
 					text = <"Relationship">
 					description = <"The group's membership of an organisation or of another group, such as the organisation that manages it.">
 					comment = <"Corresponds to FHIR Group.managingEntity, where that is an organisation. Members are not listed here: a member records its membership of the group as a relationship of its own.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Groep">
+					description = <"Een groep partijen die met een bepaald doel is gevormd maar geen eigen juridische of bestuurlijke status heeft, zoals een huishouden, een patiëntencohort of een team.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de groep.">
+				>
+				["at0002"] = <
+					text = <"Identificatie">
+					description = <"Een identificatie van de groep.">
+					comment = <"Komt overeen met FHIR Group.identifier.">
+				>
+				["at0003"] = <
+					text = <"Soort leden">
+					description = <"Het soort partij dat de leden van de groep zijn.">
+					comment = <"De codes zijn die van FHIR R4 GroupType waarvan de leden partijen kunnen zijn; animal, medication en substance zijn dat niet. Leg een groep van gemengde soorten vast als tekst. Komt overeen met FHIR Group.type.">
+				>
+				["at0004"] = <
+					text = <"Persoon">
+					description = <"De leden zijn personen, zoals patiënten of familieleden. FHIR GroupType code person.">
+				>
+				["at0005"] = <
+					text = <"Zorgverlener">
+					description = <"De leden zijn zorgverleners. FHIR GroupType code practitioner.">
+				>
+				["at0006"] = <
+					text = <"Apparaat">
+					description = <"De leden zijn apparaten of andere agents. FHIR GroupType code device.">
+				>
+				["at0007"] = <
+					text = <"Soort groep">
+					description = <"Wat de groep is, zoals een huishouden, een afdelingsteam of een onderzoekscohort.">
+					comment = <"Codering heeft de voorkeur, bijvoorbeeld met SNOMED CT. Komt overeen met FHIR Group.code.">
+				>
+				["at0008"] = <
+					text = <"Feitelijk">
+					description = <"Of de groep voor bepaalde partijen staat (true) of aan de hand van haar kenmerken de partijen beschrijft die tot de groep kunnen behoren (false).">
+					comment = <"Komt overeen met FHIR Group.actual. Leden van een feitelijke groep leggen hun lidmaatschap ervan zelf vast.">
+				>
+				["at0009"] = <
+					text = <"Actief">
+					description = <"Of de registratie van de groep in gebruik is.">
+					comment = <"Komt overeen met FHIR Group.active.">
+				>
+				["at0010"] = <
+					text = <"Beschrijving">
+					description = <"Een beschrijving van de groep en haar doel.">
+				>
+				["at0011"] = <
+					text = <"Aantal leden">
+					description = <"Hoeveel leden de groep heeft, of had toen dit werd vastgelegd.">
+					comment = <"Komt overeen met FHIR Group.quantity.">
+				>
+				["at0012"] = <
+					text = <"Kenmerk">
+					description = <"Een eigenschap die de leden van de groep delen, of die geen enkel lid heeft.">
+					comment = <"Komt overeen met FHIR Group.characteristic.">
+				>
+				["at0013"] = <
+					text = <"Kenmerk">
+					description = <"De eigenschap, zoals een leeftijdscategorie, een diagnose of een woonplaats.">
+					comment = <"Codering heeft de voorkeur. Komt overeen met FHIR Group.characteristic.code.">
+				>
+				["at0014"] = <
+					text = <"Waarde">
+					description = <"De waarde die de leden voor de eigenschap hebben.">
+					comment = <"Komt overeen met FHIR Group.characteristic.value[x], waarvan het CodeableConcept hier tekst is en de Range een interval van hoeveelheden.">
+				>
+				["at0015"] = <
+					text = <"Uitsluiten">
+					description = <"Of de groep de partijen bevat die de eigenschap niet hebben (true) in plaats van de partijen die haar wel hebben (false).">
+					comment = <"Komt overeen met FHIR Group.characteristic.exclude.">
+				>
+				["at0016"] = <
+					text = <"Periode">
+					description = <"De periode waarin de eigenschap van toepassing is.">
+					comment = <"Komt overeen met FHIR Group.characteristic.period.">
+				>
+				["at0017"] = <
+					text = <"Aanvullende details">
+					description = <"Verdere details over de groep die voor een specifiek gebruik nodig zijn.">
+				>
+				["at0018"] = <
+					text = <"Groepsnaam">
+					description = <"Een naam waaronder de groep bekend is.">
+					comment = <"Komt overeen met FHIR Group.name.">
+				>
+				["at0019"] = <
+					text = <"Naamgegevens">
+					description = <"De naam.">
+				>
+				["at0020"] = <
+					text = <"Naam">
+					description = <"De naam van de groep, zoals die wordt weergegeven.">
+				>
+				["at0021"] = <
+					text = <"Contact">
+					description = <"Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin ze geldig zijn.">
+				>
+				["at0022"] = <
+					text = <"Elektronisch contact">
+					description = <"Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL.">
+				>
+				["at0023"] = <
+					text = <"Gegevens elektronisch contact">
+					description = <"De structuur die het elektronische adres bevat.">
+				>
+				["at0024"] = <
+					text = <"Elektronisch contact">
+					description = <"Het elektronische adres.">
+				>
+				["at0025"] = <
+					text = <"Relatie">
+					description = <"Het lidmaatschap van de groep van een organisatie of van een andere groep, zoals de organisatie die de groep beheert.">
+					comment = <"Komt overeen met FHIR Group.managingEntity, voor zover dat een organisatie is. Leden worden hier niet vermeld: een lid legt zijn lidmaatschap van de groep vast als een eigen relatie.">
 				>
 			>
 		>

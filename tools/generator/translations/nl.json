@@ -1,0 +1,1692 @@
+{
+ "openEHR-DEMOGRAPHIC-AGENT.agent.v1": {
+  "description": {
+   "purpose": "Het vastleggen van een niet-menselijke actor, zoals een softwaretoepassing, een apparaat of een dienst, als partij in een demografische dienst.",
+   "use": "Te gebruiken voor een actor die geen persoon, organisatie of groep is: een toepassing die vastleggingen indient, een apparaat dat gegevens registreert, een dienst die vastleggingen uitwisselt. Leg de organisatie namens wie de agent handelt vast als relatie 'handelt namens'. Voeg voor een medisch hulpmiddel het CKM-cluster Medical device toe.",
+   "misuse": "Niet voor een persoon die een apparaat of een toepassing gebruikt. Niet voor een apparaat als klinische inhoud over een patiënt, zoals een implantaat: gebruik daarvoor het CKM-cluster Medical device in het dossier.",
+   "keywords": [
+    "agent",
+    "software",
+    "softwaretoepassing",
+    "toepassing",
+    "apparaat",
+    "systeem",
+    "dienst",
+    "demografie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Agent",
+    "description": "Een niet-menselijke actor, zoals een softwaretoepassing, een apparaat of een dienst, die deelneemt aan de zorg of aan de uitwisseling van vastleggingen."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de agent."
+   },
+   "at0002": {
+    "text": "Identificatie",
+    "description": "Een identificatie van de agent, zoals een client-id, een serienummer of een unieke hulpmiddelidentificatie.",
+    "comment": "Komt overeen met FHIR Device.identifier."
+   },
+   "at0003": {
+    "text": "Agenttype",
+    "description": "Het soort agent.",
+    "comment": "Komt overeen met FHIR Device.type."
+   },
+   "at0004": {
+    "text": "Softwaretoepassing",
+    "description": "Een programma dat als actor optreedt, zoals een klinische toepassing of een integratie-engine."
+   },
+   "at0005": {
+    "text": "Apparaat",
+    "description": "Een fysiek apparaat, zoals een medisch hulpmiddel of een monitor."
+   },
+   "at0006": {
+    "text": "Dienst",
+    "description": "Een dienst die zelfstandig handelt, zoals een geplande taak of een systeem op afstand."
+   },
+   "at0007": {
+    "text": "Beschrijving",
+    "description": "Een beschrijving van de agent."
+   },
+   "at0008": {
+    "text": "Fabrikant",
+    "description": "De organisatie die de agent maakt of uitgeeft.",
+    "comment": "Komt overeen met FHIR Device.manufacturer."
+   },
+   "at0009": {
+    "text": "Model",
+    "description": "De model- of productnaam.",
+    "comment": "Komt overeen met FHIR Device.modelNumber."
+   },
+   "at0010": {
+    "text": "Versie",
+    "description": "Een versie van de agent of van een van zijn onderdelen.",
+    "comment": "Komt overeen met FHIR Device.version."
+   },
+   "at0011": {
+    "text": "Status",
+    "description": "Of de agent in gebruik is.",
+    "comment": "De codes komen overeen met FHIR R4 FHIRDeviceStatus."
+   },
+   "at0012": {
+    "text": "Actief",
+    "description": "De agent is in gebruik. FHIR FHIRDeviceStatus code active."
+   },
+   "at0013": {
+    "text": "Inactief",
+    "description": "De agent is niet in gebruik. FHIR FHIRDeviceStatus code inactive."
+   },
+   "at0014": {
+    "text": "Foutief ingevoerd",
+    "description": "De agent is per vergissing vastgelegd. FHIR FHIRDeviceStatus code entered-in-error."
+   },
+   "at0015": {
+    "text": "Onbekend",
+    "description": "Het is niet bekend of de agent in gebruik is. FHIR FHIRDeviceStatus code unknown."
+   },
+   "at0016": {
+    "text": "Apparaatdetails",
+    "description": "Details van het medisch hulpmiddel, wanneer de agent een medisch hulpmiddel is."
+   },
+   "at0017": {
+    "text": "Aanvullende details",
+    "description": "Verdere details over de agent die voor een bepaald gebruik nodig zijn."
+   },
+   "at0018": {
+    "text": "Agentnaam",
+    "description": "Een naam waaronder de agent bekend is.",
+    "comment": "De naam van de PARTY_IDENTITY is de soort naam. De codes komen overeen met FHIR R4 DeviceNameType."
+   },
+   "at0019": {
+    "text": "Gebruiksvriendelijke naam",
+    "description": "De naam waaronder gebruikers de agent kennen. FHIR DeviceNameType code user-friendly-name."
+   },
+   "at0020": {
+    "text": "Naam volgens fabrikant",
+    "description": "De naam die de fabrikant aan de agent geeft. FHIR DeviceNameType code manufacturer-name."
+   },
+   "at0021": {
+    "text": "Modelnaam",
+    "description": "De naam van het model. FHIR DeviceNameType code model-name."
+   },
+   "at0022": {
+    "text": "Overig",
+    "description": "Een ander soort naam. FHIR DeviceNameType code other."
+   },
+   "at0023": {
+    "text": "Naamgegevens",
+    "description": "De naam."
+   },
+   "at0024": {
+    "text": "Naam",
+    "description": "De naam van de agent, zoals die wordt weergegeven."
+   },
+   "at0025": {
+    "text": "Contact",
+    "description": "Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin zij geldig zijn."
+   },
+   "at0026": {
+    "text": "Elektronisch contact",
+    "description": "Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL."
+   },
+   "at0027": {
+    "text": "Gegevens elektronisch contact",
+    "description": "De structuur die het elektronische adres bevat."
+   },
+   "at0028": {
+    "text": "Elektronisch contact",
+    "description": "Het elektronische adres."
+   },
+   "at0029": {
+    "text": "Relatie",
+    "description": "Een relatie die de agent heeft met een andere partij."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1": {
+  "description": {
+   "purpose": "Om korte annotaties over een partij vast te leggen, elk onder een sleutel die een implementatie kiest, zoals een code die een ander systeem voor de partij gebruikt of een notitie voor de planning.",
+   "use": "Te gebruiken in de details van een organisatie, een agent of een groep, één cluster per partij, met één element Annotatie per sleutel. De naam van het element is de sleutel: leg de betekenis van elke sleutel vast in de documentatie van de implementatie. Instellingen voor de weergave van een partij, zoals een kleur, kunnen in plaats daarvan als ITEM_TAG worden bewaard, als de dienst dat ondersteunt.",
+   "misuse": "Niet voor een identificerende waarde, zoals de naam van een persoon of een nationaal nummer: die zou ontsnappen aan de maskering die een dienst op identificerende elementen toepast. Niet voor iets wat een ander archetype of een ander knooppunt bevat, zoals een identificatie, een adres of een planningsgegeven. Niet voor klinische inhoud.",
+   "keywords": [
+    "annotatie",
+    "notitie",
+    "label",
+    "sleutel",
+    "uitbreiding"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Annotaties",
+    "description": "Korte annotaties over een partij, elk bewaard onder een sleutel die een implementatie kiest."
+   },
+   "at0001": {
+    "text": "Annotatie",
+    "description": "Eén annotatie: de naam ervan is de sleutel, de waarde ervan de annotatie.",
+    "comment": "De naam van het ELEMENT is de sleutel, en een implementatie kiest haar eigen sleutels; een query noemt er één als items[at0001, 'key']. FHIR R4 heeft geen kernelement voor zulke waarden: het legt ze vast als extensies."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1": {
+  "description": {
+   "purpose": "Om de dekking van de kosten van zorg voor een persoon vast te leggen: wie betaalt, onder welk nummer en welke polis, en voor welke periode.",
+   "use": "Te gebruiken in de details van de partij van een patiënt, één cluster per dekking. De betaler kan een verzekeraar zijn of een andere betaler, zoals een overheidsinstantie die de zorg voor een persoon betaalt op grond van een betalingsafspraak of op grond van de woonplaats van de persoon: leg de identificatie en de naam daarvan vast als die van de betaler, en de periode waarvoor deze betaalt als de dekkingsperiode. Leg de laatste controle van de dekking bij de betaler of in een register vast als het tijdstip Laatst gecontroleerd.",
+   "misuse": "Niet voor declaraties of facturen. Niet voor de eigen gegevens van de betaler: die horen bij de ORGANISATION-partij van de betaler. Niet voor een afbeelding of een scan van een verzekeringspas.",
+   "keywords": [
+    "zorgverzekering",
+    "dekking",
+    "verzekeraar",
+    "betaler",
+    "polis",
+    "verzekerdennummer"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Zorgverzekering",
+    "description": "Dekking van de kosten van de zorg voor een persoon door een verzekeraar of een andere betaler."
+   },
+   "at0001": {
+    "text": "Identificatie dekking",
+    "description": "Een andere identificatie van de dekking, zoals een polis- of certificaatnummer, of de identificatie van de dekking in een ander systeem.",
+    "comment": "Komt overeen met FHIR Coverage.identifier."
+   },
+   "at0002": {
+    "text": "Verzekerdennummer",
+    "description": "Het nummer waaronder de betaler de verzekerde persoon kent.",
+    "comment": "Leg de soort nummer vast in type (bijvoorbeeld HL7 v2 table 0203 code MB, lidnummer) en de betaler in issuer. Komt overeen met FHIR Coverage.identifier van type MB, en ook met Coverage.subscriberId als de verzekerde persoon zelf de verzekeringnemer is."
+   },
+   "at0003": {
+    "text": "Verzekeringssoort",
+    "description": "De soort dekking, zoals een basisverzekering of een aanvullende zorgverzekering.",
+    "comment": "Codering heeft de voorkeur. Komt overeen met FHIR Coverage.type."
+   },
+   "at0004": {
+    "text": "Laatst gecontroleerd",
+    "description": "Wanneer de dekking voor het laatst is gecontroleerd bij de betaler of in een register.",
+    "comment": "FHIR R4 Coverage heeft hiervoor geen element; een CoverageEligibilityResponse legt zo'n controle vast."
+   },
+   "at0005": {
+    "text": "Polis",
+    "description": "De polis binnen de soort dekking, zoals een pakket met een eigen naam.",
+    "comment": "Codering heeft de voorkeur. Komt overeen met FHIR Coverage.class van type plan: de value en de name daarvan."
+   },
+   "at0006": {
+    "text": "Dekkingsperiode",
+    "description": "De periode waarin de dekking geldt.",
+    "comment": "Of de dekking actueel is, volgt uit de periode. Komt overeen met FHIR Coverage.period."
+   },
+   "at0007": {
+    "text": "Identificatie betaler",
+    "description": "Een identificatie van de verzekeraar of andere betaler.",
+    "comment": "Leg het schema, zoals een nationaal register van verzekeraars, vast in type en het register in issuer. Een lezer vindt de ORGANISATION-partij van de betaler via dezelfde identificatie. Komt overeen met FHIR Coverage.payor."
+   },
+   "at0008": {
+    "text": "Naam betaler",
+    "description": "De naam van de verzekeraar of andere betaler.",
+    "comment": "Komt overeen met de display van FHIR Coverage.payor."
+   },
+   "at0009": {
+    "text": "Toelichting",
+    "description": "Een notitie over de dekking."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1": {
+  "description": {
+   "purpose": "Om een document vast te leggen waarmee de identiteit van een persoon wordt vastgesteld, zoals een paspoort, een identiteitskaart of een rijbewijs: de soort, het nummer en de geldigheid ervan, een controle in een register van verloren en gestolen documenten, en wie de identiteit aan de hand ervan heeft vastgesteld en wanneer.",
+   "use": "Te gebruiken in de details van de partij van een patiënt, één cluster per document. Waar een zorgaanbieder de identiteit van een patiënt aan de hand van een document moet vaststellen voordat deze zorg verleent, leggen Geverifieerd door en Geverifieerd op vast dat dit is gebeurd.",
+   "misuse": "Niet voor een afbeelding of een scan van het document: leg alleen de gegevens ervan vast. Niet voor andere identificaties van de persoon, zoals een nationaal persoonsnummer: leg die vast als identificaties van de persoon.",
+   "keywords": [
+    "identiteitsbewijs",
+    "paspoort",
+    "identiteitskaart",
+    "rijbewijs",
+    "verblijfsdocument",
+    "identificatie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Identiteitsbewijs",
+    "description": "Een document waarmee de identiteit van een persoon wordt vastgesteld, zoals een paspoort of een identiteitskaart, in de vorm waarin het is getoond en gecontroleerd."
+   },
+   "at0001": {
+    "text": "Documentidentificatie",
+    "description": "Het nummer van het document.",
+    "comment": "Leg het land of de instantie van uitgifte vast in issuer, en de code van het document uit HL7 v2 table 0203, als het die heeft, in type. FHIR R4 legt het vast als een Patient.identifier van dat type."
+   },
+   "at0002": {
+    "text": "Soort document",
+    "description": "De soort document."
+   },
+   "at0003": {
+    "text": "Geldig tot",
+    "description": "De laatste datum waarop het document geldig is."
+   },
+   "at0004": {
+    "text": "Register gecontroleerd op",
+    "description": "Wanneer het document is gecontroleerd in een register van verloren en gestolen documenten."
+   },
+   "at0005": {
+    "text": "Uitkomst registercontrole",
+    "description": "Wat de controle in een register van verloren en gestolen documenten heeft opgeleverd."
+   },
+   "at0007": {
+    "text": "Toelichting",
+    "description": "Een notitie over het document of de controle ervan."
+   },
+   "at0008": {
+    "text": "Geverifieerd door",
+    "description": "Een identificatie van degene die het document heeft gezien en aan de hand daarvan de identiteit van de persoon heeft vastgesteld, zoals het registratienummer van een zorgverlener."
+   },
+   "at0009": {
+    "text": "Geverifieerd op",
+    "description": "Wanneer een medewerker het document heeft gezien en aan de hand daarvan de identiteit van de persoon heeft vastgesteld."
+   },
+   "at0010": {
+    "text": "Paspoort",
+    "description": "Een paspoort. HL7 v2 table 0203 code PPN."
+   },
+   "at0011": {
+    "text": "Nationale identiteitskaart",
+    "description": "Een identiteitskaart die een staat uitgeeft aan zijn burgers of ingezetenen."
+   },
+   "at0012": {
+    "text": "Rijbewijs",
+    "description": "Een rijbewijs. HL7 v2 table 0203 code DL."
+   },
+   "at0013": {
+    "text": "Verblijfsdocument",
+    "description": "Een document dat een vreemdeling toestaat in een land te verblijven."
+   },
+   "at0014": {
+    "text": "Overig",
+    "description": "Een ander document waarmee de identiteit van een persoon wordt vastgesteld."
+   },
+   "at0015": {
+    "text": "Niet gemeld",
+    "description": "Het register meldt het document niet als verloren of gestolen."
+   },
+   "at0016": {
+    "text": "Gemeld als verloren of gestolen",
+    "description": "Het register meldt het document als verloren of gestolen."
+   },
+   "at0017": {
+    "text": "Onbekend",
+    "description": "Het register heeft geen antwoord over het document gegeven."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-CLUSTER.location.v1": {
+  "description": {
+   "purpose": "Om een plaats vast te leggen waar zorg plaatsvindt, zoals een afdeling, een kamer of een bed: de code, naam, soort en status ervan, de perioden waarin de plaats niet mag worden gebruikt, de plaatsen daarbinnen en hoe de plaats planbaar is.",
+   "use": "Te gebruiken in de details van de ORGANISATION die de plaats beheert, één cluster per plaats. Een locatie bevat de plaatsen daarbinnen als sublocaties, zoals een kamer haar bedden.",
+   "misuse": "Niet voor een vestiging, een gebouw of een vleugel met een eigen identiteit, zoals eigen identificaties of contactgegevens: dat is een ORGANISATION, die met een relatie onderdeel van is gekoppeld aan de organisatie waartoe die behoort. Niet voor het adres van een persoon: gebruik daarvoor een adres. Niet voor de vraag of een plaats bezet is: dat volgt uit de opnames.",
+   "keywords": [
+    "locatie",
+    "afdeling",
+    "kamer",
+    "bed",
+    "voorziening"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Locatie",
+    "description": "Een plaats waar zorg plaatsvindt, zoals een afdeling, een kamer of een bed."
+   },
+   "at0001": {
+    "text": "Locatiecode",
+    "description": "Een code die de locatie identificeert binnen de organisatie die haar beheert.",
+    "comment": "Komt overeen met FHIR Location.identifier."
+   },
+   "at0002": {
+    "text": "Blokkadeperiode",
+    "description": "Een periode waarin de locatie niet mag worden gebruikt, bijvoorbeeld voor onderhoud.",
+    "comment": "FHIR R4 heeft hiervoor geen element. Of de locatie bezet is, wordt hier niet vastgelegd: dat volgt uit de opnames."
+   },
+   "at0003": {
+    "text": "Status",
+    "description": "Of de locatie in gebruik is.",
+    "comment": "De codes komen overeen met FHIR LocationStatus. Komt overeen met FHIR Location.status."
+   },
+   "at0004": {
+    "text": "Actief",
+    "description": "De locatie is in gebruik. FHIR LocationStatus code active."
+   },
+   "at0005": {
+    "text": "Opgeschort",
+    "description": "De locatie is tijdelijk gesloten. FHIR LocationStatus code suspended."
+   },
+   "at0006": {
+    "text": "Inactief",
+    "description": "De locatie wordt niet meer gebruikt. FHIR LocationStatus code inactive."
+   },
+   "at0007": {
+    "text": "Naam",
+    "description": "De naam van de locatie, zoals mensen die gebruiken.",
+    "comment": "Komt overeen met FHIR Location.name."
+   },
+   "at0008": {
+    "text": "Fysiek type",
+    "description": "De soort plaats.",
+    "comment": "De codes komen één op één overeen met het FHIR R4-codesysteem location-physical-type. Komt overeen met FHIR Location.physicalType."
+   },
+   "at0009": {
+    "text": "Toelichting",
+    "description": "Een notitie over de locatie.",
+    "comment": "Komt overeen met FHIR Location.description."
+   },
+   "at0010": {
+    "text": "Sublocatie",
+    "description": "Een locatie binnen deze locatie, zoals een bed in een kamer.",
+    "comment": "Komt overeen met FHIR Location.partOf, gelezen vanuit het onderdeel."
+   },
+   "at0011": {
+    "text": "Terrein",
+    "description": "Een verzameling gebouwen of andere locaties, zoals een vestiging of een campus. FHIR location-physical-type code si."
+   },
+   "at0012": {
+    "text": "Gebouw",
+    "description": "Elk gebouw of bouwwerk, dat kamers, gangen en vleugels kan bevatten. FHIR location-physical-type code bu."
+   },
+   "at0013": {
+    "text": "Vleugel",
+    "description": "Een vleugel van een gebouw, die vaak verdiepingen, kamers en gangen bevat. FHIR location-physical-type code wi."
+   },
+   "at0014": {
+    "text": "Afdeling",
+    "description": "Een deel van een medische voorziening dat kamers en andere soorten locaties kan bevatten. FHIR location-physical-type code wa."
+   },
+   "at0015": {
+    "text": "Verdieping",
+    "description": "Een verdieping in een gebouw of bouwwerk met meerdere verdiepingen. FHIR location-physical-type code lvl."
+   },
+   "at0016": {
+    "text": "Gang",
+    "description": "Een gang in een gebouw, die kamers met elkaar kan verbinden. FHIR location-physical-type code co."
+   },
+   "at0017": {
+    "text": "Kamer",
+    "description": "Een ruimte die als kamer is toegewezen, met of zonder muren en dak. FHIR location-physical-type code ro."
+   },
+   "at0018": {
+    "text": "Bed",
+    "description": "Een ruimte die is toegewezen om op te slapen of te liggen: niet het bed of de brancard die kan worden verplaatst, maar de ruimte die deze inneemt. FHIR location-physical-type code bd."
+   },
+   "at0019": {
+    "text": "Voertuig",
+    "description": "Een vervoermiddel. FHIR location-physical-type code ve."
+   },
+   "at0020": {
+    "text": "Woning",
+    "description": "Een woonruimte, meestal de plaats waar een persoon of een patiënt woont. FHIR location-physical-type code ho."
+   },
+   "at0021": {
+    "text": "Kast",
+    "description": "Een opbergruimte voor goederen, apparatuur, geneesmiddelen of andere voorwerpen. FHIR location-physical-type code ca."
+   },
+   "at0022": {
+    "text": "Weg",
+    "description": "Een pad met een naam tussen twee punten. FHIR location-physical-type code rd."
+   },
+   "at0023": {
+    "text": "Gebied",
+    "description": "Een afgebakend fysiek gebied, zoals een gebied met overstromingsrisico, een regio of een postcodegebied. FHIR location-physical-type code area."
+   },
+   "at0024": {
+    "text": "Rechtsgebied",
+    "description": "Een ruim bereik dat een conceptueel domein omvat, zoals een land, een provincie of deelstaat, of een bedrijf, en niet alleen een fysieke begrenzing. FHIR location-physical-type code jdn."
+   },
+   "at0025": {
+    "text": "Standaardkenmerk",
+    "description": "Een kenmerk dat een verblijf op de locatie heeft, tenzij anders vermeld, zoals een zorgniveau of een beveiligingsniveau.",
+    "comment": "Codering heeft de voorkeur. FHIR R4 heeft hiervoor geen element."
+   },
+   "at0026": {
+    "text": "Planning",
+    "description": "Of en hoe de locatie planbaar is."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1": {
+  "description": {
+   "purpose": "Om vast te leggen of en hoe een middel planbaar is: een locatie, een apparaat of een eenheid van een organisatie.",
+   "use": "Te gebruiken in de details van de partij of de locatie die het middel is, één cluster daarvoor: het middel is datgene waarin het cluster is opgenomen, zoals FHIR Schedule.actor het benoemt. Een apparaat dat in een kamer of bij een bed staat, legt de code van die locatie vast.",
+   "misuse": "Niet voor afspraken, tijdsloten of openingstijden: die horen bij een planningsdienst. Niet voor de beschikbaarheid van een persoon.",
+   "keywords": [
+    "planning",
+    "inplannen",
+    "capaciteit",
+    "middel",
+    "afspraak"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Planning",
+    "description": "Of en hoe een middel planbaar is."
+   },
+   "at0001": {
+    "text": "Planbaar",
+    "description": "Of het middel planbaar is.",
+    "comment": "Komt overeen met FHIR Schedule.active."
+   },
+   "at0002": {
+    "text": "Capaciteit",
+    "description": "Hoeveel afspraken of verblijven het middel tegelijkertijd kan opnemen.",
+    "comment": "FHIR R4 Schedule heeft hiervoor geen element."
+   },
+   "at0003": {
+    "text": "Locatie",
+    "description": "Voor een apparaat of een ander middel dat wordt verplaatst: de code van de locatie waar het zich bevindt, zoals vastgelegd in de locatiecode van die locatie.",
+    "comment": "Komt overeen met FHIR Device.location."
+   },
+   "at0004": {
+    "text": "Toelichting",
+    "description": "Een notitie over het plannen van het middel.",
+    "comment": "Komt overeen met FHIR Schedule.comment."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-GROUP.care_team.v1": {
+  "description": {
+   "purpose": "Het vastleggen van een zorgteam: een groep zorgverleners, en mogelijk anderen, die de zorg voor een of meer patiënten plannen en coördineren.",
+   "use": "Te gebruiken voor een zorgteam als partij in een demografische dienst. De leden en patiënten van het team worden niet in het team vermeld: elk lid legt een lidmaatschapsrelatie met het team vast en elke patiënt een zorgrelatie, zodat het team bij beide de doelpartij is.",
+   "misuse": "Niet voor een organisatie met een juridische of bestuurlijke status: gebruik een ORGANISATION. Niet voor een huishouden of een andere informele groep personen die niet rond zorg is georganiseerd.",
+   "keywords": [
+    "zorgteam",
+    "team",
+    "groep",
+    "multidisciplinair team",
+    "demografie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Zorgteam",
+    "description": "Een groep zorgverleners, en mogelijk anderen, die de zorg voor een of meer patiënten plannen en coördineren."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over het zorgteam."
+   },
+   "at0002": {
+    "text": "Identificatie",
+    "description": "Een identificatie van het zorgteam.",
+    "comment": "Komt overeen met FHIR CareTeam.identifier."
+   },
+   "at0003": {
+    "text": "Status",
+    "description": "De status van het zorgteam.",
+    "comment": "De codes komen overeen met FHIR R4 CareTeamStatus."
+   },
+   "at0004": {
+    "text": "Voorgesteld",
+    "description": "Het team is gepland maar nog niet actief. FHIR CareTeamStatus code proposed."
+   },
+   "at0005": {
+    "text": "Actief",
+    "description": "Het team is actief. FHIR CareTeamStatus code active."
+   },
+   "at0006": {
+    "text": "Opgeschort",
+    "description": "Het team is tijdelijk stilgelegd. FHIR CareTeamStatus code suspended."
+   },
+   "at0007": {
+    "text": "Inactief",
+    "description": "Het team treedt niet meer op. FHIR CareTeamStatus code inactive."
+   },
+   "at0008": {
+    "text": "Foutief ingevoerd",
+    "description": "Het team is ten onrechte vastgelegd. FHIR CareTeamStatus code entered-in-error."
+   },
+   "at0009": {
+    "text": "Categorie",
+    "description": "Het soort zorgteam.",
+    "comment": "De codes zijn die van de FHIR R4-waardelijst care-team-category, gebonden aan LOINC."
+   },
+   "at0010": {
+    "text": "Zorgteam gericht op een gebeurtenis",
+    "description": "Een team voor één gebeurtenis, zoals een verrichting."
+   },
+   "at0011": {
+    "text": "Zorgteam gericht op een zorgcontact",
+    "description": "Een team voor één zorgcontact."
+   },
+   "at0012": {
+    "text": "Zorgteam gericht op een zorgepisode",
+    "description": "Een team voor een zorgepisode."
+   },
+   "at0013": {
+    "text": "Zorgteam gericht op een aandoening",
+    "description": "Een team voor een aandoening, zoals een chronische ziekte."
+   },
+   "at0014": {
+    "text": "Zorgteam gericht op langdurige zorgcoördinatie",
+    "description": "Een team dat de zorg over langere tijd coördineert."
+   },
+   "at0015": {
+    "text": "Zorgteam gericht op zorg en diensten thuis en in de wijk (HCBS)",
+    "description": "Een team voor zorg en diensten thuis en in de wijk."
+   },
+   "at0016": {
+    "text": "Zorgteam gericht op klinisch onderzoek",
+    "description": "Een team voor een klinisch wetenschappelijk onderzoek."
+   },
+   "at0017": {
+    "text": "Zorgteam gericht op publieke gezondheid",
+    "description": "Een team met een doel op het gebied van publieke gezondheid."
+   },
+   "at0018": {
+    "text": "Periode",
+    "description": "De periode waarin het team actief is of was.",
+    "comment": "Komt overeen met FHIR CareTeam.period."
+   },
+   "at0019": {
+    "text": "Reden",
+    "description": "Waarom het team bestaat, zoals de aandoening waarop het zich richt.",
+    "comment": "Komt overeen met FHIR CareTeam.reasonCode."
+   },
+   "at0020": {
+    "text": "Toelichting",
+    "description": "Een notitie over het team.",
+    "comment": "Komt overeen met FHIR CareTeam.note."
+   },
+   "at0021": {
+    "text": "Aanvullende details",
+    "description": "Verdere details over het team die voor een specifiek gebruik nodig zijn."
+   },
+   "at0022": {
+    "text": "Teamnaam",
+    "description": "De naam waaronder het team bekend is."
+   },
+   "at0023": {
+    "text": "Naamgegevens",
+    "description": "De naam."
+   },
+   "at0024": {
+    "text": "Naam",
+    "description": "De naam van het team, zoals die wordt weergegeven."
+   },
+   "at0025": {
+    "text": "Contact",
+    "description": "Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin ze geldig zijn."
+   },
+   "at0026": {
+    "text": "Elektronisch contact",
+    "description": "Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL."
+   },
+   "at0027": {
+    "text": "Gegevens elektronisch contact",
+    "description": "De structuur die het elektronische adres bevat."
+   },
+   "at0028": {
+    "text": "Elektronisch contact",
+    "description": "Het elektronische adres."
+   },
+   "at0029": {
+    "text": "Relatie",
+    "description": "Het lidmaatschap van het team van een organisatie, zoals de organisatie die het team beheert.",
+    "comment": "Komt overeen met FHIR CareTeam.managingOrganization. Leden worden hier niet vermeld: een lid legt zijn lidmaatschap van het team vast als een eigen relatie."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-GROUP.group.v1": {
+  "description": {
+   "purpose": "Het vastleggen van een groep partijen als partij in een demografische dienst: de namen, de identificaties, het soort leden, de kenmerken die de leden delen en de elektronische contactgegevens.",
+   "use": "Te gebruiken voor een groep zonder eigen juridische of bestuurlijke status: een huishouden, een patiëntencohort, een team dat geen zorgteam is, een groep apparaten. De leden van de groep worden niet in de groep vermeld: elk lid legt een lidmaatschapsrelatie met de groep vast, zodat de groep de doelpartij is. Een groep kan haar leden in plaats daarvan beschrijven aan de hand van de kenmerken die ze delen, zonder er een te vermelden.",
+   "misuse": "Niet voor een organisatie of een afdeling met een juridische of bestuurlijke status: gebruik een ORGANISATION. Niet voor een zorgteam: gebruik het archetype voor een zorgteam.",
+   "keywords": [
+    "groep",
+    "huishouden",
+    "cohort",
+    "team",
+    "leden",
+    "demografie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Groep",
+    "description": "Een groep partijen die met een bepaald doel is gevormd maar geen eigen juridische of bestuurlijke status heeft, zoals een huishouden, een patiëntencohort of een team."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de groep."
+   },
+   "at0002": {
+    "text": "Identificatie",
+    "description": "Een identificatie van de groep.",
+    "comment": "Komt overeen met FHIR Group.identifier."
+   },
+   "at0003": {
+    "text": "Soort leden",
+    "description": "Het soort partij dat de leden van de groep zijn.",
+    "comment": "De codes zijn die van FHIR R4 GroupType waarvan de leden partijen kunnen zijn; animal, medication en substance zijn dat niet. Leg een groep van gemengde soorten vast als tekst. Komt overeen met FHIR Group.type."
+   },
+   "at0004": {
+    "text": "Persoon",
+    "description": "De leden zijn personen, zoals patiënten of familieleden. FHIR GroupType code person."
+   },
+   "at0005": {
+    "text": "Zorgverlener",
+    "description": "De leden zijn zorgverleners. FHIR GroupType code practitioner."
+   },
+   "at0006": {
+    "text": "Apparaat",
+    "description": "De leden zijn apparaten of andere agents. FHIR GroupType code device."
+   },
+   "at0007": {
+    "text": "Soort groep",
+    "description": "Wat de groep is, zoals een huishouden, een afdelingsteam of een onderzoekscohort.",
+    "comment": "Codering heeft de voorkeur, bijvoorbeeld met SNOMED CT. Komt overeen met FHIR Group.code."
+   },
+   "at0008": {
+    "text": "Feitelijk",
+    "description": "Of de groep voor bepaalde partijen staat (true) of aan de hand van haar kenmerken de partijen beschrijft die tot de groep kunnen behoren (false).",
+    "comment": "Komt overeen met FHIR Group.actual. Leden van een feitelijke groep leggen hun lidmaatschap ervan zelf vast."
+   },
+   "at0009": {
+    "text": "Actief",
+    "description": "Of de registratie van de groep in gebruik is.",
+    "comment": "Komt overeen met FHIR Group.active."
+   },
+   "at0010": {
+    "text": "Beschrijving",
+    "description": "Een beschrijving van de groep en haar doel."
+   },
+   "at0011": {
+    "text": "Aantal leden",
+    "description": "Hoeveel leden de groep heeft, of had toen dit werd vastgelegd.",
+    "comment": "Komt overeen met FHIR Group.quantity."
+   },
+   "at0012": {
+    "text": "Kenmerk",
+    "description": "Een eigenschap die de leden van de groep delen, of die geen enkel lid heeft.",
+    "comment": "Komt overeen met FHIR Group.characteristic."
+   },
+   "at0013": {
+    "text": "Kenmerk",
+    "description": "De eigenschap, zoals een leeftijdscategorie, een diagnose of een woonplaats.",
+    "comment": "Codering heeft de voorkeur. Komt overeen met FHIR Group.characteristic.code."
+   },
+   "at0014": {
+    "text": "Waarde",
+    "description": "De waarde die de leden voor de eigenschap hebben.",
+    "comment": "Komt overeen met FHIR Group.characteristic.value[x], waarvan het CodeableConcept hier tekst is en de Range een interval van hoeveelheden."
+   },
+   "at0015": {
+    "text": "Uitsluiten",
+    "description": "Of de groep de partijen bevat die de eigenschap niet hebben (true) in plaats van de partijen die haar wel hebben (false).",
+    "comment": "Komt overeen met FHIR Group.characteristic.exclude."
+   },
+   "at0016": {
+    "text": "Periode",
+    "description": "De periode waarin de eigenschap van toepassing is.",
+    "comment": "Komt overeen met FHIR Group.characteristic.period."
+   },
+   "at0017": {
+    "text": "Aanvullende details",
+    "description": "Verdere details over de groep die voor een specifiek gebruik nodig zijn."
+   },
+   "at0018": {
+    "text": "Groepsnaam",
+    "description": "Een naam waaronder de groep bekend is.",
+    "comment": "Komt overeen met FHIR Group.name."
+   },
+   "at0019": {
+    "text": "Naamgegevens",
+    "description": "De naam."
+   },
+   "at0020": {
+    "text": "Naam",
+    "description": "De naam van de groep, zoals die wordt weergegeven."
+   },
+   "at0021": {
+    "text": "Contact",
+    "description": "Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin ze geldig zijn."
+   },
+   "at0022": {
+    "text": "Elektronisch contact",
+    "description": "Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL."
+   },
+   "at0023": {
+    "text": "Gegevens elektronisch contact",
+    "description": "De structuur die het elektronische adres bevat."
+   },
+   "at0024": {
+    "text": "Elektronisch contact",
+    "description": "Het elektronische adres."
+   },
+   "at0025": {
+    "text": "Relatie",
+    "description": "Het lidmaatschap van de groep van een organisatie of van een andere groep, zoals de organisatie die de groep beheert.",
+    "comment": "Komt overeen met FHIR Group.managingEntity, voor zover dat een organisatie is. Leden worden hier niet vermeld: een lid legt zijn lidmaatschap van de groep vast als een eigen relatie."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v1": {
+  "description": {
+   "purpose": "Het vastleggen van een organisatie als partij in een demografische dienst: haar identificaties, namen, type, contacten en contactpersonen, en de relaties die zij heeft met andere partijen, zoals de organisatie waarvan zij onderdeel is.",
+   "use": "Te gebruiken voor elke organisatie met een juridische of administratieve status die een demografische dienst bijhoudt: een ziekenhuis, een praktijk, een afdeling of een verpleegafdeling, een laboratorium, een verzekeraar, een overheidsinstantie. Namen zijn PARTY_IDENTITY's die naar hun soort zijn benoemd; identificaties staan in details. Een onderdeel van een organisatie legt de organisatie waarvan het deel uitmaakt vast als relatie 'onderdeel van'. Zo wordt een hiërarchie gelezen vanaf de kleinste onderdelen naar boven.",
+   "misuse": "Niet voor een informele of functionele groep partijen, zoals een zorgteam of een huishouden: gebruik daarvoor een GROUP. Niet voor de locatie waar zorg plaatsvindt, zoals een kamer of een bed. Niet voor een organisatie die in klinische inhoud wordt genoemd: gebruik daarvoor het CKM-cluster Organisation in het dossier.",
+   "keywords": [
+    "organisatie",
+    "instelling",
+    "zorgaanbieder",
+    "ziekenhuis",
+    "afdeling",
+    "praktijk",
+    "verzekeraar",
+    "demografie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Organisatie",
+    "description": "Een organisatie met een juridische of administratieve status, zoals een ziekenhuis, een praktijk, een afdeling van een van beide, een verzekeraar of een overheidsinstantie."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de organisatie, anders dan namen en contacten."
+   },
+   "at0002": {
+    "text": "Identificatie",
+    "description": "Een identificatie die voor de organisatie is uitgegeven, zoals een nummer uit een nationaal zorgaanbiedersregister, een KvK-nummer of een fiscaal nummer.",
+    "comment": "Leg de soort identificatie vast in type (bijvoorbeeld HL7 v2-tabel 0203, code XX, organisatie-identificatie), de instantie tot wier schema zij behoort in issuer, en de organisatie die haar heeft toegekend in assigner. Komt overeen met FHIR Organization.identifier."
+   },
+   "at0003": {
+    "text": "Organisatietype",
+    "description": "Het soort organisatie.",
+    "comment": "De codes komen overeen met die van de FHIR R4-waardelijst organization-type. Komt overeen met FHIR Organization.type."
+   },
+   "at0004": {
+    "text": "Zorgaanbieder",
+    "description": "Een organisatie die zorgdiensten verleent. FHIR organization-type code prov."
+   },
+   "at0005": {
+    "text": "Ziekenhuisafdeling",
+    "description": "Een afdeling of verpleegafdeling binnen een ziekenhuis. FHIR organization-type code dept."
+   },
+   "at0006": {
+    "text": "Organisatorisch team",
+    "description": "Een team van zorgverleners dat binnen een organisatie een specifieke functie vervult. FHIR organization-type code team."
+   },
+   "at0007": {
+    "text": "Overheid",
+    "description": "Een politiek orgaan, zoals een nationale, een regionale of een lokale overheid. FHIR organization-type code govt."
+   },
+   "at0008": {
+    "text": "Verzekeringsmaatschappij",
+    "description": "Een bedrijf dat verzekeringen aanbiedt, mogelijk ook zorgverzekeringen. FHIR organization-type code ins."
+   },
+   "at0009": {
+    "text": "Betaler",
+    "description": "Een organisatie die declaraties verwerkt of zorgaanbieders namens patiënten betaalt. FHIR organization-type code pay."
+   },
+   "at0010": {
+    "text": "Onderwijsinstelling",
+    "description": "Een instelling die voorzieningen voor onderwijs of onderzoek biedt. FHIR organization-type code edu."
+   },
+   "at0011": {
+    "text": "Religieuze instelling",
+    "description": "Een organisatie die deel uitmaakt van een religieuze instelling. FHIR organization-type code reli."
+   },
+   "at0012": {
+    "text": "Sponsor van klinisch onderzoek",
+    "description": "Een farmaceutische sponsor of een sponsor van klinisch onderzoek. FHIR organization-type code crs."
+   },
+   "at0013": {
+    "text": "Gemeenschapsgroep",
+    "description": "Een groep uit de gemeenschap zonder rechtspersoonlijkheid. FHIR organization-type code cg."
+   },
+   "at0014": {
+    "text": "Bedrijf of onderneming buiten de zorg",
+    "description": "Een geregistreerd bedrijf of een geregistreerde onderneming die niet onder een ander type valt. FHIR organization-type code bus."
+   },
+   "at0015": {
+    "text": "Overig",
+    "description": "Een ander soort organisatie. FHIR organization-type code other."
+   },
+   "at0016": {
+    "text": "Actief",
+    "description": "Of de registratie van de organisatie in gebruik is.",
+    "comment": "Komt overeen met FHIR Organization.active."
+   },
+   "at0017": {
+    "text": "Beschrijving",
+    "description": "Een beschrijving van de organisatie en van wat zij doet."
+   },
+   "at0018": {
+    "text": "Contactpersoon",
+    "description": "Een persoon die bij de organisatie kan worden benaderd, bijvoorbeeld voor facturering of voor administratie.",
+    "comment": "Leg het doel van het contact vast in het element Rol van het cluster, bijvoorbeeld met de FHIR contactentity-type-codes (BILL, ADMIN, HR, PAYOR, PATINF, PRESS). Komt overeen met FHIR Organization.contact."
+   },
+   "at0019": {
+    "text": "Aanvullende details",
+    "description": "Verdere details over de organisatie die voor een bepaald gebruik nodig zijn."
+   },
+   "at0020": {
+    "text": "Organisatienaam",
+    "description": "Een naam waaronder de organisatie bekend is.",
+    "comment": "De naam van de PARTY_IDENTITY is de soort naam. De soorten zijn die van het CKM-concept openEHR-DEMOGRAPHIC-PARTY_IDENTITY.organisation_name.v0, ontleend aan ISO/DTS 27527 over de identificatie van zorgaanbieders."
+   },
+   "at0021": {
+    "text": "Ondernemingsnaam",
+    "description": "De volledige naam van de organisatie, meestal gelijk aan haar geregistreerde naam. Komt overeen met FHIR Organization.name."
+   },
+   "at0022": {
+    "text": "Handelsnaam",
+    "description": "Een naam waaronder handel wordt gedreven. Komt overeen met FHIR Organization.alias."
+   },
+   "at0023": {
+    "text": "Lokaal gebruikte naam",
+    "description": "Een naam waaronder de organisatie lokaal bekend is, anders dan haar geregistreerde naam of haar handelsnaam. Komt overeen met FHIR Organization.alias."
+   },
+   "at0024": {
+    "text": "Verkorte naam",
+    "description": "Een korte of afgekorte naam. Komt overeen met FHIR Organization.alias."
+   },
+   "at0025": {
+    "text": "Naam van eenheid/sectie/divisie",
+    "description": "De naam van een eenheid, een sectie of een divisie met een eigen identiteit binnen de organisatie."
+   },
+   "at0026": {
+    "text": "Naam van dienstlocatie",
+    "description": "Een naam waarvan de locatie van een dienst een belangrijk deel uitmaakt, zoals een mobiele eenheid op een genoemde plek."
+   },
+   "at0027": {
+    "text": "Overig",
+    "description": "Een naam die tot geen van de bovenstaande soorten behoort."
+   },
+   "at0028": {
+    "text": "Onbekend",
+    "description": "Een naam van een onbekende soort."
+   },
+   "at0029": {
+    "text": "Naamgegevens",
+    "description": "De naam."
+   },
+   "at0030": {
+    "text": "Naam",
+    "description": "De naam van de organisatie, zoals die wordt weergegeven."
+   },
+   "at0031": {
+    "text": "Contact",
+    "description": "Een groep adressen waarop de organisatie voor één doel bereikbaar is, met de periode waarin zij geldig zijn.",
+    "comment": "De naam van het CONTACT is het doel ervan. De codes komen overeen met FHIR AddressUse en ContactPointUse, zonder home, dat FHIR voor een organisatie niet toestaat. De time_validity van het CONTACT is de gebruiksperiode. Komt overeen met FHIR Organization.address en Organization.telecom."
+   },
+   "at0032": {
+    "text": "Werk",
+    "description": "De adressen waarop de organisatie werkzaam en bereikbaar is. Komt overeen met FHIR use work."
+   },
+   "at0033": {
+    "text": "Tijdelijk",
+    "description": "Adressen die gedurende een beperkte periode in gebruik zijn. Komt overeen met FHIR use temp."
+   },
+   "at0034": {
+    "text": "Oud",
+    "description": "Adressen die niet meer in gebruik zijn. Komt overeen met FHIR use old."
+   },
+   "at0035": {
+    "text": "Facturering",
+    "description": "Adressen voor facturen en betalingen. Komt overeen met FHIR AddressUse billing."
+   },
+   "at0036": {
+    "text": "Postadres",
+    "description": "Een fysiek adres of een postadres."
+   },
+   "at0037": {
+    "text": "Postadresgegevens",
+    "description": "De structuur die het adres bevat."
+   },
+   "at0038": {
+    "text": "Adres",
+    "description": "Het adres."
+   },
+   "at0039": {
+    "text": "Elektronisch contact",
+    "description": "Een elektronisch adres, zoals een telefoonnummer of een e-mailadres."
+   },
+   "at0040": {
+    "text": "Gegevens elektronisch contact",
+    "description": "De structuur die het elektronische adres bevat."
+   },
+   "at0041": {
+    "text": "Elektronisch contact",
+    "description": "Het elektronische adres."
+   },
+   "at0042": {
+    "text": "Relatie",
+    "description": "Een relatie die de organisatie heeft met een andere partij, zoals de organisatie waarvan zij onderdeel is.",
+    "comment": "Een organisatie legt de organisatie vast waarvan zij onderdeel is, niet haar onderdelen: een afdeling legt haar relatie met haar ziekenhuis vast."
+   },
+   "at0043": {
+    "text": "Straatnaam",
+    "description": "De naam van de straat, zonder het huisnummer.",
+    "comment": "Komt overeen met de FHIR-extensie iso21090-ADXP-streetName op Address.line."
+   },
+   "at0044": {
+    "text": "Huisnummer",
+    "description": "Het nummer van het gebouw in de straat, zonder huisletter of huisnummertoevoeging.",
+    "comment": "Komt overeen met de FHIR-extensie iso21090-ADXP-houseNumber op Address.line."
+   },
+   "at0045": {
+    "text": "Huisletter",
+    "description": "Een letter die op het huisnummer volgt, zoals de A van 12A.",
+    "comment": "Komt samen met de huisnummertoevoeging overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line."
+   },
+   "at0046": {
+    "text": "Huisnummertoevoeging",
+    "description": "Verdere tekst die op het huisnummer en de huisletter volgt, zoals een appartement of een verdieping.",
+    "comment": "Komt samen met de huisletter overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.acting_on_behalf.v1": {
+  "description": {
+   "purpose": "Het vastleggen dat een actor namens een andere partij handelt, en op welke grondslag.",
+   "use": "Te gebruiken in de handelende partij, met de actor als bron: een software-agent en de organisatie die hem inzet, een vertegenwoordiger en de vertegenwoordigde persoon. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.",
+   "misuse": "Niet voor het lidmaatschap van een groep of een organisatie: gebruik een lidmaatschap.",
+   "keywords": [
+    "handelt namens",
+    "agent",
+    "eigenaar",
+    "vertegenwoordiger",
+    "mandaat",
+    "voogd"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Handelt namens",
+    "description": "De actor die de bron is, handelt namens de doelpartij, zoals een agent die door een organisatie wordt ingezet, of een persoon die een ander vertegenwoordigt."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de relatie."
+   },
+   "at0002": {
+    "text": "Grondslag",
+    "description": "Waarop het recht om te handelen berust, zoals een contract, een mandaat of een wettelijke voogdij."
+   },
+   "at0003": {
+    "text": "Toelichting",
+    "description": "Een notitie over de relatie."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.care_relationship.v1": {
+  "description": {
+   "purpose": "Het vastleggen dat een patiënt in zorg is bij een zorgverlener, een zorgteam of een organisatie, en in welke hoedanigheid.",
+   "use": "Te gebruiken in de partij van de patiënt, met de patiënt als bron. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie. Vanuit de doelpartij gelezen vormen de zorgrelaties de patiënten van een zorgverlener of een team.",
+   "misuse": "Niet voor een familierelatie of sociale relatie tussen personen. Niet voor het lidmaatschap van een zorgverlener van een team: gebruik een lidmaatschap.",
+   "keywords": [
+    "zorgrelatie",
+    "caseload",
+    "zorgteam",
+    "huisarts",
+    "patiënt"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Zorgrelatie",
+    "description": "De bronpartij, meestal een patiënt, is in zorg bij de doelpartij: een zorgverlener, een zorgteam of een organisatie."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de relatie."
+   },
+   "at0002": {
+    "text": "Soort zorgrelatie",
+    "description": "De hoedanigheid waarin de doelpartij bij de zorg voor de bronpartij betrokken is."
+   },
+   "at0003": {
+    "text": "Eerstelijnszorgverlener",
+    "description": "De doelpartij is de eerstelijnszorgverlener van de bronpartij, zoals een huisarts. Komt overeen met FHIR Patient.generalPractitioner."
+   },
+   "at0004": {
+    "text": "Verantwoordelijke zorgverlener",
+    "description": "De doelpartij is verantwoordelijk voor de zorg voor de bronpartij."
+   },
+   "at0005": {
+    "text": "Zorgteam",
+    "description": "De doelpartij is een zorgteam dat voor de bronpartij zorgt. Komt overeen met FHIR CareTeam.subject."
+   },
+   "at0006": {
+    "text": "Casemanager",
+    "description": "De doelpartij coördineert de zorg voor de bronpartij over de verschillende zorgverleners heen."
+   },
+   "at0007": {
+    "text": "Beherende organisatie",
+    "description": "De doelpartij is de organisatie die de zorg voor de bronpartij en haar dossier beheert. Komt overeen met FHIR Patient.managingOrganization."
+   },
+   "at0008": {
+    "text": "Reden",
+    "description": "Waarom de zorgrelatie bestaat, zoals de aandoening of de verwijzing waaruit zij voortkomt."
+   },
+   "at0009": {
+    "text": "Toelichting",
+    "description": "Een notitie over de relatie."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1": {
+  "description": {
+   "purpose": "Het vastleggen dat een organisatie onderdeel is van een andere organisatie, zoals een afdeling van een ziekenhuis, een verpleegafdeling van een afdeling of een dochteronderneming van een bedrijf.",
+   "use": "Te gebruiken in de partij van het onderdeel, met het onderdeel als bron en de organisatie waartoe het behoort als doel, zodat elk onderdeel zijn bovenliggende organisatie noemt en de hiërarchie van onder naar boven wordt gelezen. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.",
+   "misuse": "Niet voor het lidmaatschap van een organisatie door een persoon, een groep of een agent: gebruik een lidmaatschap. Niet voor een contract of een samenwerkingsverband tussen onafhankelijke organisaties: gebruik een lidmaatschap van een groep die voor het netwerk staat.",
+   "keywords": [
+    "onderdeel van",
+    "hiërarchie",
+    "afdeling",
+    "dochteronderneming",
+    "moederorganisatie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Onderdeel van",
+    "description": "De bronorganisatie is onderdeel van de doelorganisatie, zoals een verpleegafdeling van een ziekenhuis of een dochteronderneming van een bedrijf."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de relatie."
+   },
+   "at0002": {
+    "text": "Toelichting",
+    "description": "Een notitie over de relatie."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1": {
+  "description": {
+   "purpose": "Het vastleggen dat een partij lid is van een groep, zoals een zorgteam, of van een organisatie, en in welke hoedanigheid.",
+   "use": "Te gebruiken in de partij van het lid, met het lid als bron. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.",
+   "misuse": "Niet voor een patiënt die in zorg is bij een team: gebruik een zorgrelatie. Niet voor het vervullen van een rol: gebruik een roltoewijzing.",
+   "keywords": [
+    "lidmaatschap",
+    "lid",
+    "zorgteam",
+    "dienstverband",
+    "affiliatie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Lidmaatschap",
+    "description": "De bronpartij is lid van de doelpartij: een groep, zoals een zorgteam, of een organisatie."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de relatie."
+   },
+   "at0002": {
+    "text": "Rol als lid",
+    "description": "De rol die het lid in de groep of organisatie vervult.",
+    "comment": "Codering heeft de voorkeur, bijvoorbeeld met SNOMED CT. Komt overeen met FHIR CareTeam.participant.role en PractitionerRole.code."
+   },
+   "at0003": {
+    "text": "Toelichting",
+    "description": "Een notitie over het lidmaatschap."
+   },
+   "at0004": {
+    "text": "Specialisme",
+    "description": "Een specialisme waarin het lid in de groep of organisatie werkzaam is.",
+    "comment": "Codering heeft de voorkeur. Komt overeen met FHIR PractitionerRole.specialty."
+   },
+   "at0005": {
+    "text": "Voorkeur",
+    "description": "Of dit het lidmaatschap is waarvan de rol standaard wordt getoond en gebruikt, als het lid er meerdere heeft.",
+    "comment": "FHIR R4 heeft hiervoor geen element."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.role_assignment.v1": {
+  "description": {
+   "purpose": "Het vastleggen dat een actor gedurende een periode een rol vervult, zoals die van zorgverlener of patiënt.",
+   "use": "Te gebruiken in de partij van de actor, met de actor als bron en een ROLE als doel, waar een dienst één ROLE per functie bijhoudt en vastlegt wie die rol vervult. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.",
+   "misuse": "Niet waar elke ROLE zijn eigen performer noemt: de performer van de ROLE geeft al aan wie de rol vervult.",
+   "keywords": [
+    "roltoewijzing",
+    "rol",
+    "functie",
+    "zorgverlenersrol"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Roltoewijzing",
+    "description": "De actor die de bron is, vervult de rol die het doel is."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de relatie."
+   },
+   "at0002": {
+    "text": "Specialisme",
+    "description": "Het specialisme waarin de actor de rol vervult.",
+    "comment": "Komt overeen met FHIR PractitionerRole.specialty."
+   },
+   "at0003": {
+    "text": "Toelichting",
+    "description": "Een notitie over de toewijzing."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-PERSON.person.v1": {
+  "description": {
+   "purpose": "Een persoon vastleggen als partij in een demografische dienst: de identificaties, namen, geboorte en overlijden, het geslacht, de nationaliteit, de levensovertuiging en de contacten van de persoon, en de relaties die de persoon heeft met andere partijen.",
+   "use": "Te gebruiken voor elke persoon die een demografische dienst bijhoudt: een patiënt, een zorgverlener, een contactpersoon. Het archetype bevat geen rol: een template selecteert wat nodig is voor een bepaald gebruik, zoals voor een patiënt of een zorgverlener. Namen zijn PARTY_IDENTITY's; identificaties die voor de persoon zijn uitgegeven, worden vastgelegd in details. De relaties van een persoon met zorgverleners, zorgteams, organisaties en rollen zijn PARTY_RELATIONSHIP-archetypen in het slot relationships.",
+   "misuse": "Niet voor klinische observaties over de persoon, zoals biologisch geslacht, genderidentiteit, etniciteit of beroep: leg die vast in het dossier. Niet voor een organisatie, een groep of een apparaat: gebruik daarvoor ORGANISATION-, GROUP- of AGENT-archetypen.",
+   "keywords": [
+    "persoon",
+    "patiënt",
+    "zorgverlener",
+    "naam",
+    "identificatie",
+    "geboortedatum",
+    "geslacht",
+    "contact",
+    "demografische gegevens"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Persoon",
+    "description": "Een mens die als partij in een demografische dienst is vastgelegd, los van de rol die de persoon vervult."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de persoon, behalve namen en contacten."
+   },
+   "at0002": {
+    "text": "Identificatie",
+    "description": "Een identificatie die voor de persoon is uitgegeven, zoals een patiëntnummer, een pseudoniem, een nationaal persoonsnummer, een paspoortnummer of een beroepsregistratienummer.",
+    "comment": "Leg de soort identificatie vast in type (bijvoorbeeld een code uit HL7 v2-tabel 0203: MR, PI, ANON, NI, PPN, DL, PRN, NPI, LN), de autoriteit van het schema waartoe de identificatie behoort in issuer, en de organisatie die de identificatie heeft toegekend in assigner. Komt overeen met FHIR Patient.identifier en Practitioner.identifier."
+   },
+   "at0003": {
+    "text": "Geboortedatum",
+    "description": "De datum waarop de persoon is geboren.",
+    "comment": "Een gedeeltelijke datum, zoals alleen het jaar, mag worden vastgelegd. Komt overeen met FHIR birthDate."
+   },
+   "at0004": {
+    "text": "Geslacht",
+    "description": "Het geslacht van de persoon dat voor administratieve doeleinden wordt gebruikt.",
+    "comment": "De vier codes komen één op één overeen met FHIR AdministrativeGender. Het is geen observatie van het biologisch geslacht of van de genderidentiteit; die horen in het dossier."
+   },
+   "at0005": {
+    "text": "Man",
+    "description": "Man. FHIR AdministrativeGender code male."
+   },
+   "at0006": {
+    "text": "Vrouw",
+    "description": "Vrouw. FHIR AdministrativeGender code female."
+   },
+   "at0007": {
+    "text": "Anders",
+    "description": "Anders dan man of vrouw. FHIR AdministrativeGender code other."
+   },
+   "at0008": {
+    "text": "Onbekend",
+    "description": "Het geslacht is niet bekend. FHIR AdministrativeGender code unknown."
+   },
+   "at0009": {
+    "text": "Overleden",
+    "description": "Of bekend is dat de persoon is overleden.",
+    "comment": "Komt overeen met FHIR deceasedBoolean."
+   },
+   "at0010": {
+    "text": "Overlijdensdatum en -tijd",
+    "description": "Wanneer de persoon is overleden, zo nauwkeurig als bekend is.",
+    "comment": "Komt overeen met FHIR deceasedDateTime."
+   },
+   "at0011": {
+    "text": "Burgerlijke staat",
+    "description": "De huwelijkse of burgerlijke staat van de persoon.",
+    "comment": "De codes zijn die van de FHIR R4-waardelijst marital-status. Komt overeen met FHIR Patient.maritalStatus."
+   },
+   "at0012": {
+    "text": "Nietig verklaard",
+    "description": "Van het huwelijk is verklaard dat het nooit heeft bestaan. HL7 v3 MaritalStatus code A."
+   },
+   "at0013": {
+    "text": "Gescheiden",
+    "description": "Het huwelijk is ontbonden. HL7 v3 MaritalStatus code D."
+   },
+   "at0014": {
+    "text": "Voorlopig gescheiden",
+    "description": "Een echtscheiding wacht nog op een definitieve uitspraak. HL7 v3 MaritalStatus code I."
+   },
+   "at0015": {
+    "text": "Van tafel en bed gescheiden",
+    "description": "Wettelijk van tafel en bed gescheiden. HL7 v3 MaritalStatus code L."
+   },
+   "at0016": {
+    "text": "Gehuwd",
+    "description": "Er is een huidig huwelijkscontract van kracht. HL7 v3 MaritalStatus code M."
+   },
+   "at0017": {
+    "text": "Polygaam",
+    "description": "Meer dan één huidige echtgenoot. HL7 v3 MaritalStatus code P."
+   },
+   "at0018": {
+    "text": "Nooit gehuwd",
+    "description": "Er is nooit een huwelijkscontract aangegaan. HL7 v3 MaritalStatus code S."
+   },
+   "at0019": {
+    "text": "Partnerschap",
+    "description": "Een persoon verklaart dat er een relatie met een samenwonende partner bestaat. HL7 v3 MaritalStatus code T."
+   },
+   "at0020": {
+    "text": "Ongehuwd",
+    "description": "Op dit moment geen huwelijkscontract. HL7 v3 MaritalStatus code U."
+   },
+   "at0021": {
+    "text": "Weduwe/weduwnaar",
+    "description": "De echtgenoot is overleden. HL7 v3 MaritalStatus code W."
+   },
+   "at0022": {
+    "text": "Meerling",
+    "description": "Of de persoon is geboren als deel van een meerling, of de plaats van de persoon in de geboortevolgorde.",
+    "comment": "Leg een booleaanse waarde vast, of een getal voor de geboortevolgorde. Komt overeen met FHIR multipleBirth[x]."
+   },
+   "at0023": {
+    "text": "Geboorteplaats",
+    "description": "De plaats waar de persoon is geboren.",
+    "comment": "Komt overeen met de FHIR-extensie patient-birthPlace."
+   },
+   "at0024": {
+    "text": "Kwalificatie",
+    "description": "Een kwalificatie, licentie of certificering die de persoon heeft, zoals een beroepsregistratie of een academische graad.",
+    "comment": "Komt overeen met FHIR Practitioner.qualification."
+   },
+   "at0025": {
+    "text": "Kwalificatie",
+    "description": "De naam of de code van de kwalificatie.",
+    "comment": "Codering heeft de voorkeur, bijvoorbeeld met HL7 v2-tabel 0360 of met de codes van een nationaal register."
+   },
+   "at0026": {
+    "text": "Identificatie kwalificatie",
+    "description": "Een identificatie van de kwalificatie, zoals een registratienummer."
+   },
+   "at0027": {
+    "text": "Uitgevende instantie",
+    "description": "De organisatie die de kwalificatie heeft afgegeven."
+   },
+   "at0028": {
+    "text": "Geldigheidsperiode",
+    "description": "De periode waarin de kwalificatie geldig is."
+   },
+   "at0029": {
+    "text": "Contactpersoon",
+    "description": "Een persoon met wie over deze persoon contact kan worden opgenomen, zoals een naaste verwant of een contactpersoon voor noodgevallen.",
+    "comment": "Leg in het element Rol van het cluster vast hoe de contactpersoon zich tot deze persoon verhoudt, bijvoorbeeld met HL7 v2-tabel 0131 (C contactpersoon voor noodgevallen, N naaste verwant). Komt overeen met FHIR Patient.contact."
+   },
+   "at0030": {
+    "text": "Aanvullende details",
+    "description": "Verdere details over de persoon die een bepaald gebruik nodig heeft."
+   },
+   "at0031": {
+    "text": "Persoonsnaam",
+    "description": "Een naam waaronder de persoon bekend is.",
+    "comment": "De naam van de PARTY_IDENTITY is het doel ervan: het gebruik van de naam. De codes komen overeen met FHIR NameUse."
+   },
+   "at0032": {
+    "text": "Gebruikelijk",
+    "description": "De naam waaronder de persoon gewoonlijk bekend is. FHIR NameUse code usual."
+   },
+   "at0033": {
+    "text": "Officieel",
+    "description": "De officieel geregistreerde naam, zoals op een geboorteakte of een paspoort. FHIR NameUse code official."
+   },
+   "at0034": {
+    "text": "Tijdelijk",
+    "description": "Een naam die gedurende een beperkte periode wordt gebruikt. FHIR NameUse code temp."
+   },
+   "at0035": {
+    "text": "Bijnaam",
+    "description": "Een informele naam die de persoon gebruikt. FHIR NameUse code nickname."
+   },
+   "at0036": {
+    "text": "Anoniem",
+    "description": "Een naam die wordt gebruikt om de persoon anoniem te houden. FHIR NameUse code anonymous."
+   },
+   "at0037": {
+    "text": "Oud",
+    "description": "Een naam die niet meer in gebruik is. FHIR NameUse code old."
+   },
+   "at0038": {
+    "text": "Meisjesnaam",
+    "description": "Een naam die vóór het huwelijk werd gebruikt. FHIR NameUse code maiden."
+   },
+   "at0039": {
+    "text": "Naamgegevens",
+    "description": "De naam en de onderdelen ervan."
+   },
+   "at0040": {
+    "text": "Volledige naam",
+    "description": "De hele naam, zoals die wordt weergegeven.",
+    "comment": "Komt overeen met FHIR HumanName.text."
+   },
+   "at0041": {
+    "text": "Gestructureerde naam",
+    "description": "De naam, opgesplitst in onderdelen."
+   },
+   "at0042": {
+    "text": "Gebruiksperiode",
+    "description": "De periode waarin de naam in gebruik was of is.",
+    "comment": "Komt overeen met FHIR HumanName.period."
+   },
+   "at0043": {
+    "text": "Pseudoniem",
+    "description": "Een aanduiding waaronder de persoon bekend is in plaats van een naam.",
+    "comment": "Voor een persoon van wie de naam elders wordt bewaard, bijvoorbeeld waar de identiteit gescheiden van het dossier wordt gehouden."
+   },
+   "at0044": {
+    "text": "Details pseudoniem",
+    "description": "Het pseudoniem."
+   },
+   "at0045": {
+    "text": "Pseudoniem",
+    "description": "Een aanduiding die op zichzelf de persoon niet identificeert, zoals een patiëntnummer of een willekeurig toegekend label."
+   },
+   "at0046": {
+    "text": "Contact",
+    "description": "Een groep adressen waarop de persoon voor één doel bereikbaar is, met de periode waarin ze geldig zijn.",
+    "comment": "De naam van het CONTACT is het doel ervan. De codes komen overeen met FHIR AddressUse en ContactPointUse; de time_validity van het CONTACT is de gebruiksperiode."
+   },
+   "at0047": {
+    "text": "Thuis",
+    "description": "De adressen van de woning van de partij. Komt overeen met FHIR use home."
+   },
+   "at0048": {
+    "text": "Werk",
+    "description": "De adressen waar de partij werkt. Komt overeen met FHIR use work."
+   },
+   "at0049": {
+    "text": "Tijdelijk",
+    "description": "Adressen die gedurende een beperkte periode in gebruik zijn. Komt overeen met FHIR use temp."
+   },
+   "at0050": {
+    "text": "Oud",
+    "description": "Adressen die niet meer in gebruik zijn. Komt overeen met FHIR use old."
+   },
+   "at0051": {
+    "text": "Facturering",
+    "description": "Adressen voor facturen en betalingen. Komt overeen met FHIR AddressUse billing."
+   },
+   "at0052": {
+    "text": "Postadres",
+    "description": "Een fysiek adres of een postadres."
+   },
+   "at0053": {
+    "text": "Postadresgegevens",
+    "description": "De structuur die het adres bevat."
+   },
+   "at0054": {
+    "text": "Adres",
+    "description": "Het adres."
+   },
+   "at0055": {
+    "text": "Elektronisch contact",
+    "description": "Een elektronisch adres, zoals een telefoonnummer of een e-mailadres."
+   },
+   "at0056": {
+    "text": "Gegevens elektronisch contact",
+    "description": "De structuur die het elektronische adres bevat."
+   },
+   "at0057": {
+    "text": "Elektronisch contact",
+    "description": "Het elektronische adres."
+   },
+   "at0058": {
+    "text": "Relatie",
+    "description": "Een relatie die de persoon heeft met een andere partij."
+   },
+   "at0059": {
+    "text": "Nationaliteit",
+    "description": "Een land waarvan de persoon onderdaan is.",
+    "comment": "Codering met de landcodes van ISO 3166-1 alpha-2, terminologie-id ISO_3166-1, heeft de voorkeur. Komt overeen met de code van de FHIR-extensie patient-nationality."
+   },
+   "at0060": {
+    "text": "Levensovertuiging",
+    "description": "Een religie of levensovertuiging die de persoon opgeeft.",
+    "comment": "Codering heeft de voorkeur, bijvoorbeeld met HL7 v3 ReligiousAffiliation. Een religieuze of levensbeschouwelijke overtuiging is in veel rechtsgebieden een bijzonder persoonsgegeven, zoals onder de AVG, art. 9, lid 1. Komt overeen met de FHIR-extensie patient-religion."
+   },
+   "at0061": {
+    "text": "Initialen",
+    "description": "De initialen van de voornamen van de persoon.",
+    "comment": "Komt overeen met een FHIR HumanName.given die is gemarkeerd met de extensie iso21090-EN-qualifier, code IN."
+   },
+   "at0062": {
+    "text": "Roepnaam",
+    "description": "De voornaam waarmee de persoon wordt aangesproken, als die afwijkt van de voornamen.",
+    "comment": "Komt overeen met een FHIR HumanName.given die is gemarkeerd met de extensie iso21090-EN-qualifier, code CL."
+   },
+   "at0063": {
+    "text": "Voorvoegsel eigen geslachtsnaam",
+    "description": "Het voorvoegsel van de eigen geslachtsnaam van de persoon, zoals van of de.",
+    "comment": "Komt overeen met de FHIR-extensie humanname-own-prefix."
+   },
+   "at0064": {
+    "text": "Eigen geslachtsnaam",
+    "description": "De eigen geslachtsnaam van de persoon, zonder voorvoegsel: de naam die bij de geboorte of bij wet is gegeven, niet overgenomen van een partner.",
+    "comment": "Komt overeen met de FHIR-extensie humanname-own-name."
+   },
+   "at0065": {
+    "text": "Voorvoegsel geslachtsnaam partner",
+    "description": "Het voorvoegsel van de geslachtsnaam van de partner van de persoon, als de persoon die naam gebruikt.",
+    "comment": "Komt overeen met de FHIR-extensie humanname-partner-prefix."
+   },
+   "at0066": {
+    "text": "Geslachtsnaam partner",
+    "description": "De geslachtsnaam van de partner van de persoon, zonder voorvoegsel, als de persoon die naam gebruikt.",
+    "comment": "Komt overeen met de FHIR-extensie humanname-partner-name."
+   },
+   "at0067": {
+    "text": "Naamgebruik",
+    "description": "De volgorde waarin de eigen geslachtsnaam van de persoon en die van de partner worden gecombineerd tot de geslachtsnaam die de persoon gebruikt.",
+    "comment": "De codes komen overeen met het HL7-codesysteem name-assembly-order dat de FHIR-extensie humanname-assembly-order gebruikt."
+   },
+   "at0068": {
+    "text": "Eigen geslachtsnaam",
+    "description": "Alleen de eigen geslachtsnaam van de persoon. HL7 name-assembly-order code NL1."
+   },
+   "at0069": {
+    "text": "Geslachtsnaam partner",
+    "description": "Alleen de geslachtsnaam van de partner. HL7 name-assembly-order code NL2."
+   },
+   "at0070": {
+    "text": "Geslachtsnaam partner gevolgd door eigen geslachtsnaam",
+    "description": "De geslachtsnaam van de partner, gevolgd door de eigen geslachtsnaam van de persoon. HL7 name-assembly-order code NL3."
+   },
+   "at0071": {
+    "text": "Eigen geslachtsnaam gevolgd door geslachtsnaam partner",
+    "description": "De eigen geslachtsnaam van de persoon, gevolgd door die van de partner. HL7 name-assembly-order code NL4."
+   },
+   "at0072": {
+    "text": "Straatnaam",
+    "description": "De naam van de straat, zonder het huisnummer.",
+    "comment": "Komt overeen met de FHIR-extensie iso21090-ADXP-streetName op Address.line."
+   },
+   "at0073": {
+    "text": "Huisnummer",
+    "description": "Het nummer van het gebouw aan de straat, zonder huisletter of huisnummertoevoeging.",
+    "comment": "Komt overeen met de FHIR-extensie iso21090-ADXP-houseNumber op Address.line."
+   },
+   "at0074": {
+    "text": "Huisletter",
+    "description": "Een letter die op het huisnummer volgt, zoals de A van 12A.",
+    "comment": "Komt, samen met de huisnummertoevoeging, overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line."
+   },
+   "at0075": {
+    "text": "Huisnummertoevoeging",
+    "description": "Verdere tekst die volgt op het huisnummer en de huisletter, zoals een appartement of een verdieping.",
+    "comment": "Komt, samen met de huisletter, overeen met de FHIR-extensie iso21090-ADXP-buildingNumberSuffix op Address.line."
+   }
+  }
+ },
+ "openEHR-DEMOGRAPHIC-ROLE.role.v1": {
+  "description": {
+   "purpose": "Het vastleggen van een functie die actoren vervullen, zoals zorgverlener, patiënt of beheerder, met de bevoegdheden die zij meebrengt en de periode waarin zij geldt.",
+   "use": "Te gebruiken voor een rol in een demografische dienst. Een rol kan door één actor worden vervuld, die in performer wordt genoemd, of gedeeld zijn: een dienst kan per functie één ROLE bijhouden en vastleggen wie die rol vervult als relatie 'roltoewijzing' vanuit de actor. Bevoegdheden benoemen wat de rol toestaat, zoals toegangsscopes, en wat de rol vereist.",
+   "misuse": "Niet voor de eigen kwalificaties of registraties van een persoon: leg die vast bij de PERSON. Niet voor de relatie tussen een patiënt en een zorgverlener: gebruik daarvoor een zorgrelatie.",
+   "keywords": [
+    "rol",
+    "functie",
+    "bevoegdheid",
+    "autorisatie",
+    "zorgverlenersrol",
+    "demografie"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Rol",
+    "description": "Een functie die actoren vervullen, zoals zorgverlener, patiënt of beheerder, met de bevoegdheden die daarbij horen."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Gegevens over de rol."
+   },
+   "at0002": {
+    "text": "Rolcode",
+    "description": "Een code of naam voor de functie.",
+    "comment": "Codering heeft de voorkeur, bijvoorbeeld met de FHIR practitioner-role-codes, een beroep uit SNOMED CT of een lokale code. Komt overeen met FHIR PractitionerRole.code."
+   },
+   "at0003": {
+    "text": "Specialisme",
+    "description": "Een specialisme binnen de functie.",
+    "comment": "Komt overeen met FHIR PractitionerRole.specialty."
+   },
+   "at0004": {
+    "text": "Beschrijving",
+    "description": "Een beschrijving van de functie."
+   },
+   "at0005": {
+    "text": "Identificatie",
+    "description": "Een identificatie van de rol, zoals de code van de rol in een ander systeem."
+   },
+   "at0006": {
+    "text": "Actief",
+    "description": "Of de rol in gebruik is.",
+    "comment": "Komt overeen met FHIR PractitionerRole.active. De geldigheidsperiode is de time_validity van de ROLE."
+   },
+   "at0007": {
+    "text": "Aanvullende details",
+    "description": "Verdere details over de rol die voor een bepaald gebruik nodig zijn."
+   },
+   "at0008": {
+    "text": "Rolnaam",
+    "description": "De naam waaronder de rol bekend is."
+   },
+   "at0009": {
+    "text": "Naamgegevens",
+    "description": "De naam."
+   },
+   "at0010": {
+    "text": "Naam",
+    "description": "De naam van de rol, zoals die wordt weergegeven."
+   },
+   "at0011": {
+    "text": "Bevoegdheid",
+    "description": "Iets wat een actor in de rol mag of kan doen.",
+    "comment": "De naam van de CAPABILITY is de bevoegdheid. De time_validity ervan is de periode waarin de bevoegdheid geldt."
+   },
+   "at0012": {
+    "text": "Bewijs van bevoegdheid",
+    "description": "Wat de bevoegdheid verleent en wat zij vereist."
+   },
+   "at0013": {
+    "text": "Autorisatie",
+    "description": "Een autorisatie die de bevoegdheid verleent, zoals een toegangsscope.",
+    "comment": "Bijvoorbeeld een SMART on openEHR-scope of een lokale autorisatiecode."
+   },
+   "at0014": {
+    "text": "Vereiste kwalificatie",
+    "description": "Een kwalificatie die een actor nodig heeft om de bevoegdheid uit te oefenen."
+   },
+   "at0015": {
+    "text": "Beschrijving",
+    "description": "Een beschrijving van de bevoegdheid."
+   },
+   "at0016": {
+    "text": "Contact",
+    "description": "Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin zij geldig zijn."
+   },
+   "at0017": {
+    "text": "Elektronisch contact",
+    "description": "Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL."
+   },
+   "at0018": {
+    "text": "Gegevens elektronisch contact",
+    "description": "De structuur die het elektronische adres bevat."
+   },
+   "at0019": {
+    "text": "Elektronisch contact",
+    "description": "Het elektronische adres."
+   }
+  }
+ },
+ "openEHR-EHR-EHR_STATUS.generic.v1": {
+  "description": {
+   "purpose": "Een EHR_STATUS de archetype-id geven die een CDR er standaard aan toekent, met een willekeurige ITEM_TREE als overige details, zonder archetype of door een archetype gedefinieerd.",
+   "use": "Te gebruiken voor de EHR_STATUS van een EHR die geen structuur nodig heeft buiten die van het referentiemodel: het subject, of de EHR bevraagbaar en wijzigbaar is, en overige details die open blijven.",
+   "misuse": "Niet voor gegevens over de patiënt: leg klinische gegevens vast in composities, en wie de patiënt is in een demografische dienst. Niet als de overige details één structuur moeten volgen: vul het slot dan in een template met het ITEM_TREE-archetype van die structuur, of specialiseer dit archetype.",
+   "keywords": [
+    "EHR-status",
+    "subject",
+    "bevraagbaar",
+    "wijzigbaar"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "EHR-status",
+    "description": "De status van een EHR: het subject, of de EHR mag worden bevraagd en gewijzigd, en overige details."
+   },
+   "at0001": {
+    "text": "Overige details",
+    "description": "Verdere details over de EHR-status, als een boomstructuur van items."
+   },
+   "at0002": {
+    "text": "Overige details volgens archetype",
+    "description": "Verdere details over de EHR-status, als een boomstructuur van items die een archetype definieert."
+   }
+  }
+ },
+ "openEHR-EHR-FOLDER.generic.v1": {
+  "description": {
+   "purpose": "Een FOLDER de archetype-id geven die een CDR er standaard aan toekent, met een willekeurige ITEM_TREE als details, zonder archetype of door een archetype gedefinieerd, en met willekeurige submappen en items.",
+   "use": "Te gebruiken voor een map in de mappenstructuur van een EHR, of in die van een demografische dienst, die geen structuur nodig heeft buiten die van het referentiemodel.",
+   "misuse": "Niet als de details van een map één structuur moeten volgen: vul het slot dan in een template met het ITEM_TREE-archetype van die structuur, of specialiseer dit archetype. Niet als de submappen of items een eigen structuur hebben: specialiseer dit archetype of stel een ander archetype op.",
+   "keywords": [
+    "map",
+    "mappenstructuur",
+    "episode",
+    "groepering"
+   ]
+  },
+  "terms": {
+   "at0000": {
+    "text": "Map",
+    "description": "Een map die geversioneerde items van een EHR en verdere mappen groepeert."
+   },
+   "at0001": {
+    "text": "Details",
+    "description": "Verdere details over de map, als een boomstructuur van items."
+   },
+   "at0002": {
+    "text": "Details volgens archetype",
+    "description": "Verdere details over de map, als een boomstructuur van items die een archetype definieert."
+   }
+  }
+ }
+}

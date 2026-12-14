@@ -5,6 +5,15 @@ concept
 	[at0000]	-- Care team
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
@@ -20,6 +29,14 @@ description
 			use = <"Use for a care team as a party in a demographic service. The team's members and patients are not listed in the team: each member records a membership relationship to the team, and each patient a care relationship to it, so the team is the target of both.">
 			keywords = <"care team", "team", "group", "multidisciplinary team", "demographics">
 			misuse = <"Not for an organisation with a legal or administrative standing: use an ORGANISATION. Not for a household or another informal group of persons who are not organised around care.">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen van een zorgteam: een groep zorgverleners, en mogelijk anderen, die de zorg voor een of meer patiënten plannen en coördineren.">
+			use = <"Te gebruiken voor een zorgteam als partij in een demografische dienst. De leden en patiënten van het team worden niet in het team vermeld: elk lid legt een lidmaatschapsrelatie met het team vast en elke patiënt een zorgrelatie, zodat het team bij beide de doelpartij is.">
+			keywords = <"zorgteam", "team", "groep", "multidisciplinair team", "demografie">
+			misuse = <"Niet voor een organisatie met een juridische of bestuurlijke status: gebruik een ORGANISATION. Niet voor een huishouden of een andere informele groep personen die niet rond zorg is georganiseerd.">
 			copyright = <"© Cadasto">
 		>
 	>
@@ -265,6 +282,137 @@ ontology
 					text = <"Relationship">
 					description = <"The team's membership of an organisation, such as the organisation that manages it.">
 					comment = <"Corresponds to FHIR CareTeam.managingOrganization. Members are not listed here: a member records its membership of the team as a relationship of its own.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Zorgteam">
+					description = <"Een groep zorgverleners, en mogelijk anderen, die de zorg voor een of meer patiënten plannen en coördineren.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over het zorgteam.">
+				>
+				["at0002"] = <
+					text = <"Identificatie">
+					description = <"Een identificatie van het zorgteam.">
+					comment = <"Komt overeen met FHIR CareTeam.identifier.">
+				>
+				["at0003"] = <
+					text = <"Status">
+					description = <"De status van het zorgteam.">
+					comment = <"De codes komen overeen met FHIR R4 CareTeamStatus.">
+				>
+				["at0004"] = <
+					text = <"Voorgesteld">
+					description = <"Het team is gepland maar nog niet actief. FHIR CareTeamStatus code proposed.">
+				>
+				["at0005"] = <
+					text = <"Actief">
+					description = <"Het team is actief. FHIR CareTeamStatus code active.">
+				>
+				["at0006"] = <
+					text = <"Opgeschort">
+					description = <"Het team is tijdelijk stilgelegd. FHIR CareTeamStatus code suspended.">
+				>
+				["at0007"] = <
+					text = <"Inactief">
+					description = <"Het team treedt niet meer op. FHIR CareTeamStatus code inactive.">
+				>
+				["at0008"] = <
+					text = <"Foutief ingevoerd">
+					description = <"Het team is ten onrechte vastgelegd. FHIR CareTeamStatus code entered-in-error.">
+				>
+				["at0009"] = <
+					text = <"Categorie">
+					description = <"Het soort zorgteam.">
+					comment = <"De codes zijn die van de FHIR R4-waardelijst care-team-category, gebonden aan LOINC.">
+				>
+				["at0010"] = <
+					text = <"Zorgteam gericht op een gebeurtenis">
+					description = <"Een team voor één gebeurtenis, zoals een verrichting.">
+				>
+				["at0011"] = <
+					text = <"Zorgteam gericht op een zorgcontact">
+					description = <"Een team voor één zorgcontact.">
+				>
+				["at0012"] = <
+					text = <"Zorgteam gericht op een zorgepisode">
+					description = <"Een team voor een zorgepisode.">
+				>
+				["at0013"] = <
+					text = <"Zorgteam gericht op een aandoening">
+					description = <"Een team voor een aandoening, zoals een chronische ziekte.">
+				>
+				["at0014"] = <
+					text = <"Zorgteam gericht op langdurige zorgcoördinatie">
+					description = <"Een team dat de zorg over langere tijd coördineert.">
+				>
+				["at0015"] = <
+					text = <"Zorgteam gericht op zorg en diensten thuis en in de wijk (HCBS)">
+					description = <"Een team voor zorg en diensten thuis en in de wijk.">
+				>
+				["at0016"] = <
+					text = <"Zorgteam gericht op klinisch onderzoek">
+					description = <"Een team voor een klinisch wetenschappelijk onderzoek.">
+				>
+				["at0017"] = <
+					text = <"Zorgteam gericht op publieke gezondheid">
+					description = <"Een team met een doel op het gebied van publieke gezondheid.">
+				>
+				["at0018"] = <
+					text = <"Periode">
+					description = <"De periode waarin het team actief is of was.">
+					comment = <"Komt overeen met FHIR CareTeam.period.">
+				>
+				["at0019"] = <
+					text = <"Reden">
+					description = <"Waarom het team bestaat, zoals de aandoening waarop het zich richt.">
+					comment = <"Komt overeen met FHIR CareTeam.reasonCode.">
+				>
+				["at0020"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over het team.">
+					comment = <"Komt overeen met FHIR CareTeam.note.">
+				>
+				["at0021"] = <
+					text = <"Aanvullende details">
+					description = <"Verdere details over het team die voor een specifiek gebruik nodig zijn.">
+				>
+				["at0022"] = <
+					text = <"Teamnaam">
+					description = <"De naam waaronder het team bekend is.">
+				>
+				["at0023"] = <
+					text = <"Naamgegevens">
+					description = <"De naam.">
+				>
+				["at0024"] = <
+					text = <"Naam">
+					description = <"De naam van het team, zoals die wordt weergegeven.">
+				>
+				["at0025"] = <
+					text = <"Contact">
+					description = <"Een groep adressen waarop de partij voor één doel bereikbaar is, met de periode waarin ze geldig zijn.">
+				>
+				["at0026"] = <
+					text = <"Elektronisch contact">
+					description = <"Een elektronisch adres, zoals een telefoonnummer, een e-mailadres of een URL.">
+				>
+				["at0027"] = <
+					text = <"Gegevens elektronisch contact">
+					description = <"De structuur die het elektronische adres bevat.">
+				>
+				["at0028"] = <
+					text = <"Elektronisch contact">
+					description = <"Het elektronische adres.">
+				>
+				["at0029"] = <
+					text = <"Relatie">
+					description = <"Het lidmaatschap van het team van een organisatie, zoals de organisatie die het team beheert.">
+					comment = <"Komt overeen met FHIR CareTeam.managingOrganization. Leden worden hier niet vermeld: een lid legt zijn lidmaatschap van het team vast als een eigen relatie.">
 				>
 			>
 		>
