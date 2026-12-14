@@ -48,9 +48,9 @@ func TestPersonTemplatesAcceptNoLanguages(t *testing.T) {
 }
 
 // TestNoLanguagesRefusedWhereALanguageIsMandatory is the control: with the
-// occurrences of its languages' DV_TEXT made to start at 1, as
-// care_provider.v1 had them up to v0.3.0, the template refuses the
-// party with no languages at /languages, so TestPersonTemplatesAcceptNoLanguages
+// occurrences of its languages' DV_TEXT made to start at 1, as the care
+// provider template had them up to v0.3.0, the template refuses the party
+// with no languages at /languages, so TestPersonTemplatesAcceptNoLanguages
 // fails for a template that asks for a language.
 func TestNoLanguagesRefusedWhereALanguageIsMandatory(t *testing.T) {
 	t.Parallel()

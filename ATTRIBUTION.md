@@ -54,5 +54,5 @@ This material contains content from LOINC (<http://loinc.org>). LOINC is copyrig
 
 ## openehr-sdk-go
 
-The EHR_STATUS and FOLDER templates, first published as `generic_ehr_status.v1` and `generic_folder.v1` and now `ehr_status.v1` and `folder.v1`, and the generator under [`tools/generator/`](tools/generator/), were first published in [openehr-sdk-go](https://github.com/Cadasto/openehr-sdk-go) under the MIT License, © Sebastian Iancu.
+The EHR_STATUS and FOLDER templates, first published as `generic_ehr_status.v1` and `generic_folder.v1` and now `openEHR-EHR-EHR_STATUS.t_ehr_status.v1` and `openEHR-EHR-FOLDER.t_folder.v1`, and the generator under [`tools/generator/`](tools/generator/), were first published in [openehr-sdk-go](https://github.com/Cadasto/openehr-sdk-go) under the MIT License, © Sebastian Iancu.
 The templates are relicensed here under CC-BY-SA 4.0 by their authors, with their uids and constraints unchanged; the generator stays MIT.

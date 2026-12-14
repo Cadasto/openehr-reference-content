@@ -10,20 +10,20 @@ The two PERSON templates select from it what one use needs:
 
 | Template | Use | Holds | Keeps out |
 |---|---|---|---|
-| `patient.v1` | A patient, the subject of an EHR | Identifiers (at least one, such as the patient number), names, a pseudonym, date of birth, gender, death, marital status, multiple birth, place of birth, nationality, religion or belief, addresses, telecom, languages, contact persons, health insurance, identity documents; care relationships and role assignments | Qualifications, any other cluster in the additional details, memberships, acting on behalf, a second pseudonym |
-| `care_provider.v1` | A member of staff who provides care | Names, identifiers, date of birth, gender, qualifications, contacts, languages; memberships and role assignments | Death and birth details, nationality, religion or belief, contact persons, additional details, pseudonyms, care relationships |
+| `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1` | A patient, the subject of an EHR | Identifiers (at least one, such as the patient number), names, a pseudonym, date of birth, gender, death, marital status, multiple birth, place of birth, nationality, religion or belief, addresses, telecom, languages, contact persons, health insurance, identity documents; care relationships and role assignments | Qualifications, any other cluster in the additional details, memberships, acting on behalf, a second pseudonym |
+| `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1` | A member of staff who provides care | Names, identifiers, date of birth, gender, qualifications, contacts, languages; memberships and role assignments | Death and birth details, nationality, religion or belief, contact persons, additional details, pseudonyms, care relationships |
 
 ROLE, AGENT, ORGANISATION and the two GROUPs each have an archetype and a template of their own.
 
 One human being who is both a patient and a care provider is two parties, one from each template.
 The Reference Model reads a person as one actor who plays many roles. Here a service may store a patient's party with its identifying values masked, and a ROLE is a function that many actors share, so the patient side and the care-provider side are kept as two parties.
 
-Qualification (`at0024`) is care-provider content in the role-neutral PERSON archetype; `patient.v1` keeps it out.
+Qualification (`at0024`) is care-provider content in the role-neutral PERSON archetype; `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1` keeps it out.
 Moving it to an archetype of its own would remove a node, which needs a `.v2` of the archetype.
 
 ## A patient is one party, whose identifying values can be masked
 
-`patient.v1` is the one party that stands for a patient: the subject an EHR_STATUS references, and who the patient is.
+`openEHR-DEMOGRAPHIC-PERSON.t_patient.v1` is the one party that stands for a patient: the subject an EHR_STATUS references, and who the patient is.
 A service that keeps identifying values apart from the record may store the party with them masked: each masked ELEMENT keeps its node, loses its value and carries the null flavour masked (openehr code 272).
 So every ELEMENT of the template leaves its value optional and puts no constraint on its null flavour.
 A masked name is still a PARTY_IDENTITY, so the party keeps the identity the Reference Model requires; the identifier stays mandatory, and the pseudonym is optional.
@@ -36,11 +36,11 @@ Five local clusters fill these slots:
 
 | Cluster | Placed in | Holds | FHIR R4 |
 |---|---|---|---|
-| `health_insurance.v1` | `patient.v1` | A cover for the cost of care: coverage identifier, insured member number, type, plan, period of cover, the payer's identifier and name, when it was last verified | Coverage |
-| `identity_document.v1` | `patient.v1` | A document that establishes identity: its number, type, validity, a check against a register of lost and stolen documents, and who verified the identity and when | Patient.identifier |
-| `location.v1` | `organisation.v1` | A place where care takes place: code, name, physical type, status, blocked periods, default characteristics, the places within it | Location |
-| `scheduling.v1` | `organisation.v1`, each of its locations, `agent.v1` | Whether and how the resource can be planned: plannable, capacity, the location a device stands in | Schedule |
-| `annotations.v1` | `organisation.v1`, `agent.v1`, `group.v1` | Short annotations, each named by a key the deployment chooses | an extension |
+| `health_insurance.v1` | `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1` | A cover for the cost of care: coverage identifier, insured member number, type, plan, period of cover, the payer's identifier and name, when it was last verified | Coverage |
+| `identity_document.v1` | `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1` | A document that establishes identity: its number, type, validity, a check against a register of lost and stolen documents, and who verified the identity and when | Patient.identifier |
+| `location.v1` | `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1` | A place where care takes place: code, name, physical type, status, blocked periods, default characteristics, the places within it | Location |
+| `scheduling.v1` | `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1`, each of its locations, `openEHR-DEMOGRAPHIC-AGENT.t_agent.v1` | Whether and how the resource can be planned: plannable, capacity, the location a device stands in | Schedule |
+| `annotations.v1` | `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1`, `openEHR-DEMOGRAPHIC-AGENT.t_agent.v1`, `openEHR-DEMOGRAPHIC-GROUP.t_group.v1` | Short annotations, each named by a key the deployment chooses | an extension |
 
 - The payer of a cover may be an insurer or another payer, such as a public body that pays for a person's care by where the person lives.
 - A location nests one level: the organisation's locations hold the places within them, such as a room its beds, and a bed holds no location. A site, a building or a wing with an identity of its own is an ORGANISATION, linked to its parent by `part_of`.

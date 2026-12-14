@@ -1144,58 +1144,58 @@ def group():
 CKM = {}  # name -> Archetype, loaded by the build
 
 TEMPLATES = [
-    ("ehr_status.v1", "70c19cf1-96fe-40ea-ae17-e7effd31896b", "EHR status", ehr_status, {
+    ("openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0", "70c19cf1-96fe-40ea-ae17-e7effd31896b", "EHR status", ehr_status, {
         "purpose": "An EHR status: the archetype id openEHR-EHR-EHR_STATUS.generic.v1, which CDRs give an EHR_STATUS by default, with any ITEM_TREE as its other details, plain or defined by an archetype.",
         "use": "Install it on a CDR whose EHRs carry a default EHR_STATUS, to build a default one, and to validate an EHR_STATUS that names it.",
         "misuse": "Not where the other details must follow one structure: use a template that constrains them.",
         "keywords": ["EHR status", "default"],
     }),
-    ("folder.v1", "be12920b-8f93-4839-a0aa-2d1efbb23035", "Folder", folder, {
+    ("openEHR-EHR-FOLDER.t_folder.v1.0.0", "be12920b-8f93-4839-a0aa-2d1efbb23035", "Folder", folder, {
         "purpose": "A folder: the archetype id openEHR-EHR-FOLDER.generic.v1, with any ITEM_TREE as its details, plain or defined by an archetype, and any sub-folders and items.",
         "use": "Install it on a CDR whose EHRs carry folders with no structure of their own, to build a default folder, and to validate a FOLDER that names it.",
         "misuse": "Not where a folder's details must follow one structure, or its sub-folders or items have a structure of their own: use a template that constrains them.",
         "keywords": ["folder", "directory", "default"],
     }),
-    ("patient.v1", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
+    ("openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
         "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
         "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
-        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a care_provider.v1 party as well. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
+        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a care provider party as well, of template openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
         "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
     }),
-    ("care_provider.v1", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {
+    ("openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {
         "purpose": "A care provider as a party: the person's names, identifiers such as professional registration numbers, administrative gender, qualifications, work contacts and languages, with memberships of care teams and organisations and the roles the person holds.",
         "use": "Use for a member of staff who provides care, such as a physician, a nurse or a therapist. A membership puts the person in a care team or an organisation; a role assignment gives the person a shared function role. Patients reach the person through their own care relationships.",
-        "misuse": "Not for the patient side of a care provider who is also a patient: that is a separate patient.v1 party.",
+        "misuse": "Not for the patient side of a care provider who is also a patient: that is a separate patient party, of template openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.",
         "keywords": ["care provider", "practitioner", "healthcare professional", "staff", "qualification"],
     }),
-    ("role.v1", "6f1cec4f-ae23-4636-a0a6-283e9b34178d", "Role", role, {
+    ("openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0", "6f1cec4f-ae23-4636-a0a6-283e9b34178d", "Role", role, {
         "purpose": "A function that actors perform, such as care provider, patient or administrator, with its capabilities and its contacts.",
         "use": "Use for a role in a demographic service. Where a service keeps one ROLE per function, actors hold it through a role assignment relationship of their own; the ROLE then holds no relationships.",
         "misuse": "Not for a person's qualifications or registrations: record those on the person.",
         "keywords": ["role", "function", "capability", "permission"],
     }),
-    ("agent.v1", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", agent, {
+    ("openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", agent, {
         "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts, how it can be planned, annotations and the parties it acts for.",
         "use": "Use for an application, a device or a service that acts in its own name. A device that is planned, such as one booked for an examination, records that in its scheduling cluster, with the code of the location it stands in. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
         "misuse": "Not for a person who uses an application or a device.",
         "keywords": ["agent", "software", "application", "device", "service"],
     }),
-    ("care_team.v1", "b0e966ee-fe40-4d8e-9421-f9895ea7a2cb", "Care team", care_team, {
+    ("openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0", "b0e966ee-fe40-4d8e-9421-f9895ea7a2cb", "Care team", care_team, {
         "purpose": "A care team: its names, identifiers, status, categories, period, reasons and electronic contacts.",
         "use": "Use for a care team as a party. The team holds no relationships: members record a membership of the team, and patients a care relationship to it, in their own parties.",
         "misuse": "Not for an organisation or a department with a legal or administrative standing.",
         "keywords": ["care team", "team", "group"],
     }),
-    ("organisation.v1", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", organisation, {
+    ("openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", organisation, {
         "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, annotations, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
         "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
-        "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use care_team.v1 or group.v1.",
+        "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1 or openEHR-DEMOGRAPHIC-GROUP.t_group.v1.",
         "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
     }),
-    ("group.v1", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", group, {
+    ("openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", group, {
         "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.",
         "use": "Use for a household, a patient cohort, a team that is not a care team, or a group of devices. The group holds no relationships: members record a membership of the group, and patients a care relationship to it, in their own parties.",
-        "misuse": "Not for an organisation or a department with a legal or administrative standing: use organisation.v1. Not for a care team: use care_team.v1.",
+        "misuse": "Not for an organisation or a department with a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1. Not for a care team: use openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.",
         "keywords": ["group", "household", "cohort", "team"],
     }),
 ]
