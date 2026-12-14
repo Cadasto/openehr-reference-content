@@ -6,6 +6,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
 ### Changed
 
 - **Templates:** every template id is now a structured id with a `t_` concept and the template's full version, the structured form openEHR's artefact identification recommends, without a namespace, so a later change ships under a new version that a server keeps beside the earlier ones: `generic_ehr_status.v1` is now `openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0`, `generic_folder.v1` `openEHR-EHR-FOLDER.t_folder.v1.0.0`, `PERSON-Patient.v1` `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0`, `PERSON-CareProvider.v1` `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0`, `ROLE-generic-role.v1` `openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0`, `AGENT-generic-agent.v1` `openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0`, `GROUP-CareTeam.v1` `openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0`, `ORGANISATION-generic.v1` `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0` and `GROUP-generic.v1` `openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0`. The old ids are no longer shipped: an instance names the new id, and a server that stored an old template keeps it until it removes it. The Go constants keep their names.
@@ -77,7 +79,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 - **Go module:** package `reference` embeds the templates (`TemplateIDs`, `OPT`) with no dependency outside the standard library.
 - **Tooling:** the generator under `tools/generator/`, `make generate`, `make check`, `make sync`, `make ci`, and the `conformance` module that checks every template with openehr-sdk-go.
 
-[Unreleased]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/Cadasto/openehr-reference-content/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.1.0...v0.2.0
