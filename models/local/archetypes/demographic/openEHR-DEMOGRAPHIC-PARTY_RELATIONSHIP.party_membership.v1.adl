@@ -42,6 +42,16 @@ definition
 							DV_TEXT matches {*}
 						}
 					}
+					ELEMENT[at0004] occurrences matches {0..*} matches {	-- Specialty
+						value matches {
+							DV_TEXT matches {*}
+						}
+					}
+					ELEMENT[at0005] occurrences matches {0..1} matches {	-- Preferred
+						value matches {
+							DV_BOOLEAN matches {*}
+						}
+					}
 				}
 			}
 		}
@@ -67,11 +77,21 @@ ontology
 				["at0002"] = <
 					text = <"Member role">
 					description = <"The part the member plays in the group or organisation.">
-					comment = <"Coding is preferred, for example with SNOMED CT. Corresponds to FHIR CareTeam.participant.role.">
+					comment = <"Coding is preferred, for example with SNOMED CT. Corresponds to FHIR CareTeam.participant.role and PractitionerRole.code.">
 				>
 				["at0003"] = <
 					text = <"Comment">
 					description = <"A note about the membership.">
+				>
+				["at0004"] = <
+					text = <"Specialty">
+					description = <"A specialty in which the member works in the group or organisation.">
+					comment = <"Coding is preferred. Corresponds to FHIR PractitionerRole.specialty.">
+				>
+				["at0005"] = <
+					text = <"Preferred">
+					description = <"Whether this is the membership whose role is shown and used by default, where the member holds several.">
+					comment = <"FHIR R4 has no element for it.">
 				>
 			>
 		>

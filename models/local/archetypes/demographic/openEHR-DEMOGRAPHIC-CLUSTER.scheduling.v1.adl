@@ -1,0 +1,86 @@
+archetype (adl_version=1.4; uid=24f4af2e-09e0-477d-9041-79b1a8390480)
+	openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1
+
+concept
+	[at0000]	-- Scheduling
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"openehr-reference-content">
+		["date"] = <"2026-11-19">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record whether and how a resource can be planned: a location, a device or a unit of an organisation.">
+			use = <"Use in the details of the party or the location that is the resource, one cluster for it: the resource is what the cluster sits on, as FHIR Schedule.actor names it. A device that stands in a room or at a bed records that location's code.">
+			keywords = <"scheduling", "planning", "capacity", "resource", "appointment">
+			misuse = <"Not for appointments, slots or opening hours: they belong to a scheduling service. Not for a person's availability.">
+			copyright = <"© openehr-reference-content contributors">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resources Schedule and Device (https://hl7.org/fhir/R4/).">
+	>
+
+definition
+	CLUSTER[at0000] matches {	-- Scheduling
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {	-- Plannable
+				value matches {
+					DV_BOOLEAN matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..1} matches {	-- Capacity
+				value matches {
+					DV_COUNT matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..1} matches {	-- Location
+				value matches {
+					DV_IDENTIFIER matches {*}
+				}
+			}
+			ELEMENT[at0004] occurrences matches {0..1} matches {	-- Comment
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Scheduling">
+					description = <"Whether and how a resource can be planned.">
+				>
+				["at0001"] = <
+					text = <"Plannable">
+					description = <"Whether the resource can be planned.">
+					comment = <"Corresponds to FHIR Schedule.active.">
+				>
+				["at0002"] = <
+					text = <"Capacity">
+					description = <"How many appointments or stays the resource takes at one time.">
+					comment = <"FHIR R4 Schedule has no element for it.">
+				>
+				["at0003"] = <
+					text = <"Location">
+					description = <"For a device or another resource that is moved about: the code of the location it is in, as that location's code records it.">
+					comment = <"Corresponds to FHIR Device.location.">
+				>
+				["at0004"] = <
+					text = <"Comment">
+					description = <"A note about planning the resource.">
+					comment = <"Corresponds to FHIR Schedule.comment.">
+				>
+			>
+		>
+	>

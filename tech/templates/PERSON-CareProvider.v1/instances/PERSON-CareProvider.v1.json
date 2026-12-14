@@ -228,6 +228,54 @@
                   "_type": "DV_TEXT",
                   "value": "Address"
                 }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0072",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "Street name"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "Street name"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0073",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "House number"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "House number"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0074",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "House number letter"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "House number letter"
+                }
+              },
+              {
+                "_type": "ELEMENT",
+                "archetype_node_id": "at0075",
+                "name": {
+                  "_type": "DV_TEXT",
+                  "value": "House number addition"
+                },
+                "value": {
+                  "_type": "DV_TEXT",
+                  "value": "House number addition"
+                }
               }
             ],
             "name": {
@@ -557,6 +605,98 @@
               "upper_included": false,
               "upper_unbounded": true
             }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0061",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Initials"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Initials"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0062",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Call name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Call name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0063",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Own prefix"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Own prefix"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0064",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Own family name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Own family name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0065",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Partner prefix"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Partner prefix"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0066",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Partner family name"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Partner family name"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0067",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Name assembly order"
+            },
+            "value": {
+              "_type": "DV_CODED_TEXT",
+              "defining_code": {
+                "_type": "CODE_PHRASE",
+                "code_string": "at0068",
+                "terminology_id": {
+                  "_type": "TERMINOLOGY_ID",
+                  "value": "local"
+                }
+              },
+              "value": "Own name"
+            }
           }
         ],
         "name": {
@@ -626,6 +766,30 @@
             "value": {
               "_type": "DV_TEXT",
               "value": "Comment"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Specialty"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Specialty"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0005",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Preferred"
+            },
+            "value": {
+              "_type": "DV_BOOLEAN",
+              "value": true
             }
           }
         ],

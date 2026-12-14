@@ -6,6 +6,26 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+### Added
+
+- **Archetypes:** `CLUSTER.health_insurance.v1`, a person's cover for the cost of care by an insurer or another payer (FHIR Coverage), and `CLUSTER.identity_document.v1`, a document that establishes a person's identity and its checks, with no image of it.
+- **Archetypes:** `CLUSTER.location.v1`, a place where care takes place, such as a room or a bed, with the places within it (FHIR Location), and `CLUSTER.scheduling.v1`, whether and how a location, a device or a unit can be planned (FHIR Schedule).
+- **Archetypes:** `CLUSTER.annotations.v1`, short annotations about a party, each under a key a deployment chooses, as the element's name.
+- **Archetypes:** `PERSON.generic_person` gains Nationality and Religion or belief in its details, and the national parts of a name (initials, call name, own and partner prefix and family name, and their assembly order, bound to HL7 name-assembly-order), all optional.
+- **Archetypes:** `PERSON.generic_person` and `ORGANISATION.generic_organisation` hold a postal address's street name, house number, house number letter and house number addition beside its address cluster, all optional.
+- **Archetypes:** `PARTY_RELATIONSHIP.party_membership` gains Specialty and Preferred, the membership whose role is shown and used by default, both optional.
+- **Archetypes:** the coded lists of the person, agent, organisation, care team and group archetypes are bound to the HL7 code systems they mirror (administrative gender, marital status, name use, address use, device status and name type, organisation type, care team status, group type).
+- **Templates:** `PERSON-Patient.v1` holds health insurance and identity documents in its additional details, and no other cluster there; it still accepts every instance it accepted.
+- **Templates:** `ORGANISATION-generic.v1` holds its locations, each with the locations within it and a bed holding none, and scheduling for itself and each location; `AGENT-generic-agent.v1` holds its scheduling; both still accept every instance they accepted.
+- **Templates:** `ORGANISATION-generic.v1`, `AGENT-generic-agent.v1` and `GROUP-generic.v1` hold one annotations cluster each; the patient holds none; all three still accept every instance they accepted.
+- **Templates:** `PERSON-Patient.v1` holds nationality, religion or belief and the national name parts; `PERSON-CareProvider.v1` holds the name parts and leaves nationality and religion out; both still accept every instance they accepted.
+- **Templates:** `PERSON-Patient.v1`, `PERSON-CareProvider.v1` and `ORGANISATION-generic.v1` hold the street name and house number parts of a postal address; all three still accept every instance they accepted.
+- **Templates:** `PERSON-CareProvider.v1`, `AGENT-generic-agent.v1` and `ORGANISATION-generic.v1` take a membership's specialty and preferred flag; all three still accept every instance they accepted.
+- **Tooling:** the generator lists the code systems a term binding may use, each with its canonical URL, and refuses a binding to any other, or one whose code the bound term's description does not name.
+- **Templates:** every template that embeds a newly bound archetype carries its bindings; none accepts or refuses anything it did not before.
+- **Docs:** the demographic model describes the five clusters and where each goes, the national name and address parts, the bindings with each terminology id's canonical URL, why one human being who is both patient and care provider is two parties, and what is still left out.
+- **Conformance:** a check that each template's generated instance holds the nodes it gained, and a check that the patient refuses a cluster its template does not name.
+
 ## [0.3.1] - 2026-12-09
 
 ### Fixed

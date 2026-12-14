@@ -24,7 +24,7 @@ description
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Organization (https://hl7.org/fhir/R4/).">
+		["references"] = <"Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Organization (https://hl7.org/fhir/R4/). The coded lists are bound to the HL7 code systems they mirror.">
 	>
 
 definition
@@ -129,10 +129,30 @@ definition
 					ADDRESS[at0036] occurrences matches {0..*} matches {	-- Postal address
 						details matches {
 							ITEM_TREE[at0037] occurrences matches {1..1} matches {	-- Postal address details
-								items cardinality matches {1..1; unordered} matches {
+								items cardinality matches {1..*; unordered} matches {
 									allow_archetype CLUSTER[at0038] occurrences matches {1..1} matches {	-- Address
 										include
 											archetype_id/value matches {/openEHR-EHR-CLUSTER\.address(-[a-zA-Z0-9_]+)*\.v1/}
+									}
+									ELEMENT[at0043] occurrences matches {0..1} matches {	-- Street name
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0044] occurrences matches {0..1} matches {	-- House number
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0045] occurrences matches {0..1} matches {	-- House number letter
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+									ELEMENT[at0046] occurrences matches {0..1} matches {	-- House number addition
+										value matches {
+											DV_TEXT matches {*}
+										}
 									}
 								}
 							}
@@ -164,6 +184,7 @@ definition
 	}
 
 ontology
+	terminologies_available = <"address-use", "organization-type">
 	term_definitions = <
 		["en"] = <
 			items = <
@@ -346,6 +367,52 @@ ontology
 					description = <"A relationship the organisation holds to another party, such as the organisation it is part of.">
 					comment = <"An organisation records the organisation it is part of, not its parts: a department holds its relationship to its hospital.">
 				>
+				["at0043"] = <
+					text = <"Street name">
+					description = <"The name of the street, without the house number.">
+					comment = <"Corresponds to the FHIR iso21090-ADXP-streetName extension on Address.line.">
+				>
+				["at0044"] = <
+					text = <"House number">
+					description = <"The number of the building on the street, without its letter or addition.">
+					comment = <"Corresponds to the FHIR iso21090-ADXP-houseNumber extension on Address.line.">
+				>
+				["at0045"] = <
+					text = <"House number letter">
+					description = <"A letter that follows the house number, such as the A of 12A.">
+					comment = <"Corresponds, with the house number addition, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.">
+				>
+				["at0046"] = <
+					text = <"House number addition">
+					description = <"Further text that follows the house number and its letter, such as a flat or a floor.">
+					comment = <"Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line.">
+				>
+			>
+		>
+	>
+	term_bindings = <
+		["address-use"] = <
+			items = <
+				["at0032"] = <[address-use::work]>
+				["at0033"] = <[address-use::temp]>
+				["at0034"] = <[address-use::old]>
+				["at0035"] = <[address-use::billing]>
+			>
+		>
+		["organization-type"] = <
+			items = <
+				["at0004"] = <[organization-type::prov]>
+				["at0005"] = <[organization-type::dept]>
+				["at0006"] = <[organization-type::team]>
+				["at0007"] = <[organization-type::govt]>
+				["at0008"] = <[organization-type::ins]>
+				["at0009"] = <[organization-type::pay]>
+				["at0010"] = <[organization-type::edu]>
+				["at0011"] = <[organization-type::reli]>
+				["at0012"] = <[organization-type::crs]>
+				["at0013"] = <[organization-type::cg]>
+				["at0014"] = <[organization-type::bus]>
+				["at0015"] = <[organization-type::other]>
 			>
 		>
 	>

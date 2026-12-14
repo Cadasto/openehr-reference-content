@@ -24,7 +24,7 @@ description
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource CareTeam (https://hl7.org/fhir/R4/); the categories are its care-team-category codes, bound to LOINC.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource CareTeam (https://hl7.org/fhir/R4/); the categories are its care-team-category codes, bound to LOINC, and the statuses are bound to the FHIR code system care-team-status.">
 	>
 
 definition
@@ -133,7 +133,7 @@ definition
 	}
 
 ontology
-	terminologies_available = <"LOINC">
+	terminologies_available = <"LOINC", "care-team-status">
 	term_definitions = <
 		["en"] = <
 			items = <
@@ -278,6 +278,15 @@ ontology
 				["at0015"] = <[LOINC::LA28866-4]>
 				["at0016"] = <[LOINC::LA27980-4]>
 				["at0017"] = <[LOINC::LA28867-2]>
+			>
+		>
+		["care-team-status"] = <
+			items = <
+				["at0004"] = <[care-team-status::proposed]>
+				["at0005"] = <[care-team-status::active]>
+				["at0006"] = <[care-team-status::suspended]>
+				["at0007"] = <[care-team-status::inactive]>
+				["at0008"] = <[care-team-status::entered-in-error]>
 			>
 		>
 	>

@@ -24,7 +24,7 @@ description
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Device (https://hl7.org/fhir/R4/) and the published CKM cluster openEHR-EHR-CLUSTER.device.v1.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Device (https://hl7.org/fhir/R4/) and the published CKM cluster openEHR-EHR-CLUSTER.device.v1. The coded lists are bound to the HL7 code systems they mirror.">
 	>
 
 definition
@@ -150,6 +150,7 @@ definition
 	}
 
 ontology
+	terminologies_available = <"device-nametype", "device-status">
 	term_definitions = <
 		["en"] = <
 			items = <
@@ -280,6 +281,24 @@ ontology
 					text = <"Relationship">
 					description = <"A relationship the agent holds to another party.">
 				>
+			>
+		>
+	>
+	term_bindings = <
+		["device-nametype"] = <
+			items = <
+				["at0019"] = <[device-nametype::user-friendly-name]>
+				["at0020"] = <[device-nametype::manufacturer-name]>
+				["at0021"] = <[device-nametype::model-name]>
+				["at0022"] = <[device-nametype::other]>
+			>
+		>
+		["device-status"] = <
+			items = <
+				["at0012"] = <[device-status::active]>
+				["at0013"] = <[device-status::inactive]>
+				["at0014"] = <[device-status::entered-in-error]>
+				["at0015"] = <[device-status::unknown]>
 			>
 		>
 	>

@@ -1,11 +1,40 @@
 # SPDX-License-Identifier: MIT
 """The reference archetypes and the operational templates built from them."""
+import re
+
 from aom import (A, ITEMS, C, CODED, DV, E, SLOT, CKM_SLOT, PARTY_REF, STAR, Archetype,
                  begin_terms, end_terms, instantiate, drop, occurrences, existence,
                  fill, keep_open)
 
 REL = r"openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP\.%s(-[a-zA-Z0-9_]+)*\.v1"
 ANY_CLUSTER = r".*"
+
+
+def LOCAL_SLOT(name):
+    """The include pattern of a slot for one of this repository's demographic clusters."""
+    return r"openEHR-DEMOGRAPHIC-CLUSTER\.%s(-[a-zA-Z0-9_]+)*\.v1" % name
+
+
+# The external code systems the term bindings use: terminology id -> canonical URL. An HL7 code
+# system's terminology id is its own id, the last segment of its canonical URL.
+TERMINOLOGY = {
+    "LOINC": "http://loinc.org",
+    "v2-0203": "http://terminology.hl7.org/CodeSystem/v2-0203",
+    "administrative-gender": "http://hl7.org/fhir/administrative-gender",
+    "name-use": "http://hl7.org/fhir/name-use",
+    "address-use": "http://hl7.org/fhir/address-use",
+    "contact-point-use": "http://hl7.org/fhir/contact-point-use",
+    "organization-type": "http://terminology.hl7.org/CodeSystem/organization-type",
+    "device-nametype": "http://hl7.org/fhir/device-nametype",
+    "device-status": "http://hl7.org/fhir/device-status",
+    "location-physical-type": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+    "location-status": "http://hl7.org/fhir/location-status",
+    "name-assembly-order": "http://terminology.hl7.org/CodeSystem/name-assembly-order",
+    "v3-MaritalStatus": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+    "care-team-status": "http://hl7.org/fhir/care-team-status",
+    "group-type": "http://hl7.org/fhir/group-type",
+}
+
 
 def fhir(what):
     return "the HL7 FHIR R4 (4.0.1) %s (https://hl7.org/fhir/R4/)" % what
@@ -17,9 +46,21 @@ CKM_V0 = ("the openEHR CKM demographic drafts (openEHR-DEMOGRAPHIC-PERSON.person
 
 
 def archetype(archetype_id, uid, build, description, bindings=None):
+    for tid in bindings or {}:
+        if tid not in TERMINOLOGY:
+            raise ValueError("%s binds to %s, which TERMINOLOGY does not list" % (archetype_id, tid))
     begin_terms()
     definition = build()
-    return Archetype(archetype_id, definition, end_terms(), uid=uid,
+    terms = end_terms()
+    for tid, codes in (bindings or {}).items():
+        if tid == "LOINC":
+            continue
+        for code, target in codes.items():
+            # An HL7 binding repeats the code the term's description names: "… code male."
+            if not re.search(r"\b(?:code|use|AddressUse) %s\." % re.escape(target), terms[code][1]):
+                raise ValueError("%s binds %s to %s::%s, which its description does not name"
+                                 % (archetype_id, code, tid, target))
+    return Archetype(archetype_id, definition, terms, uid=uid,
                      description=description, bindings=bindings)
 
 
@@ -53,10 +94,30 @@ def _contact_use():
     )]
 
 
-def postal_and_electronic_contact(code, description, uses, comment, postal, electronic):
-    """A CONTACT named by its use that holds postal addresses, each a CKM address cluster, and
-    electronic addresses, each a CKM electronic communication cluster. postal and electronic
-    are the codes of the ADDRESS, its ITEM_TREE and its slot."""
+def _address_parts(parts):
+    """The street name and house number of a postal address, beside its CKM address cluster:
+    parts are the codes of Street name, House number, House number letter and House number
+    addition."""
+    street, number, letter, addition = parts
+    return [
+        E(street, "Street name", "The name of the street, without the house number.", [DV("DV_TEXT")],
+          comment="Corresponds to the FHIR iso21090-ADXP-streetName extension on Address.line."),
+        E(number, "House number", "The number of the building on the street, without its letter or addition.",
+          [DV("DV_TEXT")], comment="Corresponds to the FHIR iso21090-ADXP-houseNumber extension on Address.line."),
+        E(letter, "House number letter", "A letter that follows the house number, such as the A of 12A.",
+          [DV("DV_TEXT")],
+          comment="Corresponds, with the house number addition, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line."),
+        E(addition, "House number addition", "Further text that follows the house number and its letter, such as a flat or a floor.",
+          [DV("DV_TEXT")],
+          comment="Corresponds, with the house number letter, to the FHIR iso21090-ADXP-buildingNumberSuffix extension on Address.line."),
+    ]
+
+
+def postal_and_electronic_contact(code, description, uses, comment, postal, electronic, parts):
+    """A CONTACT named by its use that holds postal addresses, each a CKM address cluster with
+    the street name and house number beside it, and electronic addresses, each a CKM electronic
+    communication cluster. postal and electronic are the codes of the ADDRESS, its ITEM_TREE and
+    its slot; parts the codes of the street name and house number elements."""
     return C("CONTACT", code, "Contact", description, [
         A("name", uses + [DV("DV_TEXT")]),
         A("addresses", [
@@ -64,7 +125,8 @@ def postal_and_electronic_contact(code, description, uses, comment, postal, elec
                 A("details", [C("ITEM_TREE", postal[1], "Postal address details",
                                 "The structure that holds the address.", [
                     ITEMS(SLOT("CLUSTER", postal[2], "Address", "The address.",
-                               [CKM_SLOT("address")], occ=(1, 1)), card=(1, 1, False, False))])])],
+                               [CKM_SLOT("address")], occ=(1, 1)), *_address_parts(parts),
+                          card=(1, STAR, False, False))])])],
               occ=(0, STAR)),
             C("ADDRESS", electronic[0], "Electronic communication",
               "An electronic address, such as a telephone number or an email address.", [
@@ -190,7 +252,11 @@ def _person():
                  comment="Record how the contact relates to this person in the cluster's Role element, for example with HL7 v2 table 0131 (C emergency contact, N next of kin). Corresponds to FHIR Patient.contact."),
             SLOT("CLUSTER", "at0030", "Additional details",
                  "Further details about the person that a particular use needs.",
-                 [ANY_CLUSTER], occ=(0, STAR)))])], existence=(0, 1)),
+                 [ANY_CLUSTER], occ=(0, STAR)),
+            E("at0059", "Nationality", "A country of which the person is a national.", [DV("DV_TEXT")], occ=(0, STAR),
+              comment="Coding with ISO 3166-1 alpha-2 country codes, terminology id ISO_3166-1, is preferred. Corresponds to the FHIR patient-nationality extension, its code."),
+            E("at0060", "Religion or belief", "A religion or a belief the person declares.", [DV("DV_TEXT")], occ=(0, STAR),
+              comment="Coding is preferred, for example with HL7 v3 ReligiousAffiliation. A religious or philosophical belief is sensitive personal data in many jurisdictions, such as under the GDPR, Art. 9(1). Corresponds to the FHIR patient-religion extension."))])], existence=(0, 1)),
         A("identities", [
             C("PARTY_IDENTITY", "at0031", "Person name", "A name by which the person is known.", [
                 A("name", [CODED(
@@ -208,7 +274,30 @@ def _person():
                     SLOT("CLUSTER", "at0041", "Structured name", "The name in its parts.",
                          [CKM_SLOT("structured_name")]),
                     E("at0042", "Period of use", "The period in which the name was or is in use.",
-                      [DV("DV_INTERVAL<DV_DATE>")], comment="Corresponds to FHIR HumanName.period."))])])],
+                      [DV("DV_INTERVAL<DV_DATE>")], comment="Corresponds to FHIR HumanName.period."),
+                    E("at0061", "Initials", "The initials of the person's given names.", [DV("DV_TEXT")],
+                      comment="Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code IN."),
+                    E("at0062", "Call name", "The given name by which the person is called, where it differs from the given names.",
+                      [DV("DV_TEXT")],
+                      comment="Corresponds to a FHIR HumanName.given marked with the iso21090-EN-qualifier extension, code CL."),
+                    E("at0063", "Own prefix", "The prefix of the person's own family name, such as van or de.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-own-prefix extension."),
+                    E("at0064", "Own family name",
+                      "The person's own family name, without its prefix: the name given at birth or by law, not taken from a partner.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-own-name extension."),
+                    E("at0065", "Partner prefix", "The prefix of the family name of the person's partner, where the person uses that name.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-partner-prefix extension."),
+                    E("at0066", "Partner family name",
+                      "The family name of the person's partner, without its prefix, where the person uses that name.",
+                      [DV("DV_TEXT")], comment="Corresponds to the FHIR humanname-partner-name extension."),
+                    E("at0067", "Name assembly order",
+                      "The order in which the person's own family name and the partner's are combined into the family name the person uses.",
+                      [CODED(
+                          ("at0068", "Own name", "The person's own family name only. HL7 name-assembly-order code NL1."),
+                          ("at0069", "Partner name", "The partner's family name only. HL7 name-assembly-order code NL2."),
+                          ("at0070", "Partner name followed by maiden name", "The partner's family name, followed by the person's own. HL7 name-assembly-order code NL3."),
+                          ("at0071", "Own name followed by partner name", "The person's own family name, followed by the partner's. HL7 name-assembly-order code NL4."))],
+                      comment="The codes match the HL7 name-assembly-order code system that the FHIR humanname-assembly-order extension uses."))])])],
               occ=(0, STAR),
               comment="The name of the PARTY_IDENTITY is its purpose: the use of the name. The codes match FHIR NameUse."),
             C("PARTY_IDENTITY", "at0043", "Pseudonym",
@@ -224,7 +313,8 @@ def _person():
             "at0046", "A group of addresses at which the person can be reached for one purpose, with the period in which they are valid.",
             _contact_use(),
             "The name of the CONTACT is its purpose. The codes match FHIR AddressUse and ContactPointUse; the CONTACT's time_validity is the period of use.",
-            ("at0052", "at0053", "at0054"), ("at0055", "at0056", "at0057"))],
+            ("at0052", "at0053", "at0054"), ("at0055", "at0056", "at0057"),
+            ("at0072", "at0073", "at0074", "at0075"))],
           existence=(0, 1)),
         A("relationships", [SLOT("PARTY_RELATIONSHIP", "at0058", "Relationship",
                                  "A relationship the person holds to another party.",
@@ -236,11 +326,17 @@ def _person():
 
 
 PERSON = archetype("openEHR-DEMOGRAPHIC-PERSON.generic_person.v1", "bed1d1ae-9a34-44ef-818d-cdea610c0d64", _person, {
-    "purpose": "To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender and contacts, and the relationships the person holds to other parties.",
+    "purpose": "To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender, nationality, religion or belief and contacts, and the relationships the person holds to other parties.",
     "use": "Use for any person a demographic service holds: a patient, a care provider, a contact person. The archetype carries no role: a template selects what a use needs, such as a patient or a care provider. Names are PARTY_IDENTITYs; identifiers issued for the person go in details. A person's relationships to care providers, care teams, organisations and roles are PARTY_RELATIONSHIP archetypes in the relationships slot.",
     "misuse": "Not for clinical observations about the person, such as sex, gender identity, ethnicity or occupation: record those in the health record. Not for an organisation, a group or a device: use ORGANISATION, GROUP or AGENT archetypes.",
     "keywords": ["person", "patient", "care provider", "name", "identifier", "date of birth", "gender", "contact", "demographics"],
-    "references": "Structure derived from %s. Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with %s." % (CKM_V0, fhir("resources Patient, Practitioner and RelatedPerson")),
+    "references": "Structure derived from %s. Names, addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.structured_name.v1, address.v1, electronic_communication.v1 and person.v1. Aligned with %s, and with its extensions patient-nationality, patient-religion, humanname-own-prefix, humanname-own-name, humanname-partner-prefix, humanname-partner-name, humanname-assembly-order and iso21090-EN-qualifier. The coded lists are bound to the HL7 code systems they mirror." % (CKM_V0, fhir("resources Patient, Practitioner and RelatedPerson")),
+}, bindings={
+    "administrative-gender": {"at0005": "male", "at0006": "female", "at0007": "other", "at0008": "unknown"},
+    "v3-MaritalStatus": {"at0012": "A", "at0013": "D", "at0014": "I", "at0015": "L", "at0016": "M", "at0017": "P", "at0018": "S", "at0019": "T", "at0020": "U", "at0021": "W"},
+    "name-use": {"at0032": "usual", "at0033": "official", "at0034": "temp", "at0035": "nickname", "at0036": "anonymous", "at0037": "old", "at0038": "maiden"},
+    "address-use": {"at0047": "home", "at0048": "work", "at0049": "temp", "at0050": "old", "at0051": "billing"},
+    "name-assembly-order": {"at0068": "NL1", "at0069": "NL2", "at0070": "NL3", "at0071": "NL4"},
 })
 
 
@@ -345,7 +441,10 @@ AGENT = archetype("openEHR-DEMOGRAPHIC-AGENT.generic_agent.v1", "a34ba558-6111-4
     "use": "Use for an actor that is not a person, an organisation or a group: an application that commits records, a device that records data, a service that exchanges records. Record the organisation the agent acts for as an acting on behalf relationship. For a medical device, add the CKM Medical device cluster.",
     "misuse": "Not for a person who uses a device or an application. Not for a device as clinical content about a patient, such as an implant: use the CKM Medical device cluster in the health record.",
     "keywords": ["agent", "software", "application", "device", "system", "service", "demographics"],
-    "references": "Aligned with %s and the published CKM cluster openEHR-EHR-CLUSTER.device.v1." % fhir("resource Device"),
+    "references": "Aligned with %s and the published CKM cluster openEHR-EHR-CLUSTER.device.v1. The coded lists are bound to the HL7 code systems they mirror." % fhir("resource Device"),
+}, bindings={
+    "device-status": {"at0012": "active", "at0013": "inactive", "at0014": "entered-in-error", "at0015": "unknown"},
+    "device-nametype": {"at0019": "user-friendly-name", "at0020": "manufacturer-name", "at0021": "model-name", "at0022": "other"},
 })
 
 
@@ -401,8 +500,9 @@ CARE_TEAM = archetype("openEHR-DEMOGRAPHIC-GROUP.care_team.v1", "348477f1-b9d4-4
     "use": "Use for a care team as a party in a demographic service. The team's members and patients are not listed in the team: each member records a membership relationship to the team, and each patient a care relationship to it, so the team is the target of both.",
     "misuse": "Not for an organisation with a legal or administrative standing: use an ORGANISATION. Not for a household or another informal group of persons who are not organised around care.",
     "keywords": ["care team", "team", "group", "multidisciplinary team", "demographics"],
-    "references": "Aligned with %s; the categories are its care-team-category codes, bound to LOINC." % fhir("resource CareTeam"),
-}, bindings={"LOINC": {"at0010": "LA27975-4", "at0011": "LA27976-2", "at0012": "LA27977-0", "at0013": "LA27978-8",
+    "references": "Aligned with %s; the categories are its care-team-category codes, bound to LOINC, and the statuses are bound to the FHIR code system care-team-status." % fhir("resource CareTeam"),
+}, bindings={"care-team-status": {"at0004": "proposed", "at0005": "active", "at0006": "suspended", "at0007": "inactive", "at0008": "entered-in-error"},
+            "LOINC": {"at0010": "LA27975-4", "at0011": "LA27976-2", "at0012": "LA27977-0", "at0013": "LA27978-8",
                        "at0014": "LA28865-6", "at0015": "LA28866-4", "at0016": "LA27980-4", "at0017": "LA28867-2"}})
 
 
@@ -464,7 +564,8 @@ def _organisation():
                    ("at0034", "Old", "Addresses that are no longer in use. Corresponds to FHIR use old."),
                    ("at0035", "Billing", "Addresses for invoices and payment. Corresponds to FHIR AddressUse billing."))],
             "The name of the CONTACT is its purpose. The codes match FHIR AddressUse and ContactPointUse, without home, which FHIR does not allow for an organisation; the CONTACT's time_validity is the period of use. Corresponds to FHIR Organization.address and Organization.telecom.",
-            ("at0036", "at0037", "at0038"), ("at0039", "at0040", "at0041"))],
+            ("at0036", "at0037", "at0038"), ("at0039", "at0040", "at0041"),
+            ("at0043", "at0044", "at0045", "at0046"))],
           existence=(0, 1)),
         A("relationships", [SLOT("PARTY_RELATIONSHIP", "at0042", "Relationship",
                                  "A relationship the organisation holds to another party, such as the organisation it is part of.",
@@ -479,7 +580,10 @@ ORGANISATION = archetype("openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.
     "use": "Use for any organisation with a legal or administrative standing that a demographic service holds: a hospital, a practice, a department or a ward, a laboratory, an insurer, a public body. Names are PARTY_IDENTITYs named by their kind; identifiers go in details. A part of an organisation records the organisation it is part of as a part of relationship, so a hierarchy is read from its smallest parts upwards.",
     "misuse": "Not for an informal or functional group of parties, such as a care team or a household: use a GROUP. Not for the location where care takes place, such as a room or a bed. Not for an organisation mentioned in clinical content: use the CKM Organisation cluster in the health record.",
     "keywords": ["organisation", "organization", "healthcare provider", "hospital", "department", "practice", "insurer", "demographics"],
-    "references": "Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with %s." % fhir("resource Organization"),
+    "references": "Structure derived from the openEHR CKM demographic drafts openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0 and PARTY_IDENTITY.organisation_name.v0, after ISO/DTS 27527:2007 Provider Identification. Addresses, telecom and contact persons use the published CKM clusters openEHR-EHR-CLUSTER.address.v1, electronic_communication.v1 and person.v1. Aligned with %s. The coded lists are bound to the HL7 code systems they mirror." % fhir("resource Organization"),
+}, bindings={
+    "organization-type": {"at0004": "prov", "at0005": "dept", "at0006": "team", "at0007": "govt", "at0008": "ins", "at0009": "pay", "at0010": "edu", "at0011": "reli", "at0012": "crs", "at0013": "cg", "at0014": "bus", "at0015": "other"},
+    "address-use": {"at0032": "work", "at0033": "temp", "at0034": "old", "at0035": "billing"},
 })
 
 
@@ -539,8 +643,8 @@ GROUP = archetype("openEHR-DEMOGRAPHIC-GROUP.generic_group.v1", "8db8d241-5add-4
     "use": "Use for a group that has no legal or administrative standing of its own: a household, a patient cohort, a team that is not a care team, a group of devices. The group's members are not listed in the group: each member records a membership relationship to it, so the group is the target. A group may instead describe its members by the traits they share, without listing any.",
     "misuse": "Not for an organisation or a department with a legal or administrative standing: use an ORGANISATION. Not for a care team: use the care team archetype.",
     "keywords": ["group", "household", "cohort", "team", "members", "demographics"],
-    "references": "Aligned with %s." % fhir("resource Group"),
-})
+    "references": "Aligned with %s. The coded lists are bound to the HL7 code systems they mirror." % fhir("resource Group"),
+}, bindings={"group-type": {"at0004": "person", "at0005": "practitioner", "at0006": "device"}})
 
 
 # ---------------------------------------------------------------- PARTY_RELATIONSHIPs
@@ -573,8 +677,12 @@ def _care_details():
 def _membership_details():
     return [
         E("at0002", "Member role", "The part the member plays in the group or organisation.", [DV("DV_TEXT")],
-          occ=(0, STAR), comment="Coding is preferred, for example with SNOMED CT. Corresponds to FHIR CareTeam.participant.role."),
+          occ=(0, STAR), comment="Coding is preferred, for example with SNOMED CT. Corresponds to FHIR CareTeam.participant.role and PractitionerRole.code."),
         E("at0003", "Comment", "A note about the membership.", [DV("DV_TEXT")]),
+        E("at0004", "Specialty", "A specialty in which the member works in the group or organisation.", [DV("DV_TEXT")],
+          occ=(0, STAR), comment="Coding is preferred. Corresponds to FHIR PractitionerRole.specialty."),
+        E("at0005", "Preferred", "Whether this is the membership whose role is shown and used by default, where the member holds several.",
+          [DV("DV_BOOLEAN")], comment="FHIR R4 has no element for it."),
     ]
 
 
@@ -655,8 +763,177 @@ PART_OF = archetype(
         "references": "Derived from the relationship between an organisation and its divisions in the CKM draft openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v0. Aligned with %s." % fhir("element Organization.partOf"),
     })
 
+# ---------------------------------------------------------------- CLUSTERs in a party's details
+
+def _health_insurance():
+    return C("CLUSTER", "at0000", "Health insurance",
+             "Cover for the cost of a person's care by an insurer or another payer.", [ITEMS(
+        E("at0001", "Coverage identifier",
+          "Another identifier of the cover, such as a policy or certificate number, or the cover's identifier in another system.",
+          [DV("DV_IDENTIFIER")], occ=(0, STAR), comment="Corresponds to FHIR Coverage.identifier."),
+        E("at0002", "Insured member number", "The number under which the payer knows the insured person.",
+          [DV("DV_IDENTIFIER")],
+          comment="Record the kind of number in type (for example HL7 v2 table 0203 code MB, member number) and the payer in issuer. Corresponds to FHIR Coverage.identifier of type MB, and also to Coverage.subscriberId where the insured person is the subscriber."),
+        E("at0003", "Insurance type", "The kind of cover, such as basic or supplementary health insurance.",
+          [DV("DV_TEXT")], comment="Coding is preferred. Corresponds to FHIR Coverage.type."),
+        E("at0004", "Last verified", "When the cover was last checked with the payer or a register.",
+          [DV("DV_DATE_TIME")],
+          comment="FHIR R4 Coverage has no element for it; a CoverageEligibilityResponse records such a check."),
+        E("at0005", "Plan", "The plan or policy within the kind of cover, such as a named package.",
+          [DV("DV_TEXT")],
+          comment="Coding is preferred. Corresponds to FHIR Coverage.class of type plan: its value and name."),
+        E("at0006", "Period of cover", "The period in which the cover holds.", [DV("DV_INTERVAL<DV_DATE>")],
+          comment="Whether the cover is current follows from the period. Corresponds to FHIR Coverage.period."),
+        E("at0007", "Payer identifier", "An identifier of the insurer or other payer.", [DV("DV_IDENTIFIER")],
+          comment="Record the scheme, such as a national register of insurers, in type and the register in issuer. A reader finds the payer's ORGANISATION party by the same identifier. Corresponds to FHIR Coverage.payor."),
+        E("at0008", "Payer name", "The name of the insurer or other payer.", [DV("DV_TEXT")],
+          comment="Corresponds to the display of FHIR Coverage.payor."),
+        E("at0009", "Comment", "A note about the cover.", [DV("DV_TEXT")]))])
+
+
+HEALTH_INSURANCE = archetype("openEHR-DEMOGRAPHIC-CLUSTER.health_insurance.v1", "a7e25375-3f80-4253-8d63-6dad08b2ac50",
+                             _health_insurance, {
+    "purpose": "To record a person's cover for the cost of care: who pays, under which number and plan, and for which period.",
+    "use": "Use in the details of a patient's party, one cluster for each cover. The payer may be an insurer or another payer, such as a public body that pays for a person's care under a payment agreement or by where the person lives: record its identifier and name as the payer's, and the period it pays for as the period of cover. Record the last check of the cover with the payer or a register as the last verified time.",
+    "misuse": "Not for claims or invoices. Not for the payer's own details: they belong to the payer's ORGANISATION party. Not for an image or a scan of an insurance card.",
+    "keywords": ["health insurance", "coverage", "insurer", "payer", "policy", "member number"],
+    "references": "Aligned with %s. Identifier types from HL7 v2 table 0203." % fhir("resource Coverage"),
+})
+
+
+def _identity_document():
+    return C("CLUSTER", "at0000", "Identity document",
+             "A document that establishes a person's identity, such as a passport or an identity card, as it was presented and checked.", [ITEMS(
+        E("at0001", "Document identifier", "The number of the document.", [DV("DV_IDENTIFIER")],
+          comment="Record the issuing country or authority in issuer, and the document's HL7 v2 table 0203 code, where it has one, in type. FHIR R4 records it as a Patient.identifier of that type."),
+        E("at0002", "Document type", "The kind of document.", [CODED(
+            ("at0010", "Passport", "A passport. HL7 v2 table 0203 code PPN."),
+            ("at0011", "National identity card", "An identity card that a state issues to its citizens or residents."),
+            ("at0012", "Driving licence", "A driving licence. HL7 v2 table 0203 code DL."),
+            ("at0013", "Residence permit", "A document that permits a foreign national to reside in a country."),
+            ("at0014", "Other", "Another document that establishes a person's identity.")),
+            DV("DV_TEXT")]),
+        E("at0003", "Valid until", "The last date on which the document is valid.", [DV("DV_DATE")]),
+        E("at0004", "Register checked at", "When the document was checked against a register of lost and stolen documents.",
+          [DV("DV_DATE_TIME")]),
+        E("at0005", "Register check result", "What the check against a register of lost and stolen documents found.", [CODED(
+            ("at0015", "Not reported", "The register does not report the document as lost or stolen."),
+            ("at0016", "Reported lost or stolen", "The register reports the document as lost or stolen."),
+            ("at0017", "Unknown", "The register gave no answer about the document.")),
+            DV("DV_TEXT")]),
+        E("at0007", "Comment", "A note about the document or its check.", [DV("DV_TEXT")]),
+        E("at0008", "Verified by", "An identifier of the person who saw the document and established the person's identity from it, such as a care provider's registration number.",
+          [DV("DV_IDENTIFIER")]),
+        E("at0009", "Verified at", "When a member of staff saw the document and established the person's identity from it.",
+          [DV("DV_DATE_TIME")]))])
+
+
+IDENTITY_DOCUMENT = archetype("openEHR-DEMOGRAPHIC-CLUSTER.identity_document.v1", "fc2d354b-e731-414a-ba1b-0e02bb12924c",
+                              _identity_document, {
+    "purpose": "To record a document that establishes a person's identity, such as a passport, an identity card or a driving licence: its kind, number and validity, a check against a register of lost and stolen documents, and who established the identity from it and when.",
+    "use": "Use in the details of a patient's party, one cluster for each document. Where a service must establish a patient's identity from a document before it provides care, the verifier and the verified time record that it did.",
+    "misuse": "Not for an image or a scan of the document: record its data only. Not for the person's other identifiers, such as a national person number: record those as the person's identifiers.",
+    "keywords": ["identity document", "passport", "identity card", "driving licence", "residence permit", "identification"],
+    "references": "The document types are bound to HL7 v2 table 0203 where it has a code for them (PPN, DL). FHIR R4 has no resource for an identity document: its number corresponds to an identifier of that type, as in %s." % fhir("element Patient.identifier"),
+}, bindings={"v2-0203": {"at0010": "PPN", "at0012": "DL"}})
+
+def _scheduling():
+    return C("CLUSTER", "at0000", "Scheduling", "Whether and how a resource can be planned.", [ITEMS(
+        E("at0001", "Plannable", "Whether the resource can be planned.", [DV("DV_BOOLEAN")],
+          comment="Corresponds to FHIR Schedule.active."),
+        E("at0002", "Capacity", "How many appointments or stays the resource takes at one time.", [DV("DV_COUNT")],
+          comment="FHIR R4 Schedule has no element for it."),
+        E("at0003", "Location", "For a device or another resource that is moved about: the code of the location it is in, as that location's code records it.",
+          [DV("DV_IDENTIFIER")], comment="Corresponds to FHIR Device.location."),
+        E("at0004", "Comment", "A note about planning the resource.", [DV("DV_TEXT")],
+          comment="Corresponds to FHIR Schedule.comment."))])
+
+
+SCHEDULING = archetype("openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1", "24f4af2e-09e0-477d-9041-79b1a8390480", _scheduling, {
+    "purpose": "To record whether and how a resource can be planned: a location, a device or a unit of an organisation.",
+    "use": "Use in the details of the party or the location that is the resource, one cluster for it: the resource is what the cluster sits on, as FHIR Schedule.actor names it. A device that stands in a room or at a bed records that location's code.",
+    "misuse": "Not for appointments, slots or opening hours: they belong to a scheduling service. Not for a person's availability.",
+    "keywords": ["scheduling", "planning", "capacity", "resource", "appointment"],
+    "references": "Aligned with %s." % fhir("resources Schedule and Device"),
+})
+
+
+def _location():
+    return C("CLUSTER", "at0000", "Location",
+             "A place where care takes place, such as a ward, a room or a bed.", [ITEMS(
+        E("at0001", "Location code", "A code that identifies the location within the organisation that manages it.",
+          [DV("DV_IDENTIFIER")], comment="Corresponds to FHIR Location.identifier."),
+        E("at0007", "Name", "The name of the location, as people use it.", [DV("DV_TEXT")],
+          comment="Corresponds to FHIR Location.name."),
+        E("at0008", "Physical type", "The kind of place.", [CODED(
+            ("at0011", "Site", "A collection of buildings or other locations, such as a site or a campus. FHIR location-physical-type code si."),
+            ("at0012", "Building", "Any building or structure, which may contain rooms, corridors and wings. FHIR location-physical-type code bu."),
+            ("at0013", "Wing", "A wing within a building, which often contains levels, rooms and corridors. FHIR location-physical-type code wi."),
+            ("at0014", "Ward", "A section of a medical facility that may contain rooms and other kinds of location. FHIR location-physical-type code wa."),
+            ("at0015", "Level", "A level in a building or structure of several levels. FHIR location-physical-type code lvl."),
+            ("at0016", "Corridor", "A corridor within a building, which may connect rooms. FHIR location-physical-type code co."),
+            ("at0017", "Room", "A space allocated as a room, with or without walls and a roof. FHIR location-physical-type code ro."),
+            ("at0018", "Bed", "A space allocated for sleeping or lying on: not the bed or trolley that may be moved about, but the space it occupies. FHIR location-physical-type code bd."),
+            ("at0019", "Vehicle", "A means of transport. FHIR location-physical-type code ve."),
+            ("at0020", "House", "A dwelling, usually where a person or a patient lives. FHIR location-physical-type code ho."),
+            ("at0021", "Cabinet", "A container that stores goods, equipment, medications or other items. FHIR location-physical-type code ca."),
+            ("at0022", "Road", "A named path between two points. FHIR location-physical-type code rd."),
+            ("at0023", "Area", "A defined physical boundary, such as a flood risk zone, a region or a postcode. FHIR location-physical-type code area."),
+            ("at0024", "Jurisdiction", "A wide scope that covers a conceptual domain, such as a nation, a province or state, or a business, not only a physical boundary. FHIR location-physical-type code jdn.")),
+            DV("DV_TEXT")],
+          comment="The codes match the FHIR R4 location-physical-type code system one to one. Corresponds to FHIR Location.physicalType."),
+        E("at0003", "Status", "Whether the location is in use.", [CODED(
+            ("at0004", "Active", "The location is operational. FHIR LocationStatus code active."),
+            ("at0005", "Suspended", "The location is temporarily closed. FHIR LocationStatus code suspended."),
+            ("at0006", "Inactive", "The location is no longer used. FHIR LocationStatus code inactive."))],
+          comment="The codes match FHIR LocationStatus. Corresponds to FHIR Location.status."),
+        E("at0002", "Blocked period", "A period in which the location may not be used, such as for maintenance.",
+          [DV("DV_INTERVAL<DV_DATE>")], occ=(0, STAR),
+          comment="FHIR R4 has no element for it. Whether the location is occupied is not recorded here: it follows from admissions."),
+        E("at0025", "Default characteristic",
+          "A characteristic that a stay in the location has unless stated otherwise, such as a level of care or of security.",
+          [DV("DV_TEXT")], occ=(0, STAR), comment="Coding is preferred. FHIR R4 has no element for it."),
+        E("at0009", "Comment", "A note about the location.", [DV("DV_TEXT")],
+          comment="Corresponds to FHIR Location.description."),
+        SLOT("CLUSTER", "at0010", "Sub-location", "A location within this one, such as a bed in a room.",
+             [LOCAL_SLOT("location")], occ=(0, STAR),
+             comment="Corresponds to FHIR Location.partOf, read from the part."),
+        SLOT("CLUSTER", "at0026", "Scheduling", "Whether and how the location can be planned.",
+             [LOCAL_SLOT("scheduling")]))])
+
+
+LOCATION = archetype("openEHR-DEMOGRAPHIC-CLUSTER.location.v1", "cde57a90-ba97-4db2-854c-21c2ea23c47f", _location, {
+    "purpose": "To record a place where care takes place, such as a ward, a room or a bed: its code, name, kind and status, the periods in which it may not be used, the places within it and how it can be planned.",
+    "use": "Use in the details of the ORGANISATION that manages the place, one cluster for each place. A location holds the places within it as sub-locations, such as a room its beds.",
+    "misuse": "Not for a site, a building or a wing with an identity of its own, such as its own identifiers or contacts: that is an ORGANISATION, linked to the one it belongs to by a part of relationship. Not for a person's address: use an address. Not for whether a place is occupied: that follows from admissions.",
+    "keywords": ["location", "ward", "room", "bed", "facility"],
+    "references": "Aligned with %s. The physical types and statuses are bound to the FHIR code systems location-physical-type and location-status." % fhir("resource Location"),
+}, bindings={
+    "location-physical-type": {"at0011": "si", "at0012": "bu", "at0013": "wi", "at0014": "wa", "at0015": "lvl",
+                               "at0016": "co", "at0017": "ro", "at0018": "bd", "at0019": "ve", "at0020": "ho",
+                               "at0021": "ca", "at0022": "rd", "at0023": "area", "at0024": "jdn"},
+    "location-status": {"at0004": "active", "at0005": "suspended", "at0006": "inactive"},
+})
+
+def _annotations():
+    return C("CLUSTER", "at0000", "Annotations",
+             "Short annotations about a party, each kept under a key that a deployment chooses.", [ITEMS(
+        E("at0001", "Annotation", "One annotation: its name is its key, its value the annotation.",
+          [DV("DV_TEXT")], occ=(0, STAR),
+          comment="The ELEMENT's name is the key, and a deployment chooses its keys; a query names one as items[at0001, 'key']. FHIR R4 has no core element for such values: it records them as extensions."))])
+
+
+ANNOTATIONS = archetype("openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1", "ae64602d-8ebf-429d-93a6-128af162e751", _annotations, {
+    "purpose": "To record short annotations about a party, each under a key that a deployment chooses, such as a code another system uses for the party or a note for planning.",
+    "use": "Use in the details of an organisation, an agent or a group, one cluster for the party, with one Annotation element for each key. The element's name is the key: keep each key's meaning in the deployment's documentation. Settings for how a party is displayed, such as a colour, may instead be kept as item tags, where the service supports them.",
+    "misuse": "Not for an identifying value, such as a person's name or a national number: it would escape the masking a service applies to identifying elements. Not for anything another archetype or node holds, such as an identifier, an address or a scheduling detail. Not for clinical content.",
+    "keywords": ["annotation", "note", "label", "key", "extension"],
+    "references": "FHIR R4 (4.0.1) has no core element for such values: it records them as extensions (https://hl7.org/fhir/R4/extensibility.html).",
+})
+
 LOCAL = [EHR_STATUS, FOLDER, PERSON, ROLE, AGENT, CARE_TEAM, ORGANISATION, GROUP,
-         CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF]
+         CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF,
+         HEALTH_INSURANCE, IDENTITY_DOCUMENT, SCHEDULING, LOCATION, ANNOTATIONS]
 
 
 # ---------------------------------------------------------------- templates
@@ -701,8 +978,9 @@ def patient():
     d = "/details[at0001]/items"
     existence(t, "/", "details", 1, 1)
     occurrences(t, d + "[at0002]", 1, STAR)
-    drop(t, d + "[at0024]", d + "[at0030]")
+    drop(t, d + "[at0024]")
     fill(t, d + "[at0023]", CKM["address"])
+    fill(t, d + "[at0030]", HEALTH_INSURANCE, IDENTITY_DOCUMENT)
     _fill_contact_person(t, d + "[at0029]")
     _fill_name(t, "/identities[at0031]")
     occurrences(t, "/identities[at0043]", 0, 1)
@@ -715,7 +993,7 @@ def care_provider():
     t = instantiate(PERSON)
     d = "/details[at0001]/items"
     drop(t, d + "[at0009]", d + "[at0010]", d + "[at0011]", d + "[at0022]", d + "[at0023]",
-         d + "[at0029]", d + "[at0030]")
+         d + "[at0029]", d + "[at0030]", d + "[at0059]", d + "[at0060]")
     drop(t, "/identities[at0043]")
     occurrences(t, "/identities[at0031]", 1, STAR)
     _fill_name(t, "/identities[at0031]")
@@ -734,8 +1012,11 @@ def generic_role():
 
 def generic_agent():
     t = instantiate(AGENT)
-    drop(t, "/details[at0001]/items[at0017]")
-    fill(t, "/details[at0001]/items[at0016]", CKM["device"])
+    d = "/details[at0001]/items"
+    fill(t, d + "[at0017]", SCHEDULING, ANNOTATIONS)
+    occurrences(t, d + "[%s]" % SCHEDULING.archetype_id, 0, 1)
+    occurrences(t, d + "[%s]" % ANNOTATIONS.archetype_id, 0, 1)
+    fill(t, d + "[at0016]", CKM["device"])
     _fill_electronic(t, "at0025", "at0026", "at0027", "at0028")
     fill(t, "/relationships[at0029]", ACTING_ON_BEHALF, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT)
     return t
@@ -752,7 +1033,15 @@ def care_team():
 def generic_organisation():
     t = instantiate(ORGANISATION)
     d = "/details[at0001]/items"
-    drop(t, d + "[at0019]")
+    fill(t, d + "[at0019]", LOCATION, SCHEDULING, ANNOTATIONS)
+    occurrences(t, d + "[%s]" % SCHEDULING.archetype_id, 0, 1)
+    occurrences(t, d + "[%s]" % ANNOTATIONS.archetype_id, 0, 1)
+    room = d + "[%s]/items" % LOCATION.archetype_id
+    fill(t, room + "[at0010]", LOCATION)
+    fill(t, room + "[at0026]", SCHEDULING)
+    bed = room + "[%s]/items" % LOCATION.archetype_id
+    drop(t, bed + "[at0010]")
+    fill(t, bed + "[at0026]", SCHEDULING)
     _fill_contact_person(t, d + "[at0018]")
     _fill_contacts(t, "/contacts[at0031]", ("at0036", "at0037", "at0038"), ("at0039", "at0040", "at0041"))
     fill(t, "/relationships[at0042]", PART_OF, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT)
@@ -761,7 +1050,8 @@ def generic_organisation():
 
 def generic_group():
     t = instantiate(GROUP)
-    drop(t, "/details[at0001]/items[at0017]")
+    fill(t, "/details[at0001]/items[at0017]", ANNOTATIONS)
+    occurrences(t, "/details[at0001]/items[%s]" % ANNOTATIONS.archetype_id, 0, 1)
     _fill_electronic(t, "at0021", "at0022", "at0023", "at0024")
     existence(t, "/", "relationships", 0, 0)
     return t
@@ -783,9 +1073,9 @@ TEMPLATES = [
         "keywords": ["folder", "directory", "default"],
     }),
     ("PERSON-Patient.v1", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
-        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth and place of birth; addresses, telecom, languages and contact persons; and the patient's relationships to care providers, care teams, organisations and roles.",
-        "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
-        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a PERSON-CareProvider.v1 party as well. Not for clinical observations about the patient.",
+        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
+        "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
+        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a PERSON-CareProvider.v1 party as well. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
         "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
     }),
     ("PERSON-CareProvider.v1", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {
@@ -801,8 +1091,8 @@ TEMPLATES = [
         "keywords": ["role", "function", "capability", "permission"],
     }),
     ("AGENT-generic-agent.v1", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", generic_agent, {
-        "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts and the parties it acts for.",
-        "use": "Use for an application, a device or a service that acts in its own name. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
+        "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts, how it can be planned, annotations and the parties it acts for.",
+        "use": "Use for an application, a device or a service that acts in its own name. A device that is planned, such as one booked for an examination, records that in its scheduling cluster, with the code of the location it stands in. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
         "misuse": "Not for a person who uses an application or a device.",
         "keywords": ["agent", "software", "application", "device", "service"],
     }),
@@ -813,13 +1103,13 @@ TEMPLATES = [
         "keywords": ["care team", "team", "group"],
     }),
     ("ORGANISATION-generic.v1", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", generic_organisation, {
-        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
-        "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
+        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, annotations, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
+        "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
         "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use GROUP-CareTeam.v1 or GROUP-generic.v1.",
         "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
     }),
     ("GROUP-generic.v1", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", generic_group, {
-        "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, and its electronic contacts.",
+        "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.",
         "use": "Use for a household, a patient cohort, a team that is not a care team, or a group of devices. The group holds no relationships: members record a membership of the group, and patients a care relationship to it, in their own parties.",
         "misuse": "Not for an organisation or a department with a legal or administrative standing: use ORGANISATION-generic.v1. Not for a care team: use GROUP-CareTeam.v1.",
         "keywords": ["group", "household", "cohort", "team"],

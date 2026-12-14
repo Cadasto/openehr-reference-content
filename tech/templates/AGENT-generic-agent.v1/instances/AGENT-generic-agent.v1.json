@@ -401,6 +401,103 @@
           "_type": "DV_TEXT",
           "value": "Medical device"
         }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Plannable"
+            },
+            "value": {
+              "_type": "DV_BOOLEAN",
+              "value": true
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0002",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Capacity"
+            },
+            "value": {
+              "_type": "DV_COUNT",
+              "magnitude": 10
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0003",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Location"
+            },
+            "value": {
+              "_type": "DV_IDENTIFIER",
+              "id": "ID-0001",
+              "issuer": "Example issuer"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Comment"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Scheduling"
+        }
+      },
+      {
+        "_type": "CLUSTER",
+        "archetype_details": {
+          "_type": "ARCHETYPED",
+          "archetype_id": {
+            "_type": "ARCHETYPE_ID",
+            "value": "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1"
+          },
+          "rm_version": "1.2.0"
+        },
+        "archetype_node_id": "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1",
+        "items": [
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0001",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Annotation"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Annotation"
+            }
+          }
+        ],
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Annotations"
+        }
       }
     ],
     "name": {
@@ -558,6 +655,30 @@
             "value": {
               "_type": "DV_TEXT",
               "value": "Comment"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0004",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Specialty"
+            },
+            "value": {
+              "_type": "DV_TEXT",
+              "value": "Specialty"
+            }
+          },
+          {
+            "_type": "ELEMENT",
+            "archetype_node_id": "at0005",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Preferred"
+            },
+            "value": {
+              "_type": "DV_BOOLEAN",
+              "value": true
             }
           }
         ],

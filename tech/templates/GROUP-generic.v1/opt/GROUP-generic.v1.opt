@@ -13,7 +13,7 @@
     <other_details id="Owner">openehr-reference-content</other_details>
     <other_details id="Copyright">© openehr-reference-content contributors</other_details>
     <other_details id="Licence">This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</other_details>
-    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-GROUP.generic_group.v1, openEHR-EHR-CLUSTER.electronic_communication.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Group (https://hl7.org/fhir/R4/).</other_details>
+    <other_details id="References">Archetypes: openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1, openEHR-DEMOGRAPHIC-GROUP.generic_group.v1, openEHR-EHR-CLUSTER.electronic_communication.v1. Aligned with the HL7 FHIR R4 (4.0.1) resource Group (https://hl7.org/fhir/R4/). The coded lists are bound to the HL7 code systems they mirror.</other_details>
     <details>
       <language>
         <terminology_id>
@@ -21,7 +21,7 @@
         </terminology_id>
         <code_string>en</code_string>
       </language>
-      <purpose>A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, and its electronic contacts.</purpose>
+      <purpose>A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.</purpose>
       <keywords>group</keywords>
       <keywords>household</keywords>
       <keywords>cohort</keywords>
@@ -570,6 +570,84 @@
                 </interval>
               </cardinality>
             </attributes>
+          </children>
+          <children xsi:type="C_ARCHETYPE_ROOT">
+            <rm_type_name>CLUSTER</rm_type_name>
+            <occurrences>
+              <lower_included>true</lower_included>
+              <upper_included>true</upper_included>
+              <lower_unbounded>false</lower_unbounded>
+              <upper_unbounded>false</upper_unbounded>
+              <lower>0</lower>
+              <upper>1</upper>
+            </occurrences>
+            <node_id>at0000</node_id>
+            <attributes xsi:type="C_MULTIPLE_ATTRIBUTE">
+              <rm_attribute_name>items</rm_attribute_name>
+              <existence>
+                <lower_included>true</lower_included>
+                <upper_included>true</upper_included>
+                <lower_unbounded>false</lower_unbounded>
+                <upper_unbounded>false</upper_unbounded>
+                <lower>1</lower>
+                <upper>1</upper>
+              </existence>
+              <children xsi:type="C_COMPLEX_OBJECT">
+                <rm_type_name>ELEMENT</rm_type_name>
+                <occurrences>
+                  <lower_included>true</lower_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>true</upper_unbounded>
+                  <lower>0</lower>
+                </occurrences>
+                <node_id>at0001</node_id>
+                <attributes xsi:type="C_SINGLE_ATTRIBUTE">
+                  <rm_attribute_name>value</rm_attribute_name>
+                  <existence>
+                    <lower_included>true</lower_included>
+                    <upper_included>true</upper_included>
+                    <lower_unbounded>false</lower_unbounded>
+                    <upper_unbounded>false</upper_unbounded>
+                    <lower>0</lower>
+                    <upper>1</upper>
+                  </existence>
+                  <children xsi:type="C_COMPLEX_OBJECT">
+                    <rm_type_name>DV_TEXT</rm_type_name>
+                    <occurrences>
+                      <lower_included>true</lower_included>
+                      <upper_included>true</upper_included>
+                      <lower_unbounded>false</lower_unbounded>
+                      <upper_unbounded>false</upper_unbounded>
+                      <lower>1</lower>
+                      <upper>1</upper>
+                    </occurrences>
+                    <node_id />
+                  </children>
+                </attributes>
+              </children>
+              <cardinality>
+                <is_ordered>false</is_ordered>
+                <is_unique>false</is_unique>
+                <interval>
+                  <lower_included>true</lower_included>
+                  <lower_unbounded>false</lower_unbounded>
+                  <upper_unbounded>true</upper_unbounded>
+                  <lower>1</lower>
+                </interval>
+              </cardinality>
+            </attributes>
+            <archetype_id>
+              <value>openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1</value>
+            </archetype_id>
+            <term_definitions code="at0000">
+              <items id="text">Annotations</items>
+              <items id="description">Short annotations about a party, each kept under a key that a deployment chooses.</items>
+            </term_definitions>
+            <term_definitions code="at0001">
+              <items id="text">Annotation</items>
+              <items id="description">One annotation: its name is its key, its value the annotation.</items>
+              <items id="comment">The ELEMENT's name is the key, and a deployment chooses its keys; a query names one as items[at0001, 'key']. FHIR R4 has no core element for such values: it records them as extensions.</items>
+            </term_definitions>
           </children>
           <cardinality>
             <is_ordered>false</is_ordered>
@@ -1273,5 +1351,31 @@
       <items id="description">The group's membership of an organisation or of another group, such as the organisation that manages it.</items>
       <items id="comment">Corresponds to FHIR Group.managingEntity, where that is an organisation. Members are not listed here: a member records its membership of the group as a relationship of its own.</items>
     </term_definitions>
+    <term_bindings terminology="group-type">
+      <items code="at0004">
+        <value>
+          <terminology_id>
+            <value>group-type</value>
+          </terminology_id>
+          <code_string>person</code_string>
+        </value>
+      </items>
+      <items code="at0005">
+        <value>
+          <terminology_id>
+            <value>group-type</value>
+          </terminology_id>
+          <code_string>practitioner</code_string>
+        </value>
+      </items>
+      <items code="at0006">
+        <value>
+          <terminology_id>
+            <value>group-type</value>
+          </terminology_id>
+          <code_string>device</code_string>
+        </value>
+      </items>
+    </term_bindings>
   </definition>
 </template>
