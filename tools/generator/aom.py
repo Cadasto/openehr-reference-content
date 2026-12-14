@@ -70,6 +70,8 @@ class Archetype:
         self.description = description or {}
         self.bindings = bindings or {}  # terminology -> {code: target code}
         self.source = source
+        # language -> {"description": {purpose, use, misuse, keywords}, "terms": {code: (text, description, comment)}}
+        self.translations = {}
 
     @property
     def rm_type(self):
@@ -299,30 +301,67 @@ def _adl_attr(a, ind, terms, out):
 
 
 def _odin_list(values):
-    return ", ".join(_q(v) for v in values)
+    """An ODIN list of strings; a list of one ends with ", ..." so it reads as a list."""
+    values = list(values)
+    return ", ".join(_q(v) for v in values) + (", ..." if len(values) == 1 else "")
+
+
+def _adl_details(lang, d, copyright):
+    return ['\t\t["%s"] = <' % lang,
+            "\t\t\tlanguage = <[ISO_639-1::%s]>" % lang,
+            "\t\t\tpurpose = <%s>" % _q(d["purpose"]),
+            "\t\t\tuse = <%s>" % _q(d["use"]),
+            "\t\t\tkeywords = <%s>" % _odin_list(d["keywords"]),
+            "\t\t\tmisuse = <%s>" % _q(d["misuse"]),
+            "\t\t\tcopyright = <%s>" % _q(copyright),
+            "\t\t>"]
+
+
+def _adl_terms(lang, terms):
+    out = ['\t\t["%s"] = <' % lang, "\t\t\titems = <"]
+    for code in sorted(terms, key=_code_key):
+        text, desc, comment = terms[code]
+        out.append('\t\t\t\t["%s"] = <' % code)
+        out.append("\t\t\t\t\ttext = <%s>" % _q(text))
+        out.append("\t\t\t\t\tdescription = <%s>" % _q(desc))
+        if comment:
+            out.append("\t\t\t\t\tcomment = <%s>" % _q(comment))
+        out.append("\t\t\t\t>")
+    return out + ["\t\t\t>", "\t\t>"]
 
 
 def write_adl(arch, meta):
-    """Serialise a locally authored archetype as ADL 1.4 text."""
+    """Serialise a locally authored archetype as ADL 1.4 text, in English with its
+    translations."""
     d = arch.description
+    langs = sorted(arch.translations)
+    translations = []
+    if langs:
+        translations.append("\ttranslations = <")
+        for lang in langs:
+            translations += ['\t\t["%s"] = <' % lang,
+                             "\t\t\tlanguage = <[ISO_639-1::%s]>" % lang,
+                             "\t\t\tauthor = <",
+                             '\t\t\t\t["name"] = <%s>' % _q(meta["author"]),
+                             '\t\t\t\t["organisation"] = <%s>' % _q(meta["organisation"]),
+                             "\t\t\t>",
+                             "\t\t>"]
+        translations.append("\t>")
+    details = _adl_details("en", d, meta["copyright"])
+    for lang in langs:
+        details += _adl_details(lang, arch.translations[lang]["description"], meta["copyright"])
     out = ["archetype (adl_version=1.4; uid=%s)" % arch.uid,
            "\t%s" % arch.archetype_id, "",
            "concept", "\t[at0000]\t-- %s" % arch.terms["at0000"][0],
-           "language", "\toriginal_language = <[ISO_639-1::en]>", "",
+           "language", "\toriginal_language = <[ISO_639-1::en]>"] + translations + ["",
            "description",
            "\toriginal_author = <",
            '\t\t["name"] = <%s>' % _q(meta["author"]),
+           '\t\t["organisation"] = <%s>' % _q(meta["organisation"]),
            '\t\t["date"] = <%s>' % _q(meta["date"]),
            "\t>",
-           "\tdetails = <",
-           '\t\t["en"] = <',
-           "\t\t\tlanguage = <[ISO_639-1::en]>",
-           "\t\t\tpurpose = <%s>" % _q(d["purpose"]),
-           "\t\t\tuse = <%s>" % _q(d["use"]),
-           "\t\t\tkeywords = <%s>" % _odin_list(d["keywords"]),
-           "\t\t\tmisuse = <%s>" % _q(d["misuse"]),
-           "\t\t\tcopyright = <%s>" % _q(meta["copyright"]),
-           "\t\t>",
+           ] + (["\tother_contributors = <%s>" % _odin_list(d["contributors"])] if d.get("contributors") else []) + [
+           "\tdetails = <"] + details + [
            "\t>",
            "\tlifecycle_state = <%s>" % _q(meta["lifecycle_state"]),
            "\tother_details = <",
@@ -334,16 +373,10 @@ def write_adl(arch, meta):
     out += ["", "ontology"]
     if arch.bindings:
         out.append("\tterminologies_available = <%s>" % _odin_list(sorted(arch.bindings)))
-    out += ["\tterm_definitions = <", '\t\t["en"] = <', "\t\t\titems = <"]
-    for code in sorted(arch.terms, key=_code_key):
-        text, desc, comment = arch.terms[code]
-        out.append('\t\t\t\t["%s"] = <' % code)
-        out.append("\t\t\t\t\ttext = <%s>" % _q(text))
-        out.append("\t\t\t\t\tdescription = <%s>" % _q(desc))
-        if comment:
-            out.append("\t\t\t\t\tcomment = <%s>" % _q(comment))
-        out.append("\t\t\t\t>")
-    out += ["\t\t\t>", "\t\t>", "\t>"]
+    out += ["\tterm_definitions = <"] + _adl_terms("en", arch.terms)
+    for lang in langs:
+        out += _adl_terms(lang, arch.translations[lang]["terms"])
+    out.append("\t>")
     if arch.bindings:
         out.append("\tterm_bindings = <")
         for tid in sorted(arch.bindings):

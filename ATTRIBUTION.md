@@ -1,7 +1,7 @@
 # Attribution
 
-The archetypes and templates in this repository are licensed under [CC-BY-SA 4.0](LICENSE); the Go and Python code under [MIT](LICENSE-MIT).
-They build on the work below.
+The archetypes and templates in this repository are authored by Cadasto and licensed under [CC-BY-SA 4.0](LICENSE); the Go and Python code under [MIT](LICENSE-MIT).
+They build on the work below. Each local archetype says in its `references` what it took from each source. Only Code24, whose archetypes were used in writing them, is named in their `other_contributors`.
 
 ## openEHR CKM clusters (vendored and embedded)
 
@@ -22,9 +22,19 @@ They build on the work below.
 
 ## openEHR CKM demographic drafts (structure)
 
-The local archetypes follow the structure of the CKM demographic drafts `openEHR-DEMOGRAPHIC-PERSON.person.v0`, `PERSON.person-patient.v0`, `PARTY_IDENTITY.person_name.v0`, `ROLE.individual_provider.v0`, `CAPABILITY.individual_credentials.v0`, `ORGANISATION.organisation.v0` and `PARTY_IDENTITY.organisation_name.v0`, © openEHR Foundation, licensed under Creative Commons Attribution-ShareAlike 3.0.
-The organisation's kinds of name (`openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.v1`, at0021 to at0028) are adapted from `organisation_name.v0`, which takes them from ISO/DTS 27527:2007 Provider Identification.
+The local archetypes follow the structure of the CKM demographic drafts `openEHR-DEMOGRAPHIC-PERSON.person.v0`, `PERSON.person-patient.v0`, `PARTY_IDENTITY.person_name.v0`, `ROLE.individual_provider.v0`, `CAPABILITY.individual_credentials.v0`, `ORGANISATION.organisation.v0` and `PARTY_IDENTITY.organisation_name.v0`, © openEHR Foundation, licensed under Creative Commons Attribution-ShareAlike 3.0. The openEHR Foundation did not take part in writing the local archetypes, so they acknowledge the drafts in their references and do not name it as a contributor.
+The organisation's kinds of name (`openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v1`, at0021 to at0028) are adapted from `organisation_name.v0`, which takes them from ISO/DTS 27527:2007 Provider Identification.
 CC-BY-SA 3.0 lets an adaptation be licensed under a later version of the licence, as these archetypes are.
+
+## Code24 demographic archetypes (contribution)
+
+The local archetypes were written using, and are inspired by, the demographic archetypes Code24 (the Netherlands) uses in its care software: `PERSON.person.v2`, `PARTY_IDENTITY.person_name.v2`, `ADDRESS.address.v2`, `ORGANISATION.organisation.v2`, `GROUP.Group.v2`, `GROUP.Structure.v1`, `GROUP.Resource.v1`, `ROLE.Role.v1`, `AGENT.Agent.v1`, `CLUSTER.person_identifier_insurance.v2`, `CLUSTER.person_identifier_wid.v2`, `CLUSTER.room.v1`, `CLUSTER.annotations.v1` and `ADDRESS.residence_principle.v2`, and by the relationships of its demographic model.
+Where a concept is the same, `CLUSTER.health_insurance.v1`, `CLUSTER.identity_document.v1` and `CLUSTER.location.v1` keep Code24's at-codes, so data can move over by code; `CLUSTER.annotations.v1` adapts Code24's annotations cluster. The terms and descriptions are written here. Each local archetype names Code24 as another contributor.
+
+## Nictiz zibs (alignment)
+
+The person, organisation and health insurance archetypes are aligned with the Dutch health and care information models (zibs) Patient, NameInformation, AddressInformation, ContactInformation, ContactPerson, MaritalStatus, Nationality, LifeStance, HealthcareProvider and Payer, published by Nictiz, <https://zibs.nl>.
+Where a concept is the same, they use the zibs' published content, and the Dutch terms follow the zibs' Dutch names. Nictiz did not take part in writing them, so they acknowledge the zibs in their references and do not name Nictiz as a contributor.
 
 ## HL7 FHIR R4, HL7 v2 and HL7 v3 code systems
 
@@ -44,5 +54,5 @@ This material contains content from LOINC (<http://loinc.org>). LOINC is copyrig
 
 ## openehr-sdk-go
 
-The generic EHR_STATUS and FOLDER templates, `generic_ehr_status.v1` and `generic_folder.v1`, and the generator under [`tools/generator/`](tools/generator/), were first published in [openehr-sdk-go](https://github.com/Cadasto/openehr-sdk-go) under the MIT License, © Sebastian Iancu.
-The templates are relicensed here under CC-BY-SA 4.0 by their authors, with their template ids, uids and constraints unchanged; the generator stays MIT.
+The EHR_STATUS and FOLDER templates, first published as `generic_ehr_status.v1` and `generic_folder.v1` and now `openEHR-EHR-EHR_STATUS.t_ehr_status.v1` and `openEHR-EHR-FOLDER.t_folder.v1`, and the generator under [`tools/generator/`](tools/generator/), were first published in [openehr-sdk-go](https://github.com/Cadasto/openehr-sdk-go) under the MIT License, © Sebastian Iancu.
+The templates are relicensed here under CC-BY-SA 4.0 by their authors, with their uids and constraints unchanged; the generator stays MIT.

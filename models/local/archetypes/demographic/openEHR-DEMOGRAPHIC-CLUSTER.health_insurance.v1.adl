@@ -5,12 +5,23 @@ concept
 	[at0000]	-- Health insurance
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +29,21 @@ description
 			use = <"Use in the details of a patient's party, one cluster for each cover. The payer may be an insurer or another payer, such as a public body that pays for a person's care under a payment agreement or by where the person lives: record its identifier and name as the payer's, and the period it pays for as the period of cover. Record the last check of the cover with the payer or a register as the last verified time.">
 			keywords = <"health insurance", "coverage", "insurer", "payer", "policy", "member number">
 			misuse = <"Not for claims or invoices. Not for the payer's own details: they belong to the payer's ORGANISATION party. Not for an image or a scan of an insurance card.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om de dekking van de kosten van zorg voor een persoon vast te leggen: wie betaalt, onder welk nummer en welke polis, en voor welke periode.">
+			use = <"Te gebruiken in de details van de partij van een patiënt, één cluster per dekking. De betaler kan een verzekeraar zijn of een andere betaler, zoals een overheidsinstantie die de zorg voor een persoon betaalt op grond van een betalingsafspraak of op grond van de woonplaats van de persoon: leg de identificatie en de naam daarvan vast als die van de betaler, en de periode waarvoor deze betaalt als de dekkingsperiode. Leg de laatste controle van de dekking bij de betaler of in een register vast als het tijdstip Laatst gecontroleerd.">
+			keywords = <"zorgverzekering", "dekking", "verzekeraar", "betaler", "polis", "verzekerdennummer">
+			misuse = <"Niet voor declaraties of facturen. Niet voor de eigen gegevens van de betaler: die horen bij de ORGANISATION-partij van de betaler. Niet voor een afbeelding of een scan van een verzekeringspas.">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Coverage (https://hl7.org/fhir/R4/). Identifier types from HL7 v2 table 0203.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Coverage (https://hl7.org/fhir/R4/). Identifier types from HL7 v2 table 0203. Inspired by Code24's CLUSTER.person_identifier_insurance.v2, whose at-codes it keeps, and ADDRESS.residence_principle.v2. Aligned with the zibs Payer (Nictiz, https://zibs.nl).">
 	>
 
 definition
@@ -129,6 +148,58 @@ ontology
 				["at0009"] = <
 					text = <"Comment">
 					description = <"A note about the cover.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Zorgverzekering">
+					description = <"Dekking van de kosten van de zorg voor een persoon door een verzekeraar of een andere betaler.">
+				>
+				["at0001"] = <
+					text = <"Identificatie dekking">
+					description = <"Een andere identificatie van de dekking, zoals een polis- of certificaatnummer, of de identificatie van de dekking in een ander systeem.">
+					comment = <"Komt overeen met FHIR Coverage.identifier.">
+				>
+				["at0002"] = <
+					text = <"Verzekerdennummer">
+					description = <"Het nummer waaronder de betaler de verzekerde persoon kent.">
+					comment = <"Leg de soort nummer vast in type (bijvoorbeeld HL7 v2 table 0203 code MB, lidnummer) en de betaler in issuer. Komt overeen met FHIR Coverage.identifier van type MB, en ook met Coverage.subscriberId als de verzekerde persoon zelf de verzekeringnemer is.">
+				>
+				["at0003"] = <
+					text = <"Verzekeringssoort">
+					description = <"De soort dekking, zoals een basisverzekering of een aanvullende zorgverzekering.">
+					comment = <"Codering heeft de voorkeur. Komt overeen met FHIR Coverage.type.">
+				>
+				["at0004"] = <
+					text = <"Laatst gecontroleerd">
+					description = <"Wanneer de dekking voor het laatst is gecontroleerd bij de betaler of in een register.">
+					comment = <"FHIR R4 Coverage heeft hiervoor geen element; een CoverageEligibilityResponse legt zo'n controle vast.">
+				>
+				["at0005"] = <
+					text = <"Polis">
+					description = <"De polis binnen de soort dekking, zoals een pakket met een eigen naam.">
+					comment = <"Codering heeft de voorkeur. Komt overeen met FHIR Coverage.class van type plan: de value en de name daarvan.">
+				>
+				["at0006"] = <
+					text = <"Dekkingsperiode">
+					description = <"De periode waarin de dekking geldt.">
+					comment = <"Of de dekking actueel is, volgt uit de periode. Komt overeen met FHIR Coverage.period.">
+				>
+				["at0007"] = <
+					text = <"Identificatie betaler">
+					description = <"Een identificatie van de verzekeraar of andere betaler.">
+					comment = <"Leg het schema, zoals een nationaal register van verzekeraars, vast in type en het register in issuer. Een lezer vindt de ORGANISATION-partij van de betaler via dezelfde identificatie. Komt overeen met FHIR Coverage.payor.">
+				>
+				["at0008"] = <
+					text = <"Naam betaler">
+					description = <"De naam van de verzekeraar of andere betaler.">
+					comment = <"Komt overeen met de display van FHIR Coverage.payor.">
+				>
+				["at0009"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over de dekking.">
 				>
 			>
 		>

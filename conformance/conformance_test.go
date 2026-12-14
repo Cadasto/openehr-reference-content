@@ -30,13 +30,13 @@ import (
 var roots = map[string]struct{ rmType, archetypeID string }{
 	reference.EHRStatusTemplateID:    {"EHR_STATUS", "openEHR-EHR-EHR_STATUS.generic.v1"},
 	reference.FolderTemplateID:       {"FOLDER", "openEHR-EHR-FOLDER.generic.v1"},
-	reference.PatientTemplateID:      {"PERSON", "openEHR-DEMOGRAPHIC-PERSON.generic_person.v1"},
-	reference.CareProviderTemplateID: {"PERSON", "openEHR-DEMOGRAPHIC-PERSON.generic_person.v1"},
-	reference.RoleTemplateID:         {"ROLE", "openEHR-DEMOGRAPHIC-ROLE.generic_role.v1"},
-	reference.AgentTemplateID:        {"AGENT", "openEHR-DEMOGRAPHIC-AGENT.generic_agent.v1"},
+	reference.PatientTemplateID:      {"PERSON", "openEHR-DEMOGRAPHIC-PERSON.person.v1"},
+	reference.CareProviderTemplateID: {"PERSON", "openEHR-DEMOGRAPHIC-PERSON.person.v1"},
+	reference.RoleTemplateID:         {"ROLE", "openEHR-DEMOGRAPHIC-ROLE.role.v1"},
+	reference.AgentTemplateID:        {"AGENT", "openEHR-DEMOGRAPHIC-AGENT.agent.v1"},
 	reference.CareTeamTemplateID:     {"GROUP", "openEHR-DEMOGRAPHIC-GROUP.care_team.v1"},
-	reference.OrganisationTemplateID: {"ORGANISATION", "openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.v1"},
-	reference.GroupTemplateID:        {"GROUP", "openEHR-DEMOGRAPHIC-GROUP.generic_group.v1"},
+	reference.OrganisationTemplateID: {"ORGANISATION", "openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v1"},
+	reference.GroupTemplateID:        {"GROUP", "openEHR-DEMOGRAPHIC-GROUP.group.v1"},
 }
 
 // newRoot is an empty value of the RM class rmType, for

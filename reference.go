@@ -9,33 +9,34 @@ import (
 	"slices"
 )
 
-// The template ids of the operational templates the module ships.
+// The template ids of the operational templates the module ships. Each id
+// carries its template's full version, so a constant's value moves with each
+// new minor or patch version of its template, and its name stays.
 const (
-	// EHRStatusTemplateID is the template id of the generic EHR_STATUS
-	// template.
-	EHRStatusTemplateID = "generic_ehr_status.v1"
-	// FolderTemplateID is the template id of the generic FOLDER template.
-	FolderTemplateID = "generic_folder.v1"
+	// EHRStatusTemplateID is the template id of the EHR_STATUS template.
+	EHRStatusTemplateID = "openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0"
+	// FolderTemplateID is the template id of the FOLDER template.
+	FolderTemplateID = "openEHR-EHR-FOLDER.t_folder.v1.0.0"
 	// PatientTemplateID is the template id of the patient template: the one
 	// PERSON that stands for a patient.
-	PatientTemplateID = "PERSON-Patient.v1"
+	PatientTemplateID = "openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0"
 	// CareProviderTemplateID is the template id of the care provider
 	// template, a PERSON.
-	CareProviderTemplateID = "PERSON-CareProvider.v1"
+	CareProviderTemplateID = "openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0"
 	// RoleTemplateID is the template id of the role template.
-	RoleTemplateID = "ROLE-generic-role.v1"
+	RoleTemplateID = "openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0"
 	// AgentTemplateID is the template id of the agent template: a software
 	// application, a device or a service.
-	AgentTemplateID = "AGENT-generic-agent.v1"
+	AgentTemplateID = "openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0"
 	// CareTeamTemplateID is the template id of the care team template, a
 	// GROUP.
-	CareTeamTemplateID = "GROUP-CareTeam.v1"
+	CareTeamTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0"
 	// OrganisationTemplateID is the template id of the organisation
 	// template.
-	OrganisationTemplateID = "ORGANISATION-generic.v1"
+	OrganisationTemplateID = "openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0"
 	// GroupTemplateID is the template id of the template of a group other
 	// than a care team.
-	GroupTemplateID = "GROUP-generic.v1"
+	GroupTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0"
 )
 
 // templates holds tech/templates/{template-id}/opt/{template-id}.opt for
@@ -68,7 +69,8 @@ func TemplateIDs() []string {
 // is templateID, byte for byte as the module embeds it, for upload to a
 // server or for compiling. Each call returns a new slice, so a caller may
 // change it without changing any other result. OPT reports false for an id
-// the module does not ship.
+// the module does not ship, a major-version reference such as
+// openEHR-DEMOGRAPHIC-PERSON.t_patient.v1 included: templateID is a full id.
 func OPT(templateID string) ([]byte, bool) {
 	if _, found := slices.BinarySearch(templateIDs, templateID); !found {
 		return nil, false

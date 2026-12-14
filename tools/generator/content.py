@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 """The reference archetypes and the operational templates built from them."""
+import json
+import pathlib
 import re
 
 from aom import (A, ITEMS, C, CODED, DV, E, SLOT, CKM_SLOT, PARTY_REF, STAR, Archetype,
@@ -325,7 +327,7 @@ def _person():
     ])
 
 
-PERSON = archetype("openEHR-DEMOGRAPHIC-PERSON.generic_person.v1", "bed1d1ae-9a34-44ef-818d-cdea610c0d64", _person, {
+PERSON = archetype("openEHR-DEMOGRAPHIC-PERSON.person.v1", "bed1d1ae-9a34-44ef-818d-cdea610c0d64", _person, {
     "purpose": "To record a person as a party in a demographic service: the person's identifiers, names, birth and death, administrative gender, nationality, religion or belief and contacts, and the relationships the person holds to other parties.",
     "use": "Use for any person a demographic service holds: a patient, a care provider, a contact person. The archetype carries no role: a template selects what a use needs, such as a patient or a care provider. Names are PARTY_IDENTITYs; identifiers issued for the person go in details. A person's relationships to care providers, care teams, organisations and roles are PARTY_RELATIONSHIP archetypes in the relationships slot.",
     "misuse": "Not for clinical observations about the person, such as sex, gender identity, ethnicity or occupation: record those in the health record. Not for an organisation, a group or a device: use ORGANISATION, GROUP or AGENT archetypes.",
@@ -377,7 +379,7 @@ def _role():
     ])
 
 
-ROLE = archetype("openEHR-DEMOGRAPHIC-ROLE.generic_role.v1", "0bc0d565-be8b-4093-abcd-8af2a3e60e36", _role, {
+ROLE = archetype("openEHR-DEMOGRAPHIC-ROLE.role.v1", "0bc0d565-be8b-4093-abcd-8af2a3e60e36", _role, {
     "purpose": "To record a function that actors perform, such as care provider, patient or administrator, with the capabilities it brings and the period in which it holds.",
     "use": "Use for a role in a demographic service. A role may be held by one actor, named in its performer, or be shared: a service may keep one ROLE per function and record who holds it as a role assignment relationship from the actor. Capabilities name what the role permits, such as access scopes, and what it requires.",
     "misuse": "Not for a person's own qualifications or registrations: record those on the PERSON. Not for the relationship between a patient and a care provider: use a care relationship.",
@@ -436,7 +438,7 @@ def _agent():
     ])
 
 
-AGENT = archetype("openEHR-DEMOGRAPHIC-AGENT.generic_agent.v1", "a34ba558-6111-48f0-b29e-60625ceb908b", _agent, {
+AGENT = archetype("openEHR-DEMOGRAPHIC-AGENT.agent.v1", "a34ba558-6111-48f0-b29e-60625ceb908b", _agent, {
     "purpose": "To record a non-human actor, such as a software application, a device or a service, as a party in a demographic service.",
     "use": "Use for an actor that is not a person, an organisation or a group: an application that commits records, a device that records data, a service that exchanges records. Record the organisation the agent acts for as an acting on behalf relationship. For a medical device, add the CKM Medical device cluster.",
     "misuse": "Not for a person who uses a device or an application. Not for a device as clinical content about a patient, such as an implant: use the CKM Medical device cluster in the health record.",
@@ -575,7 +577,7 @@ def _organisation():
     ])
 
 
-ORGANISATION = archetype("openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.v1", "f98a21dc-0e98-427c-a5fc-a8512dd98e66", _organisation, {
+ORGANISATION = archetype("openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v1", "f98a21dc-0e98-427c-a5fc-a8512dd98e66", _organisation, {
     "purpose": "To record an organisation as a party in a demographic service: its identifiers, names, type, contacts and contact persons, and the relationships it holds to other parties, such as the organisation it is part of.",
     "use": "Use for any organisation with a legal or administrative standing that a demographic service holds: a hospital, a practice, a department or a ward, a laboratory, an insurer, a public body. Names are PARTY_IDENTITYs named by their kind; identifiers go in details. A part of an organisation records the organisation it is part of as a part of relationship, so a hierarchy is read from its smallest parts upwards.",
     "misuse": "Not for an informal or functional group of parties, such as a care team or a household: use a GROUP. Not for the location where care takes place, such as a room or a bed. Not for an organisation mentioned in clinical content: use the CKM Organisation cluster in the health record.",
@@ -587,7 +589,7 @@ ORGANISATION = archetype("openEHR-DEMOGRAPHIC-ORGANISATION.generic_organisation.
 })
 
 
-# ---------------------------------------------------------------- GROUP: generic
+# ---------------------------------------------------------------- GROUP
 
 def _group():
     return C("GROUP", "at0000", "Group",
@@ -638,7 +640,7 @@ def _group():
     ])
 
 
-GROUP = archetype("openEHR-DEMOGRAPHIC-GROUP.generic_group.v1", "8db8d241-5add-4a8a-910f-d0ceb494fbbc", _group, {
+GROUP = archetype("openEHR-DEMOGRAPHIC-GROUP.group.v1", "8db8d241-5add-4a8a-910f-d0ceb494fbbc", _group, {
     "purpose": "To record a group of parties as a party in a demographic service: its names, identifiers, the kind of members it has, the traits they share and its electronic contacts.",
     "use": "Use for a group that has no legal or administrative standing of its own: a household, a patient cohort, a team that is not a care team, a group of devices. The group's members are not listed in the group: each member records a membership relationship to it, so the group is the target. A group may instead describe its members by the traits they share, without listing any.",
     "misuse": "Not for an organisation or a department with a legal or administrative standing: use an ORGANISATION. Not for a care team: use the care team archetype.",
@@ -931,9 +933,91 @@ ANNOTATIONS = archetype("openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1", "ae64602d-
     "references": "FHIR R4 (4.0.1) has no core element for such values: it records them as extensions (https://hl7.org/fhir/R4/extensibility.html).",
 })
 
+# ---------------------------------------------------------------- credits
+
+# Cadasto authors these archetypes. Code24's demographic archetypes were used in writing each
+# of them, so each names Code24 as another contributor and says in its references what it took.
+# The openEHR CKM drafts and the Dutch zibs they are aligned with are acknowledged in the
+# references only: neither the openEHR Foundation nor Nictiz took part in writing them.
+CODE24 = "Code24, the Netherlands"
+
+
+def zibs(names):
+    return "Aligned with the zibs %s (Nictiz, https://zibs.nl)." % names
+
+
+CREDITS = {
+    PERSON: ("Inspired by Code24's PERSON.person.v2, PARTY_IDENTITY.person_name.v2 and ADDRESS.address.v2, "
+             "with their national name parts and house number parts. "
+             + zibs("Patient, NameInformation, AddressInformation, ContactInformation, ContactPerson, "
+                    "MaritalStatus, Nationality and LifeStance")),
+    ROLE: "Inspired by Code24's ROLE.Role.v1.",
+    AGENT: "Inspired by Code24's AGENT.Agent.v1.",
+    CARE_TEAM: "Inspired by Code24's GROUP.Group.v2, which it uses for care teams.",
+    ORGANISATION: ("Inspired by Code24's ORGANISATION.organisation.v2 and GROUP.Structure.v1. "
+                   + zibs("HealthcareProvider")),
+    GROUP: "Inspired by Code24's GROUP.Group.v2.",
+    CARE_RELATIONSHIP: ("Inspired by the relationships of Code24's demographic model that put a patient in a "
+                        "care team's or a care provider's care."),
+    PARTY_MEMBERSHIP: "Inspired by the membership relationship and the function of Code24's demographic model.",
+    ROLE_ASSIGNMENT: "Inspired by the role relationship of Code24's demographic model.",
+    PART_OF: "Inspired by the structure relationship of Code24's demographic model.",
+    HEALTH_INSURANCE: ("Inspired by Code24's CLUSTER.person_identifier_insurance.v2, whose at-codes it keeps, "
+                       "and ADDRESS.residence_principle.v2. " + zibs("Payer")),
+    IDENTITY_DOCUMENT: ("Inspired by Code24's CLUSTER.person_identifier_wid.v2, whose at-codes it keeps; at0006, "
+                        "its image of the document, is left unused."),
+    SCHEDULING: "Inspired by Code24's GROUP.Resource.v1.",
+    LOCATION: ("Inspired by Code24's CLUSTER.room.v1 and GROUP.Structure.v1; where a concept is the same, it "
+               "keeps room.v1's at-codes."),
+    ANNOTATIONS: "Adapted from Code24's CLUSTER.annotations.v1.",
+}
+for _arch, _what in CREDITS.items():
+    _arch.description["contributors"] = [CODE24]
+    _arch.description["references"] = "%s %s" % (_arch.description["references"], _what)
+
+
 LOCAL = [EHR_STATUS, FOLDER, PERSON, ROLE, AGENT, CARE_TEAM, ORGANISATION, GROUP,
          CARE_RELATIONSHIP, PARTY_MEMBERSHIP, ROLE_ASSIGNMENT, ACTING_ON_BEHALF, PART_OF,
          HEALTH_INSURANCE, IDENTITY_DOCUMENT, SCHEDULING, LOCATION, ANNOTATIONS]
+
+
+# ---------------------------------------------------------------- translations
+
+# The languages every local archetype is translated into besides its original English. Each
+# has a file, translations/<language>.json, that maps an archetype id to its description
+# (purpose, use, misuse, keywords) and its terms (at-code -> text, description, comment).
+LANGUAGES = ("nl",)
+TRANSLATIONS = pathlib.Path(__file__).resolve().parent / "translations"
+
+
+def load_translations():
+    """Attach each language's translation to every local archetype, and refuse one that
+    misses an archetype, a description field or a term, or adds one English lacks."""
+    for lang in LANGUAGES:
+        data = json.loads((TRANSLATIONS / ("%s.json" % lang)).read_text(encoding="utf-8"))
+        ids = {a.archetype_id for a in LOCAL}
+        for extra in sorted(set(data) - ids):
+            raise ValueError("%s.json translates %s, which is not a local archetype" % (lang, extra))
+        for arch in LOCAL:
+            if arch.archetype_id not in data:
+                raise ValueError("%s.json has no translation of %s" % (lang, arch.archetype_id))
+            tr = data[arch.archetype_id]
+            desc = tr["description"]
+            for key in ("purpose", "use", "misuse", "keywords"):
+                if not desc.get(key):
+                    raise ValueError("%s.json: %s has no %s" % (lang, arch.archetype_id, key))
+            terms = {}
+            for code, (text, description, comment) in arch.terms.items():
+                t = tr["terms"].get(code)
+                if t is None or not t.get("text") or not t.get("description"):
+                    raise ValueError("%s.json: %s has no %s" % (lang, arch.archetype_id, code))
+                if bool(comment) != bool(t.get("comment")):
+                    raise ValueError("%s.json: %s %s has a comment on one side only"
+                                     % (lang, arch.archetype_id, code))
+                terms[code] = (t["text"], t["description"], t.get("comment"))
+            for extra in sorted(set(tr["terms"]) - set(arch.terms)):
+                raise ValueError("%s.json: %s has no term %s in English" % (lang, arch.archetype_id, extra))
+            arch.translations[lang] = {"description": desc, "terms": terms}
 
 
 # ---------------------------------------------------------------- templates
@@ -961,13 +1045,13 @@ def _fill_electronic(t, contact, address, tree, slot):
          CKM["electronic_communication"])
 
 
-def generic_ehr_status():
+def ehr_status():
     t = instantiate(EHR_STATUS)
     keep_open(t, "/other_details[at0002]")
     return t
 
 
-def generic_folder():
+def folder():
     t = instantiate(FOLDER)
     keep_open(t, "/details[at0002]")
     return t
@@ -1002,7 +1086,7 @@ def care_provider():
     return t
 
 
-def generic_role():
+def role():
     t = instantiate(ROLE)
     drop(t, "/details[at0001]/items[at0007]")
     _fill_electronic(t, "at0016", "at0017", "at0018", "at0019")
@@ -1010,7 +1094,7 @@ def generic_role():
     return t
 
 
-def generic_agent():
+def agent():
     t = instantiate(AGENT)
     d = "/details[at0001]/items"
     fill(t, d + "[at0017]", SCHEDULING, ANNOTATIONS)
@@ -1030,7 +1114,7 @@ def care_team():
     return t
 
 
-def generic_organisation():
+def organisation():
     t = instantiate(ORGANISATION)
     d = "/details[at0001]/items"
     fill(t, d + "[at0019]", LOCATION, SCHEDULING, ANNOTATIONS)
@@ -1048,7 +1132,7 @@ def generic_organisation():
     return t
 
 
-def generic_group():
+def group():
     t = instantiate(GROUP)
     fill(t, "/details[at0001]/items[at0017]", ANNOTATIONS)
     occurrences(t, "/details[at0001]/items[%s]" % ANNOTATIONS.archetype_id, 0, 1)
@@ -1060,58 +1144,58 @@ def generic_group():
 CKM = {}  # name -> Archetype, loaded by the build
 
 TEMPLATES = [
-    ("generic_ehr_status.v1", "70c19cf1-96fe-40ea-ae17-e7effd31896b", "Generic EHR status", generic_ehr_status, {
-        "purpose": "A generic EHR status: the archetype id openEHR-EHR-EHR_STATUS.generic.v1, which CDRs give an EHR_STATUS by default, with any ITEM_TREE as its other details, plain or defined by an archetype.",
+    ("openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0", "70c19cf1-96fe-40ea-ae17-e7effd31896b", "EHR status", ehr_status, {
+        "purpose": "An EHR status: the archetype id openEHR-EHR-EHR_STATUS.generic.v1, which CDRs give an EHR_STATUS by default, with any ITEM_TREE as its other details, plain or defined by an archetype.",
         "use": "Install it on a CDR whose EHRs carry a default EHR_STATUS, to build a default one, and to validate an EHR_STATUS that names it.",
         "misuse": "Not where the other details must follow one structure: use a template that constrains them.",
         "keywords": ["EHR status", "default"],
     }),
-    ("generic_folder.v1", "be12920b-8f93-4839-a0aa-2d1efbb23035", "Generic folder", generic_folder, {
-        "purpose": "A generic folder: the archetype id openEHR-EHR-FOLDER.generic.v1, with any ITEM_TREE as its details, plain or defined by an archetype, and any sub-folders and items.",
+    ("openEHR-EHR-FOLDER.t_folder.v1.0.0", "be12920b-8f93-4839-a0aa-2d1efbb23035", "Folder", folder, {
+        "purpose": "A folder: the archetype id openEHR-EHR-FOLDER.generic.v1, with any ITEM_TREE as its details, plain or defined by an archetype, and any sub-folders and items.",
         "use": "Install it on a CDR whose EHRs carry folders with no structure of their own, to build a default folder, and to validate a FOLDER that names it.",
         "misuse": "Not where a folder's details must follow one structure, or its sub-folders or items have a structure of their own: use a template that constrains them.",
         "keywords": ["folder", "directory", "default"],
     }),
-    ("PERSON-Patient.v1", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
+    ("openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
         "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
         "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
-        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a PERSON-CareProvider.v1 party as well. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
+        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a care provider party as well, of template openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
         "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
     }),
-    ("PERSON-CareProvider.v1", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {
+    ("openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {
         "purpose": "A care provider as a party: the person's names, identifiers such as professional registration numbers, administrative gender, qualifications, work contacts and languages, with memberships of care teams and organisations and the roles the person holds.",
         "use": "Use for a member of staff who provides care, such as a physician, a nurse or a therapist. A membership puts the person in a care team or an organisation; a role assignment gives the person a shared function role. Patients reach the person through their own care relationships.",
-        "misuse": "Not for the patient side of a care provider who is also a patient: that is a separate PERSON-Patient.v1 party.",
+        "misuse": "Not for the patient side of a care provider who is also a patient: that is a separate patient party, of template openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.",
         "keywords": ["care provider", "practitioner", "healthcare professional", "staff", "qualification"],
     }),
-    ("ROLE-generic-role.v1", "6f1cec4f-ae23-4636-a0a6-283e9b34178d", "Role", generic_role, {
+    ("openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0", "6f1cec4f-ae23-4636-a0a6-283e9b34178d", "Role", role, {
         "purpose": "A function that actors perform, such as care provider, patient or administrator, with its capabilities and its contacts.",
         "use": "Use for a role in a demographic service. Where a service keeps one ROLE per function, actors hold it through a role assignment relationship of their own; the ROLE then holds no relationships.",
         "misuse": "Not for a person's qualifications or registrations: record those on the person.",
         "keywords": ["role", "function", "capability", "permission"],
     }),
-    ("AGENT-generic-agent.v1", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", generic_agent, {
+    ("openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0", "a1fe284d-d6aa-4819-9094-f3d66f94b243", "Agent", agent, {
         "purpose": "A non-human actor, such as a software application, a device or a service, with its identifiers, type, maker, versions, status, electronic contacts, how it can be planned, annotations and the parties it acts for.",
         "use": "Use for an application, a device or a service that acts in its own name. A device that is planned, such as one booked for an examination, records that in its scheduling cluster, with the code of the location it stands in. An acting on behalf relationship names the organisation or person it acts for; a membership or a role assignment places it in a group, an organisation or a role.",
         "misuse": "Not for a person who uses an application or a device.",
         "keywords": ["agent", "software", "application", "device", "service"],
     }),
-    ("GROUP-CareTeam.v1", "b0e966ee-fe40-4d8e-9421-f9895ea7a2cb", "Care team", care_team, {
+    ("openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0", "b0e966ee-fe40-4d8e-9421-f9895ea7a2cb", "Care team", care_team, {
         "purpose": "A care team: its names, identifiers, status, categories, period, reasons and electronic contacts.",
         "use": "Use for a care team as a party. The team holds no relationships: members record a membership of the team, and patients a care relationship to it, in their own parties.",
         "misuse": "Not for an organisation or a department with a legal or administrative standing.",
         "keywords": ["care team", "team", "group"],
     }),
-    ("ORGANISATION-generic.v1", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", generic_organisation, {
+    ("openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", organisation, {
         "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, annotations, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
         "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
-        "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use GROUP-CareTeam.v1 or GROUP-generic.v1.",
+        "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1 or openEHR-DEMOGRAPHIC-GROUP.t_group.v1.",
         "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
     }),
-    ("GROUP-generic.v1", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", generic_group, {
+    ("openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", group, {
         "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.",
         "use": "Use for a household, a patient cohort, a team that is not a care team, or a group of devices. The group holds no relationships: members record a membership of the group, and patients a care relationship to it, in their own parties.",
-        "misuse": "Not for an organisation or a department with a legal or administrative standing: use ORGANISATION-generic.v1. Not for a care team: use GROUP-CareTeam.v1.",
+        "misuse": "Not for an organisation or a department with a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1. Not for a care team: use openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.",
         "keywords": ["group", "household", "cohort", "team"],
     }),
 ]

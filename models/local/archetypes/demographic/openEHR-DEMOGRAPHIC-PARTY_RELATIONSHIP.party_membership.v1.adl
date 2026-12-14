@@ -5,12 +5,23 @@ concept
 	[at0000]	-- Membership
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +29,21 @@ description
 			use = <"Use in the member's party, with the member as source. The relationship is held by its source party and versioned with it; its time_validity is the period in which it is active. The archetype id is the relationship's type.">
 			keywords = <"membership", "member", "care team", "employment", "affiliation">
 			misuse = <"Not for a patient in the care of a team: use a care relationship. Not for holding a role: use a role assignment.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen dat een partij lid is van een groep, zoals een zorgteam, of van een organisatie, en in welke hoedanigheid.">
+			use = <"Te gebruiken in de partij van het lid, met het lid als bron. De relatie hoort bij haar bronpartij en wordt met die partij mee geversioneerd; haar time_validity is de periode waarin zij actief is. Het archetype-id is het type van de relatie.">
+			keywords = <"lidmaatschap", "lid", "zorgteam", "dienstverband", "affiliatie">
+			misuse = <"Niet voor een patiënt die in zorg is bij een team: gebruik een zorgrelatie. Niet voor het vervullen van een rol: gebruik een roltoewijzing.">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Derived from the employment relationship of the CKM draft openEHR-DEMOGRAPHIC-ROLE.individual_provider.v0. Aligned with the HL7 FHIR R4 (4.0.1) elements CareTeam.participant and PractitionerRole.organization (https://hl7.org/fhir/R4/).">
+		["references"] = <"Derived from the employment relationship of the CKM draft openEHR-DEMOGRAPHIC-ROLE.individual_provider.v0. Aligned with the HL7 FHIR R4 (4.0.1) elements CareTeam.participant and PractitionerRole.organization (https://hl7.org/fhir/R4/). Inspired by the membership relationship and the function of Code24's demographic model.">
 	>
 
 definition
@@ -92,6 +111,37 @@ ontology
 					text = <"Preferred">
 					description = <"Whether this is the membership whose role is shown and used by default, where the member holds several.">
 					comment = <"FHIR R4 has no element for it.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Lidmaatschap">
+					description = <"De bronpartij is lid van de doelpartij: een groep, zoals een zorgteam, of een organisatie.">
+				>
+				["at0001"] = <
+					text = <"Details">
+					description = <"Gegevens over de relatie.">
+				>
+				["at0002"] = <
+					text = <"Rol als lid">
+					description = <"De rol die het lid in de groep of organisatie vervult.">
+					comment = <"Codering heeft de voorkeur, bijvoorbeeld met SNOMED CT. Komt overeen met FHIR CareTeam.participant.role en PractitionerRole.code.">
+				>
+				["at0003"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over het lidmaatschap.">
+				>
+				["at0004"] = <
+					text = <"Specialisme">
+					description = <"Een specialisme waarin het lid in de groep of organisatie werkzaam is.">
+					comment = <"Codering heeft de voorkeur. Komt overeen met FHIR PractitionerRole.specialty.">
+				>
+				["at0005"] = <
+					text = <"Voorkeur">
+					description = <"Of dit het lidmaatschap is waarvan de rol standaard wordt getoond en gebruikt, als het lid er meerdere heeft.">
+					comment = <"FHIR R4 heeft hiervoor geen element.">
 				>
 			>
 		>

@@ -1,7 +1,7 @@
 # openehr-reference-content
 
-A reference set of openEHR archetypes and operational templates for the classes besides COMPOSITION whose instances name a template: the generic EHR_STATUS and FOLDER, and one template for each party a demographic service holds.
-The templates are OPT 1.4 XML, in English, aligned with HL7 FHIR R4, and built on published openEHR CKM archetypes where CKM has them.
+A reference set of openEHR archetypes and operational templates for the classes besides COMPOSITION whose instances name a template: EHR_STATUS and FOLDER, and one template for each party a demographic service holds.
+The archetypes are in English and Dutch; the templates are OPT 1.4 XML, in English, aligned with HL7 FHIR R4, and built on published openEHR CKM archetypes where CKM has them.
 A clinical data repository installs them to create, build and validate these instances.
 
 ## Get the templates
@@ -28,15 +28,15 @@ Compile a document with the openEHR SDK of your choice, for example [openehr-sdk
 
 | Template id | Root | What it holds |
 |---|---|---|
-| `generic_ehr_status.v1` | EHR_STATUS | The archetype id a CDR gives an EHR_STATUS by default, `openEHR-EHR-EHR_STATUS.generic.v1`, with an ITEM_TREE as other details, plain or defined by an archetype |
-| `generic_folder.v1` | FOLDER | The default `openEHR-EHR-FOLDER.generic.v1`, with an ITEM_TREE as details, plain or defined by an archetype, and any sub-folders and items |
-| `PERSON-Patient.v1` | PERSON | A patient, as one party: identifiers (at least one, such as the patient number), names with their national parts, a pseudonym, date of birth, gender, death, marital status, nationality, religion or belief, addresses with street and house number, telecom, languages, contact persons, health insurance, identity documents; care relationships and role assignments. Every element can be stored masked |
-| `PERSON-CareProvider.v1` | PERSON | A care provider: names, identifiers, qualifications, contacts, languages; memberships, with specialty and a preferred one, and role assignments |
-| `ROLE-generic-role.v1` | ROLE | A function actors perform, with its capabilities |
-| `AGENT-generic-agent.v1` | AGENT | A software application, a device or a service, with how it can be planned, annotations and the parties it acts for |
-| `GROUP-CareTeam.v1` | GROUP | A care team: status, categories, period, reasons |
-| `ORGANISATION-generic.v1` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, contact persons, the places where it provides care, such as rooms and their beds, how it and they can be planned, annotations; the organisation it is part of |
-| `GROUP-generic.v1` | GROUP | Any other group, such as a household or a cohort, with the traits its members share and annotations |
+| `openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0` | EHR_STATUS | The archetype id a CDR gives an EHR_STATUS by default, `openEHR-EHR-EHR_STATUS.generic.v1`, with an ITEM_TREE as other details, plain or defined by an archetype |
+| `openEHR-EHR-FOLDER.t_folder.v1.0.0` | FOLDER | The default `openEHR-EHR-FOLDER.generic.v1`, with an ITEM_TREE as details, plain or defined by an archetype, and any sub-folders and items |
+| `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0` | PERSON | A patient, as one party: identifiers (at least one, such as the patient number), names with their national parts, a pseudonym, date of birth, gender, death, marital status, nationality, religion or belief, addresses with street and house number, telecom, languages, contact persons, health insurance, identity documents; care relationships and role assignments. Every element can be stored masked |
+| `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0` | PERSON | A care provider: names, identifiers, qualifications, contacts, languages; memberships, with specialty and a preferred one, and role assignments |
+| `openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0` | ROLE | A function actors perform, with its capabilities |
+| `openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0` | AGENT | A software application, a device or a service, with how it can be planned, annotations and the parties it acts for |
+| `openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0` | GROUP | A care team: status, categories, period, reasons |
+| `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, contact persons, the places where it provides care, such as rooms and their beds, how it and they can be planned, annotations; the organisation it is part of |
+| `openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0` | GROUP | Any other group, such as a household or a cohort, with the traits its members share and annotations |
 
 The demographic templates are built on sixteen local archetypes, under [`models/local/archetypes/`](models/local/archetypes/), and five published CKM clusters, under [`models/remote/org.openehr/`](models/remote/org.openehr/).
 [`docs/design/demographic-model.md`](docs/design/demographic-model.md) explains their shape: why a patient is one party whose identifying values a service can mask, why each relationship type is an archetype held by its source party, and what each template keeps out.
@@ -44,8 +44,9 @@ The demographic templates are built on sixteen local archetypes, under [`models/
 
 ## Stability
 
-A server stores a template, and the instances written against it, so the template under an id holds still.
-A template id never starts refusing an instance it accepted before: a change that would ships under a new id, such as `PERSON-Patient.v2`, and the old id's template stays.
+A server stores a template, and the instances written against it, so the document under a template id never changes.
+Every change to a template ships under a new version of its id: patch when no instance changes its answer, minor when the template accepts more, major when it refuses an instance it accepted, such as `openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0`.
+A release ships the latest version of each major; a server keeps the versions it stored beside the new one, and a new major ships beside the previous one, which stays.
 [`CHANGELOG.md`](CHANGELOG.md) records every change to a template's document.
 The content is at `in_development` (archetypes) and `Initial` (templates) and has had no clinical review.
 

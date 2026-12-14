@@ -5,12 +5,23 @@ concept
 	[at0000]	-- Annotations
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +29,21 @@ description
 			use = <"Use in the details of an organisation, an agent or a group, one cluster for the party, with one Annotation element for each key. The element's name is the key: keep each key's meaning in the deployment's documentation. Settings for how a party is displayed, such as a colour, may instead be kept as item tags, where the service supports them.">
 			keywords = <"annotation", "note", "label", "key", "extension">
 			misuse = <"Not for an identifying value, such as a person's name or a national number: it would escape the masking a service applies to identifying elements. Not for anything another archetype or node holds, such as an identifier, an address or a scheduling detail. Not for clinical content.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om korte annotaties over een partij vast te leggen, elk onder een sleutel die een implementatie kiest, zoals een code die een ander systeem voor de partij gebruikt of een notitie voor de planning.">
+			use = <"Te gebruiken in de details van een organisatie, een agent of een groep, één cluster per partij, met één element Annotatie per sleutel. De naam van het element is de sleutel: leg de betekenis van elke sleutel vast in de documentatie van de implementatie. Instellingen voor de weergave van een partij, zoals een kleur, kunnen in plaats daarvan als ITEM_TAG worden bewaard, als de dienst dat ondersteunt.">
+			keywords = <"annotatie", "notitie", "label", "sleutel", "uitbreiding">
+			misuse = <"Niet voor een identificerende waarde, zoals de naam van een persoon of een nationaal nummer: die zou ontsnappen aan de maskering die een dienst op identificerende elementen toepast. Niet voor iets wat een ander archetype of een ander knooppunt bevat, zoals een identificatie, een adres of een planningsgegeven. Niet voor klinische inhoud.">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"FHIR R4 (4.0.1) has no core element for such values: it records them as extensions (https://hl7.org/fhir/R4/extensibility.html).">
+		["references"] = <"FHIR R4 (4.0.1) has no core element for such values: it records them as extensions (https://hl7.org/fhir/R4/extensibility.html). Adapted from Code24's CLUSTER.annotations.v1.">
 	>
 
 definition
@@ -50,6 +69,19 @@ ontology
 					text = <"Annotation">
 					description = <"One annotation: its name is its key, its value the annotation.">
 					comment = <"The ELEMENT's name is the key, and a deployment chooses its keys; a query names one as items[at0001, 'key']. FHIR R4 has no core element for such values: it records them as extensions.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Annotaties">
+					description = <"Korte annotaties over een partij, elk bewaard onder een sleutel die een implementatie kiest.">
+				>
+				["at0001"] = <
+					text = <"Annotatie">
+					description = <"Eén annotatie: de naam ervan is de sleutel, de waarde ervan de annotatie.">
+					comment = <"De naam van het ELEMENT is de sleutel, en een implementatie kiest haar eigen sleutels; een query noemt er één als items[at0001, 'key']. FHIR R4 heeft geen kernelement voor zulke waarden: het legt ze vast als extensies.">
 				>
 			>
 		>

@@ -23,15 +23,15 @@ var shipped = []struct {
 	constant string
 	sha256   string
 }{
-	{reference.AgentTemplateID, "da09e48dfbe255b489858aec03a12968f0deefba394d3167411e3ef7055271e5"},
-	{reference.CareTeamTemplateID, "3f92b7b8120c4688633db174da7fed2ce63b126d65f52c575a20c3101b7b1861"},
-	{reference.GroupTemplateID, "944765c3859d77cd4d5e104dee2012caaf7b1fb64c0c68efc51ea2cd13bf3a61"},
-	{reference.OrganisationTemplateID, "d59880738d0eb83a8a693bbd752dc3c90f7ec9b056a26f1a2df5fb92bfa0ebe7"},
-	{reference.CareProviderTemplateID, "5705f5d589c6f2e48364627a567857e4257b03e5a17ddf2c8c523f5e4f96996c"},
-	{reference.PatientTemplateID, "174864002fe3fd9bba702934b309f1c341fdd2ef087e957053c1f9cc4174934a"},
-	{reference.RoleTemplateID, "6f3008d019d2d3963aefd73a8135ee85e9ed2ad8b78f03ee6246869eb77aa41a"},
-	{reference.EHRStatusTemplateID, "4bbcaa6944a382424bf87df07b67f7ad509328e098decc42ca79b252d52e0ccb"},
-	{reference.FolderTemplateID, "ff87664de7c39ec07a62e5536aa32d28c35a85f748630d9af303fbfdc21d5839"},
+	{reference.AgentTemplateID, "1a168bcd0648ba9ae16e6a5a3de2a182b670ebbad80fdf7f915859b2ed3f04ba"},
+	{reference.CareTeamTemplateID, "0f275a197affeb8e32662ab9e959598dad929bb0b9201867a2cf362981c87f48"},
+	{reference.GroupTemplateID, "5118040c88df7cc548f75d029729cb2c9f7ec9aff4441d4e362871b767a7a69c"},
+	{reference.OrganisationTemplateID, "1acca45d98510f12a15c2f1a08985e83d80a310f8ef2ee3f0ad7f7c0afbdb9f1"},
+	{reference.CareProviderTemplateID, "a9f2014a731bb8329994d190d9a013b5955d3319267efe5758cfc39462994af5"},
+	{reference.PatientTemplateID, "42080be82d2fe659ed2fdeca169a9e4fb5667099d5126f0f3949a1fd28fc3e66"},
+	{reference.RoleTemplateID, "3ed1b83e377bd83577f07a8ab864da218ed9a1fa8a894769de32750aadfac962"},
+	{reference.EHRStatusTemplateID, "2522ff167713eee41776cfe6066cab7a48494e2664541329018696c759fed219"},
+	{reference.FolderTemplateID, "8f049c0c84cf8fa127c4609fc1d8a669ad4eb0ee47a3aad14f32daaba23a58b4"},
 }
 
 // TestTemplateIDsListEveryFolder holds TemplateIDs to the constants and to
@@ -105,7 +105,14 @@ func TestOPTIsTheFileInANewSlice(t *testing.T) {
 
 func TestOPTRefusesAnIDItDoesNotShip(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{"", "PERSON-Patient.v1.opt", "person-patient.v1", "PERSON-Patient.v2", "../PERSON-Patient.v1", "*"} {
+	for _, id := range []string{
+		"", "*",
+		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0.opt",
+		"openEHR-DEMOGRAPHIC-PERSON.T_PATIENT.v1.0.0",
+		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0",
+		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v1",
+		"../openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0",
+	} {
 		if b, ok := reference.OPT(id); ok || b != nil {
 			t.Errorf("OPT(%q) = %d bytes, %t, want nil, false", id, len(b), ok)
 		}
@@ -154,15 +161,15 @@ func ExampleTemplateIDs() {
 		fmt.Println(id)
 	}
 	// Output:
-	// AGENT-generic-agent.v1
-	// GROUP-CareTeam.v1
-	// GROUP-generic.v1
-	// ORGANISATION-generic.v1
-	// PERSON-CareProvider.v1
-	// PERSON-Patient.v1
-	// ROLE-generic-role.v1
-	// generic_ehr_status.v1
-	// generic_folder.v1
+	// openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0
+	// openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0
+	// openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0
+	// openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0
+	// openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0
+	// openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0
+	// openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0
+	// openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0
+	// openEHR-EHR-FOLDER.t_folder.v1.0.0
 }
 
 // A template's document, for upload to a server.

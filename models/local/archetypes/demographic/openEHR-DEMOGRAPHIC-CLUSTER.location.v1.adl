@@ -5,12 +5,23 @@ concept
 	[at0000]	-- Location
 language
 	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Cadasto">
+				["organisation"] = <"Cadasto">
+			>
+		>
+	>
 
 description
 	original_author = <
-		["name"] = <"openehr-reference-content">
+		["name"] = <"Cadasto">
+		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>
@@ -18,13 +29,21 @@ description
 			use = <"Use in the details of the ORGANISATION that manages the place, one cluster for each place. A location holds the places within it as sub-locations, such as a room its beds.">
 			keywords = <"location", "ward", "room", "bed", "facility">
 			misuse = <"Not for a site, a building or a wing with an identity of its own, such as its own identifiers or contacts: that is an ORGANISATION, linked to the one it belongs to by a part of relationship. Not for a person's address: use an address. Not for whether a place is occupied: that follows from admissions.">
-			copyright = <"© openehr-reference-content contributors">
+			copyright = <"© Cadasto">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Om een plaats vast te leggen waar zorg plaatsvindt, zoals een afdeling, een kamer of een bed: de code, naam, soort en status ervan, de perioden waarin de plaats niet mag worden gebruikt, de plaatsen daarbinnen en hoe de plaats planbaar is.">
+			use = <"Te gebruiken in de details van de ORGANISATION die de plaats beheert, één cluster per plaats. Een locatie bevat de plaatsen daarbinnen als sublocaties, zoals een kamer haar bedden.">
+			keywords = <"locatie", "afdeling", "kamer", "bed", "voorziening">
+			misuse = <"Niet voor een vestiging, een gebouw of een vleugel met een eigen identiteit, zoals eigen identificaties of contactgegevens: dat is een ORGANISATION, die met een relatie onderdeel van is gekoppeld aan de organisatie waartoe die behoort. Niet voor het adres van een persoon: gebruik daarvoor een adres. Niet voor de vraag of een plaats bezet is: dat volgt uit de opnames.">
+			copyright = <"© Cadasto">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
-		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Location (https://hl7.org/fhir/R4/). The physical types and statuses are bound to the FHIR code systems location-physical-type and location-status.">
+		["references"] = <"Aligned with the HL7 FHIR R4 (4.0.1) resource Location (https://hl7.org/fhir/R4/). The physical types and statuses are bound to the FHIR code systems location-physical-type and location-status. Inspired by Code24's CLUSTER.room.v1 and GROUP.Structure.v1; where a concept is the same, it keeps room.v1's at-codes.">
 	>
 
 definition
@@ -222,6 +241,126 @@ ontology
 				["at0026"] = <
 					text = <"Scheduling">
 					description = <"Whether and how the location can be planned.">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Locatie">
+					description = <"Een plaats waar zorg plaatsvindt, zoals een afdeling, een kamer of een bed.">
+				>
+				["at0001"] = <
+					text = <"Locatiecode">
+					description = <"Een code die de locatie identificeert binnen de organisatie die haar beheert.">
+					comment = <"Komt overeen met FHIR Location.identifier.">
+				>
+				["at0002"] = <
+					text = <"Blokkadeperiode">
+					description = <"Een periode waarin de locatie niet mag worden gebruikt, bijvoorbeeld voor onderhoud.">
+					comment = <"FHIR R4 heeft hiervoor geen element. Of de locatie bezet is, wordt hier niet vastgelegd: dat volgt uit de opnames.">
+				>
+				["at0003"] = <
+					text = <"Status">
+					description = <"Of de locatie in gebruik is.">
+					comment = <"De codes komen overeen met FHIR LocationStatus. Komt overeen met FHIR Location.status.">
+				>
+				["at0004"] = <
+					text = <"Actief">
+					description = <"De locatie is in gebruik. FHIR LocationStatus code active.">
+				>
+				["at0005"] = <
+					text = <"Opgeschort">
+					description = <"De locatie is tijdelijk gesloten. FHIR LocationStatus code suspended.">
+				>
+				["at0006"] = <
+					text = <"Inactief">
+					description = <"De locatie wordt niet meer gebruikt. FHIR LocationStatus code inactive.">
+				>
+				["at0007"] = <
+					text = <"Naam">
+					description = <"De naam van de locatie, zoals mensen die gebruiken.">
+					comment = <"Komt overeen met FHIR Location.name.">
+				>
+				["at0008"] = <
+					text = <"Fysiek type">
+					description = <"De soort plaats.">
+					comment = <"De codes komen één op één overeen met het FHIR R4-codesysteem location-physical-type. Komt overeen met FHIR Location.physicalType.">
+				>
+				["at0009"] = <
+					text = <"Toelichting">
+					description = <"Een notitie over de locatie.">
+					comment = <"Komt overeen met FHIR Location.description.">
+				>
+				["at0010"] = <
+					text = <"Sublocatie">
+					description = <"Een locatie binnen deze locatie, zoals een bed in een kamer.">
+					comment = <"Komt overeen met FHIR Location.partOf, gelezen vanuit het onderdeel.">
+				>
+				["at0011"] = <
+					text = <"Terrein">
+					description = <"Een verzameling gebouwen of andere locaties, zoals een vestiging of een campus. FHIR location-physical-type code si.">
+				>
+				["at0012"] = <
+					text = <"Gebouw">
+					description = <"Elk gebouw of bouwwerk, dat kamers, gangen en vleugels kan bevatten. FHIR location-physical-type code bu.">
+				>
+				["at0013"] = <
+					text = <"Vleugel">
+					description = <"Een vleugel van een gebouw, die vaak verdiepingen, kamers en gangen bevat. FHIR location-physical-type code wi.">
+				>
+				["at0014"] = <
+					text = <"Afdeling">
+					description = <"Een deel van een medische voorziening dat kamers en andere soorten locaties kan bevatten. FHIR location-physical-type code wa.">
+				>
+				["at0015"] = <
+					text = <"Verdieping">
+					description = <"Een verdieping in een gebouw of bouwwerk met meerdere verdiepingen. FHIR location-physical-type code lvl.">
+				>
+				["at0016"] = <
+					text = <"Gang">
+					description = <"Een gang in een gebouw, die kamers met elkaar kan verbinden. FHIR location-physical-type code co.">
+				>
+				["at0017"] = <
+					text = <"Kamer">
+					description = <"Een ruimte die als kamer is toegewezen, met of zonder muren en dak. FHIR location-physical-type code ro.">
+				>
+				["at0018"] = <
+					text = <"Bed">
+					description = <"Een ruimte die is toegewezen om op te slapen of te liggen: niet het bed of de brancard die kan worden verplaatst, maar de ruimte die deze inneemt. FHIR location-physical-type code bd.">
+				>
+				["at0019"] = <
+					text = <"Voertuig">
+					description = <"Een vervoermiddel. FHIR location-physical-type code ve.">
+				>
+				["at0020"] = <
+					text = <"Woning">
+					description = <"Een woonruimte, meestal de plaats waar een persoon of een patiënt woont. FHIR location-physical-type code ho.">
+				>
+				["at0021"] = <
+					text = <"Kast">
+					description = <"Een opbergruimte voor goederen, apparatuur, geneesmiddelen of andere voorwerpen. FHIR location-physical-type code ca.">
+				>
+				["at0022"] = <
+					text = <"Weg">
+					description = <"Een pad met een naam tussen twee punten. FHIR location-physical-type code rd.">
+				>
+				["at0023"] = <
+					text = <"Gebied">
+					description = <"Een afgebakend fysiek gebied, zoals een gebied met overstromingsrisico, een regio of een postcodegebied. FHIR location-physical-type code area.">
+				>
+				["at0024"] = <
+					text = <"Rechtsgebied">
+					description = <"Een ruim bereik dat een conceptueel domein omvat, zoals een land, een provincie of deelstaat, of een bedrijf, en niet alleen een fysieke begrenzing. FHIR location-physical-type code jdn.">
+				>
+				["at0025"] = <
+					text = <"Standaardkenmerk">
+					description = <"Een kenmerk dat een verblijf op de locatie heeft, tenzij anders vermeld, zoals een zorgniveau of een beveiligingsniveau.">
+					comment = <"Codering heeft de voorkeur. FHIR R4 heeft hiervoor geen element.">
+				>
+				["at0026"] = <
+					text = <"Planning">
+					description = <"Of en hoe de locatie planbaar is.">
 				>
 			>
 		>
