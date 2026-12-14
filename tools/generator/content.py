@@ -935,12 +935,11 @@ ANNOTATIONS = archetype("openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1", "ae64602d-
 
 # ---------------------------------------------------------------- credits
 
-# Cadasto authors these archetypes. The work each one draws on besides the published CKM
-# clusters it embeds is credited in its other contributors, and its references say what it
-# took: Code24's demographic archetypes, the Dutch zibs, and the openEHR CKM drafts.
+# Cadasto authors these archetypes. Code24's demographic archetypes were used in writing each
+# of them, so each names Code24 as another contributor and says in its references what it took.
+# The openEHR CKM drafts and the Dutch zibs they are aligned with are acknowledged in the
+# references only: neither the openEHR Foundation nor Nictiz took part in writing them.
 CODE24 = "Code24, the Netherlands"
-NICTIZ = "Nictiz, the Netherlands (zibs)"
-OPENEHR = "openEHR Foundation (Clinical Knowledge Manager)"
 
 
 def zibs(names):
@@ -948,39 +947,32 @@ def zibs(names):
 
 
 CREDITS = {
-    PERSON: ([CODE24, NICTIZ, OPENEHR],
-             "Inspired by Code24's PERSON.person.v2, PARTY_IDENTITY.person_name.v2 and ADDRESS.address.v2, "
+    PERSON: ("Inspired by Code24's PERSON.person.v2, PARTY_IDENTITY.person_name.v2 and ADDRESS.address.v2, "
              "with their national name parts and house number parts. "
              + zibs("Patient, NameInformation, AddressInformation, ContactInformation, ContactPerson, "
                     "MaritalStatus, Nationality and LifeStance")),
-    ROLE: ([CODE24, OPENEHR], "Inspired by Code24's ROLE.Role.v1."),
-    AGENT: ([CODE24, OPENEHR], "Inspired by Code24's AGENT.Agent.v1."),
-    CARE_TEAM: ([CODE24], "Inspired by Code24's GROUP.Group.v2, which it uses for care teams."),
-    ORGANISATION: ([CODE24, NICTIZ, OPENEHR],
-                   "Inspired by Code24's ORGANISATION.organisation.v2 and GROUP.Structure.v1. "
+    ROLE: "Inspired by Code24's ROLE.Role.v1.",
+    AGENT: "Inspired by Code24's AGENT.Agent.v1.",
+    CARE_TEAM: "Inspired by Code24's GROUP.Group.v2, which it uses for care teams.",
+    ORGANISATION: ("Inspired by Code24's ORGANISATION.organisation.v2 and GROUP.Structure.v1. "
                    + zibs("HealthcareProvider")),
-    GROUP: ([CODE24], "Inspired by Code24's GROUP.Group.v2."),
-    CARE_RELATIONSHIP: ([CODE24, OPENEHR],
-                        "Inspired by the relationships of Code24's demographic model that put a patient in a "
+    GROUP: "Inspired by Code24's GROUP.Group.v2.",
+    CARE_RELATIONSHIP: ("Inspired by the relationships of Code24's demographic model that put a patient in a "
                         "care team's or a care provider's care."),
-    PARTY_MEMBERSHIP: ([CODE24, OPENEHR],
-                       "Inspired by the membership relationship and the function of Code24's demographic model."),
-    ROLE_ASSIGNMENT: ([CODE24], "Inspired by the role relationship of Code24's demographic model."),
-    PART_OF: ([CODE24, OPENEHR], "Inspired by the structure relationship of Code24's demographic model."),
-    HEALTH_INSURANCE: ([CODE24, NICTIZ],
-                       "Inspired by Code24's CLUSTER.person_identifier_insurance.v2, whose at-codes it keeps, "
+    PARTY_MEMBERSHIP: "Inspired by the membership relationship and the function of Code24's demographic model.",
+    ROLE_ASSIGNMENT: "Inspired by the role relationship of Code24's demographic model.",
+    PART_OF: "Inspired by the structure relationship of Code24's demographic model.",
+    HEALTH_INSURANCE: ("Inspired by Code24's CLUSTER.person_identifier_insurance.v2, whose at-codes it keeps, "
                        "and ADDRESS.residence_principle.v2. " + zibs("Payer")),
-    IDENTITY_DOCUMENT: ([CODE24],
-                        "Inspired by Code24's CLUSTER.person_identifier_wid.v2, whose at-codes it keeps; at0006, "
+    IDENTITY_DOCUMENT: ("Inspired by Code24's CLUSTER.person_identifier_wid.v2, whose at-codes it keeps; at0006, "
                         "its image of the document, is left unused."),
-    SCHEDULING: ([CODE24], "Inspired by Code24's GROUP.Resource.v1."),
-    LOCATION: ([CODE24],
-               "Inspired by Code24's CLUSTER.room.v1 and GROUP.Structure.v1; where a concept is the same, it "
+    SCHEDULING: "Inspired by Code24's GROUP.Resource.v1.",
+    LOCATION: ("Inspired by Code24's CLUSTER.room.v1 and GROUP.Structure.v1; where a concept is the same, it "
                "keeps room.v1's at-codes."),
-    ANNOTATIONS: ([CODE24], "Adapted from Code24's CLUSTER.annotations.v1."),
+    ANNOTATIONS: "Adapted from Code24's CLUSTER.annotations.v1.",
 }
-for _arch, (_who, _what) in CREDITS.items():
-    _arch.description["contributors"] = _who
+for _arch, _what in CREDITS.items():
+    _arch.description["contributors"] = [CODE24]
     _arch.description["references"] = "%s %s" % (_arch.description["references"], _what)
 
 

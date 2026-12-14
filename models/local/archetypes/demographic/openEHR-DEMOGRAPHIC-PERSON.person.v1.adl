@@ -21,7 +21,7 @@ description
 		["organisation"] = <"Cadasto">
 		["date"] = <"2026-11-19">
 	>
-	other_contributors = <"Code24, the Netherlands", "Nictiz, the Netherlands (zibs)", "openEHR Foundation (Clinical Knowledge Manager)">
+	other_contributors = <"Code24, the Netherlands", ...>
 	details = <
 		["en"] = <
 			language = <[ISO_639-1::en]>

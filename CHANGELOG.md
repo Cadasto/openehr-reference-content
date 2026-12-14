@@ -10,7 +10,7 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 - **Templates:** every template id drops its class prefix and the word generic: `generic_ehr_status.v1` is now `ehr_status.v1`, `generic_folder.v1` `folder.v1`, `PERSON-Patient.v1` `patient.v1`, `PERSON-CareProvider.v1` `care_provider.v1`, `ROLE-generic-role.v1` `role.v1`, `AGENT-generic-agent.v1` `agent.v1`, `GROUP-CareTeam.v1` `care_team.v1`, `ORGANISATION-generic.v1` `organisation.v1` and `GROUP-generic.v1` `group.v1`. The old ids are no longer shipped: an instance names the new id, and a server that stored an old template keeps it until it removes it. The Go constants keep their names.
 - **Archetypes:** the party archetypes drop generic from their ids: `PERSON.person.v1`, `ORGANISATION.organisation.v1`, `GROUP.group.v1`, `ROLE.role.v1` and `AGENT.agent.v1`. `EHR_STATUS.generic.v1` and `FOLDER.generic.v1` keep theirs, the archetype id other CDRs give a default EHR_STATUS.
-- **Archetypes:** Cadasto is the original author and the copyright holder of the local archetypes and templates. Each archetype credits the work it draws on, Code24's demographic archetypes, the Dutch zibs and the openEHR CKM drafts, in its other contributors and its references.
+- **Archetypes:** Cadasto is the original author and the copyright holder of the local archetypes and templates. Each archetype names Code24, whose demographic archetypes were used in writing it, as another contributor, and its references acknowledge the openEHR CKM drafts and the Dutch zibs it is aligned with.
 
 ### Added
 
