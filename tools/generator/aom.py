@@ -440,12 +440,18 @@ def _parent(root, path):
 
 
 def drop(root, *paths):
+    """Remove nodes from the template. A node of an attribute that keeps other children is then
+    refused in data, as no child matches it; an attribute left with none would admit anything
+    (AOM 1.4 C_ATTRIBUTE.any_allowed), so drop refuses to remove an attribute's last child:
+    close the attribute with existence 0..0 instead."""
     for path in paths:
         _, attr, key = _parent(root, path)
         before = len(attr.children)
         attr.children = [c for c in attr.children if c.key() != key]
         if len(attr.children) != before - 1:
             raise KeyError("drop %s: no such node" % path)
+        if not attr.children:
+            raise ValueError("drop %s: %s would have no children left and admit anything" % (path, attr.name))
 
 
 def occurrences(root, path, lo, hi):
