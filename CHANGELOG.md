@@ -6,6 +6,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 ### Changed
 
 - **Templates:** the patient, care provider and organisation templates are smaller and simpler, as `openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0`, `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0` and `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0`. Each refuses an instance its v1 accepted, so each is a new major. The Go constants `PatientTemplateID`, `CareProviderTemplateID` and `OrganisationTemplateID` keep their names and now name v2.0.0. The nodes a v2 leaves out are absent from its OPT, so an instance that holds one is refused.
@@ -98,7 +100,8 @@ A template id never starts refusing an instance it accepted before: a change tha
 - **Go module:** package `reference` embeds the templates (`TemplateIDs`, `OPT`) with no dependency outside the standard library.
 - **Tooling:** the generator under `tools/generator/`, `make generate`, `make check`, `make sync`, `make ci`, and the `conformance` module that checks every template with openehr-sdk-go.
 
-[Unreleased]: https://github.com/Cadasto/openehr-reference-content/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Cadasto/openehr-reference-content/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Cadasto/openehr-reference-content/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Cadasto/openehr-reference-content/compare/v0.2.0...v0.3.0
