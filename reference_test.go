@@ -25,7 +25,7 @@ var shipped = []struct {
 }{
 	{reference.AgentTemplateID, "1a168bcd0648ba9ae16e6a5a3de2a182b670ebbad80fdf7f915859b2ed3f04ba"},
 	{reference.CareTeamTemplateID, "0f275a197affeb8e32662ab9e959598dad929bb0b9201867a2cf362981c87f48"},
-	{reference.GroupTemplateID, "5118040c88df7cc548f75d029729cb2c9f7ec9aff4441d4e362871b767a7a69c"},
+	{reference.GroupTemplateID, "78b8ec75f212abe042fdf8ef3444b432dcaa5901f1a929047d870ff453330e22"},
 	{reference.OrganisationTemplateID, "19be34918d3c9144ff5de949dd63d2b30df588b2c2ea48cab35ddb8661e0540e"},
 	{reference.CareProviderTemplateID, "cd252c3b6ed79f99fa83ff972d7cf94e504aaac73fb5db7997c31e5986fc57f8"},
 	{reference.PatientTemplateID, "9f01f236570e20c868125286c05c804937ab04d7d1b62f33a69a12a7c731d964"},
@@ -164,7 +164,7 @@ func ExampleTemplateIDs() {
 	// Output:
 	// openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0
 	// openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0
-	// openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0
+	// openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1
 	// openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0
 	// openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0
 	// openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0

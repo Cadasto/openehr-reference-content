@@ -36,7 +36,7 @@ Compile a document with the openEHR SDK of your choice, for example [openehr-sdk
 | `openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0` | AGENT | A software application, a device or a service, with how it can be planned, annotations and the parties it acts for |
 | `openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0` | GROUP | A care team: status, categories, period, reasons |
 | `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, the places where it provides care, such as rooms and their beds, annotations; the organisation it is part of |
-| `openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0` | GROUP | Any other group, such as a household or a cohort, with the traits its members share and annotations |
+| `openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1` | GROUP | Any other group, such as a household or a cohort, with the traits its members share and annotations |
 
 The demographic templates are built on sixteen local archetypes, under [`models/local/archetypes/`](models/local/archetypes/), and five published CKM clusters, under [`models/remote/org.openehr/`](models/remote/org.openehr/).
 [`docs/design/demographic-model.md`](docs/design/demographic-model.md) explains their shape: why a patient is one party whose identifying values a service can mask, why each relationship type is an archetype held by its source party, and what each template keeps out.

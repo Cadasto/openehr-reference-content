@@ -13,6 +13,7 @@ A template id never starts refusing an instance it accepted before: a change tha
   - Patient: no pseudonym, so a person name is the identity it asks for; no religion or belief; no contact persons (next of kin, family members, emergency contacts); a place of birth with its city or town and its country only.
   - Care provider: no date of birth.
   - Organisation: no contact persons, and no scheduling for itself, its rooms or their beds.
+- **Templates:** `openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1` names `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2` in its misuse, where v1.0.0 named the organisation's v1, no longer shipped; it accepts and refuses the same instances, so `GroupTemplateID` moves to v1.0.1.
 - **Policy:** the repository ships the latest version of each template, a new major included; an earlier version stays in the release that shipped it.
 
 ### Removed

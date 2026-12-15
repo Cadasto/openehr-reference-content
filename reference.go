@@ -37,7 +37,7 @@ const (
 	OrganisationTemplateID = "openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0"
 	// GroupTemplateID is the template id of the template of a group other
 	// than a care team.
-	GroupTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0"
+	GroupTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1"
 )
 
 // templates holds tech/templates/{template-id}/opt/{template-id}.opt for

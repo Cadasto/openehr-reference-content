@@ -1334,10 +1334,10 @@ TEMPLATES = [
          [("purpose", "a description, contact persons, the places", "a description, the places"),
           ("purpose", "the places where it provides care and how it can be planned,", "the places where it provides care,")],
          misuse=" Not for contact persons of the organisation: the template holds none. A member of staff records a membership of the organisation in its own party.")),
-    ("openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", group, {
+    ("openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1", "6e43d79c-dd00-4ac9-98d2-d06c9e380ab4", "Group", group, {
         "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.",
         "use": "Use for a household, a patient cohort, a team that is not a care team, or a group of devices. The group holds no relationships: members record a membership of the group, and patients a care relationship to it, in their own parties.",
-        "misuse": "Not for an organisation or a department with a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1. Not for a care team: use openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.",
+        "misuse": "Not for an organisation or a department with a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2. Not for a care team: use openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.",
         "keywords": ["group", "household", "cohort", "team"],
     }),
 ]
