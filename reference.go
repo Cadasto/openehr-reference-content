@@ -11,7 +11,8 @@ import (
 
 // The template ids of the operational templates the module ships. Each id
 // carries its template's full version, so a constant's value moves with each
-// new minor or patch version of its template, and its name stays.
+// new version of its template, major included, and its name stays: the
+// module ships the latest version of each template.
 const (
 	// EHRStatusTemplateID is the template id of the EHR_STATUS template.
 	EHRStatusTemplateID = "openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0"
@@ -19,10 +20,10 @@ const (
 	FolderTemplateID = "openEHR-EHR-FOLDER.t_folder.v1.0.0"
 	// PatientTemplateID is the template id of the patient template: the one
 	// PERSON that stands for a patient.
-	PatientTemplateID = "openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0"
+	PatientTemplateID = "openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0"
 	// CareProviderTemplateID is the template id of the care provider
 	// template, a PERSON.
-	CareProviderTemplateID = "openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0"
+	CareProviderTemplateID = "openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0"
 	// RoleTemplateID is the template id of the role template.
 	RoleTemplateID = "openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0"
 	// AgentTemplateID is the template id of the agent template: a software
@@ -33,10 +34,10 @@ const (
 	CareTeamTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0"
 	// OrganisationTemplateID is the template id of the organisation
 	// template.
-	OrganisationTemplateID = "openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0"
+	OrganisationTemplateID = "openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0"
 	// GroupTemplateID is the template id of the template of a group other
 	// than a care team.
-	GroupTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0"
+	GroupTemplateID = "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1"
 )
 
 // templates holds tech/templates/{template-id}/opt/{template-id}.opt for
@@ -70,7 +71,7 @@ func TemplateIDs() []string {
 // server or for compiling. Each call returns a new slice, so a caller may
 // change it without changing any other result. OPT reports false for an id
 // the module does not ship, a major-version reference such as
-// openEHR-DEMOGRAPHIC-PERSON.t_patient.v1 included: templateID is a full id.
+// openEHR-DEMOGRAPHIC-PERSON.t_patient.v2 included: templateID is a full id.
 func OPT(templateID string) ([]byte, bool) {
 	if _, found := slices.BinarySearch(templateIDs, templateID); !found {
 		return nil, false

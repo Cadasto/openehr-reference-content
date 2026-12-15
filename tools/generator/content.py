@@ -6,7 +6,7 @@ import re
 
 from aom import (A, ITEMS, C, CODED, DV, E, SLOT, CKM_SLOT, PARTY_REF, STAR, Archetype,
                  begin_terms, end_terms, instantiate, drop, occurrences, existence,
-                 fill, keep_open)
+                 fill, find, keep_open)
 
 REL = r"openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP\.%s(-[a-zA-Z0-9_]+)*\.v1"
 ANY_CLUSTER = r".*"
@@ -1057,6 +1057,9 @@ def folder():
     return t
 
 
+# patient(), care_provider() and organisation() build the v1 of their templates, released in
+# v0.4.0 and no longer shipped; patient_v2(), care_provider_v2() and organisation_v2() narrow
+# them to the v2 the repository ships.
 def patient():
     t = instantiate(PERSON)
     d = "/details[at0001]/items"
@@ -1141,7 +1144,144 @@ def group():
     return t
 
 
+# The elements of the CKM address cluster that locate an address on a map: geolocation code,
+# latitude, longitude, altitude and map URL.
+_GEOLOCATION = ("at0021", "at0007", "at0008", "at0009", "at0019")
+# The address cluster's Use, which the CONTACT that holds the address already names.
+_ADDRESS_USE = ("at0014",)
+# The elements a place of birth keeps: city or town, and country.
+_BIRTHPLACE = ("at0002", "at0006")
+
+
+def _addresses(node, acc=None):
+    """Every root of the CKM address cluster below node, at any depth."""
+    acc = [] if acc is None else acc
+    for a in node.attrs:
+        for c in a.children:
+            if c.kind == "root" and c.archetype is CKM["address"]:
+                acc.append(c)
+            if c.kind in ("complex", "root"):
+                _addresses(c, acc)
+    return acc
+
+
+def _drop_items(node, codes):
+    drop(node, *["/items[%s]" % code for code in codes])
+
+
+def _trim_addresses(t):
+    """Drop the geolocation elements and the use from every address of the template."""
+    found = _addresses(t)
+    if not found:
+        raise KeyError("no address cluster to trim")
+    for address in found:
+        _drop_items(address, _GEOLOCATION + _ADDRESS_USE)
+    return t
+
+
+# The street name, house number, house number letter and house number addition beside the
+# address cluster of a postal address, by template: the contact, its ADDRESS, the ADDRESS's
+# ITEM_TREE and the four elements' codes.
+_PERSON_POSTAL = ("at0046", "at0052", "at0053", ("at0072", "at0073", "at0074", "at0075"))
+_ORGANISATION_POSTAL = ("at0031", "at0036", "at0037", ("at0043", "at0044", "at0045", "at0046"))
+
+
+def _no_street_parts(t, postal):
+    """Drop the street and house number parts of a postal address, which keeps its address
+    cluster: the street is written in the cluster's address line."""
+    contact, address, tree, parts = postal
+    items = "/contacts[%s]/addresses[%s]/details[%s]/items" % (contact, address, tree)
+    drop(t, *["%s[%s]" % (items, code) for code in parts])
+    find(t, "%s[%s]" % (items, CKM["address"].archetype_id))
+
+
+def patient_v2():
+    """The patient with no pseudonym, no religion or belief, no contact persons, no
+    geolocation or use in any address, and a place of birth that holds its city or town and
+    its country only."""
+    t = patient()
+    d = "/details[at0001]/items"
+    drop(t, "/identities[at0043]")
+    drop(t, d + "[at0060]", d + "[%s]" % CKM["person"].archetype_id)
+    _no_street_parts(t, _PERSON_POSTAL)
+    birthplace = find(t, d + "[%s]" % CKM["address"].archetype_id)
+    # The geolocation elements and the use go with every other address's, in _trim_addresses.
+    _drop_items(birthplace, [c.node_id for c in birthplace.attr("items").children if c.kind == "complex"
+                             and c.node_id not in _BIRTHPLACE + _GEOLOCATION + _ADDRESS_USE])
+    return _trim_addresses(t)
+
+
+def care_provider_v2():
+    """The care provider with no date of birth, and no geolocation or use in any address."""
+    t = care_provider()
+    drop(t, "/details[at0001]/items[at0003]")
+    _no_street_parts(t, _PERSON_POSTAL)
+    return _trim_addresses(t)
+
+
+def organisation_v2():
+    """The organisation with no contact persons, no scheduling and no geolocation or use in any
+    address. The scheduling clusters organisation() fills its slots with, for the organisation,
+    its rooms and their beds, are taken out, so those slots stay unfilled and closed."""
+    t = organisation()
+    d = "/details[at0001]/items"
+    room = d + "[%s]/items" % LOCATION.archetype_id
+    bed = room + "[%s]/items" % LOCATION.archetype_id
+    drop(t, d + "[%s]" % CKM["person"].archetype_id)
+    _no_street_parts(t, _ORGANISATION_POSTAL)
+    for where in (d, room, bed):
+        drop(t, where + "[%s]" % SCHEDULING.archetype_id)
+    return _trim_addresses(t)
+
+
 CKM = {}  # name -> Archetype, loaded by the build
+
+_PATIENT = {
+    "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
+    "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
+    "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a care provider party as well, of template openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
+    "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
+}
+
+_CARE_PROVIDER = {
+    "purpose": "A care provider as a party: the person's names, identifiers such as professional registration numbers, administrative gender, qualifications, work contacts and languages, with memberships of care teams and organisations and the roles the person holds.",
+    "use": "Use for a member of staff who provides care, such as a physician, a nurse or a therapist. A membership puts the person in a care team or an organisation; a role assignment gives the person a shared function role. Patients reach the person through their own care relationships.",
+    "misuse": "Not for the patient side of a care provider who is also a patient: that is a separate patient party, of template openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.",
+    "keywords": ["care provider", "practitioner", "healthcare professional", "staff", "qualification"],
+}
+
+_ORGANISATION = {
+    "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, annotations, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
+    "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
+    "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1 or openEHR-DEMOGRAPHIC-GROUP.t_group.v1.",
+    "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
+}
+
+_NO_GEOLOCATION = (" An address holds no geolocation: the geolocation code, latitude, longitude, altitude "
+                   "and map URL of its address cluster are left out.")
+_NO_ADDRESS_USE = " An address cluster holds no use: a contact's addresses take the use the contact is named by."
+_NO_STREET_PARTS = (" A postal address holds its address cluster only, with no street name, house number, "
+                    "house number letter or house number addition beside it: the street is written in the "
+                    "cluster's address line.")
+
+
+def _v2(meta, use, replace=(), misuse="", keywords_out=()):
+    """The description of a template's v2: the description of its v1 (released in v0.4.0, no
+    longer shipped), with the text use added to its use, each (field, old, new) of replace made,
+    the text misuse added to its misuse, and the keywords keywords_out taken out."""
+    d = dict(meta)
+    for field, old, new in replace:
+        if d[field].count(old) != 1:
+            raise ValueError("%s does not name %r once" % (field, old))
+        d[field] = d[field].replace(old, new)
+    d["use"] += use
+    d["misuse"] += misuse
+    for k in keywords_out:
+        if k not in d["keywords"]:
+            raise ValueError("no keyword %r" % k)
+    d["keywords"] = [k for k in d["keywords"] if k not in keywords_out]
+    return d
+
 
 TEMPLATES = [
     ("openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0", "70c19cf1-96fe-40ea-ae17-e7effd31896b", "EHR status", ehr_status, {
@@ -1156,18 +1296,21 @@ TEMPLATES = [
         "misuse": "Not where a folder's details must follow one structure, or its sub-folders or items have a structure of their own: use a template that constrains them.",
         "keywords": ["folder", "directory", "default"],
     }),
-    ("openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, {
-        "purpose": "A patient as a party, the one an EHR_STATUS subject references: identifiers, at least one, such as the patient number; names, with their national parts, and a pseudonym; date of birth, administrative gender, death, marital status, multiple birth, place of birth, nationality and religion or belief; addresses, telecom, languages and contact persons; health insurance cover and identity documents; and the patient's relationships to care providers, care teams, organisations and roles.",
-        "use": "Use for the one party that stands for a patient. The identifier is mandatory: the patient number (DV_IDENTIFIER type MR) and any others, such as a national person number. Names are PARTY_IDENTITYs; a pseudonym is one more, optional. The additional details hold the patient's health insurance cover and identity documents, one cluster each, and no other cluster. Every element leaves its value optional and accepts any null flavour, so a service that keeps identifying values apart can store the party with each of them emptied and flagged masked (openehr code 272), and the party keeps its identities. Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does. A care relationship to a care provider, a care team or an organisation puts the patient in their care; a role assignment gives the patient a shared role.",
-        "misuse": "Not for qualifications or memberships of care teams and organisations: a patient who is also a care provider has a care provider party as well, of template openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1. Not for clinical observations about the patient. Not for a photo of the patient or an image of a document.",
-        "keywords": ["patient", "person", "name", "pseudonym", "identifier", "address", "contact person", "EHR subject", "care relationship"],
-    }),
-    ("openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, {
-        "purpose": "A care provider as a party: the person's names, identifiers such as professional registration numbers, administrative gender, qualifications, work contacts and languages, with memberships of care teams and organisations and the roles the person holds.",
-        "use": "Use for a member of staff who provides care, such as a physician, a nurse or a therapist. A membership puts the person in a care team or an organisation; a role assignment gives the person a shared function role. Patients reach the person through their own care relationships.",
-        "misuse": "Not for the patient side of a care provider who is also a patient: that is a separate patient party, of template openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.",
-        "keywords": ["care provider", "practitioner", "healthcare professional", "staff", "qualification"],
-    }),
+    ("openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0", "8af0d0ab-f2c7-4c59-a2db-26b10515fe82", "Patient", patient_v2,
+     _v2(_PATIENT, _NO_GEOLOCATION + _NO_ADDRESS_USE + _NO_STREET_PARTS
+         + " The place of birth holds its city or town and its country, and nothing else.",
+         [("purpose", "names, with their national parts, and a pseudonym;", "names, with their national parts;"),
+          ("purpose", "nationality and religion or belief;", "nationality;"),
+          ("use", " Names are PARTY_IDENTITYs; a pseudonym is one more, optional.",
+           " Names are PARTY_IDENTITYs, at least one; there is no pseudonym identity: record a pseudonym as an "
+           "identifier, for example of HL7 v2-0203 type ANON."),
+          ("purpose", "addresses, telecom, languages and contact persons;", "addresses, telecom and languages;"),
+          ("use", " Contact persons such as next of kin are recorded inline, as FHIR Patient.contact does.", ""),
+          ("misuse", "t_care_provider.v1", "t_care_provider.v2")],
+         misuse=" Not for contact persons, such as next of kin, family members or an emergency contact: the template holds none.",
+         keywords_out=["contact person", "pseudonym"])),
+    ("openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0", "73338af9-bc37-4ca4-be00-048239f3a8f0", "Care provider", care_provider_v2,
+     _v2(_CARE_PROVIDER, _NO_GEOLOCATION + _NO_ADDRESS_USE + _NO_STREET_PARTS + " The template holds no date of birth.", [("misuse", "t_patient.v1", "t_patient.v2")])),
     ("openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0", "6f1cec4f-ae23-4636-a0a6-283e9b34178d", "Role", role, {
         "purpose": "A function that actors perform, such as care provider, patient or administrator, with its capabilities and its contacts.",
         "use": "Use for a role in a demographic service. Where a service keeps one ROLE per function, actors hold it through a role assignment relationship of their own; the ROLE then holds no relationships.",
@@ -1186,16 +1329,15 @@ TEMPLATES = [
         "misuse": "Not for an organisation or a department with a legal or administrative standing.",
         "keywords": ["care team", "team", "group"],
     }),
-    ("openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", organisation, {
-        "purpose": "An organisation: its names by kind, identifiers, types, whether it is active, a description, contact persons, the places where it provides care and how it can be planned, annotations, postal and electronic contacts, and the organisation it is part of, the groups and organisations it is a member of and the roles it holds.",
-        "use": "Use for a hospital, a practice, a department, a ward, a laboratory, an insurer or another organisation with a legal or administrative standing. Its locations are the places it manages, such as its rooms, each with the beds within it; a bed holds no further location. A part names the organisation it is part of through a part of relationship of its own; a care provider, a group or an agent records its membership of the organisation in its own party, and a patient a care relationship to it.",
-        "misuse": "Not for a care team, a household or another group without a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1 or openEHR-DEMOGRAPHIC-GROUP.t_group.v1.",
-        "keywords": ["organisation", "healthcare provider", "hospital", "department", "practice"],
-    }),
-    ("openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0", "27bf0e9d-d46f-466b-afd0-aa2962eb3f4f", "Group", group, {
+    ("openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0", "1450b36b-d7e0-475f-90d3-d5d7cac75b84", "Organisation", organisation_v2,
+     _v2(_ORGANISATION, _NO_GEOLOCATION + _NO_ADDRESS_USE + _NO_STREET_PARTS,
+         [("purpose", "a description, contact persons, the places", "a description, the places"),
+          ("purpose", "the places where it provides care and how it can be planned,", "the places where it provides care,")],
+         misuse=" Not for contact persons of the organisation: the template holds none. A member of staff records a membership of the organisation in its own party.")),
+    ("openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1", "6e43d79c-dd00-4ac9-98d2-d06c9e380ab4", "Group", group, {
         "purpose": "A group of parties: its names, identifiers, member type, kind, whether it is actual and active, a description, the number of members, the traits its members share, annotations, and its electronic contacts.",
         "use": "Use for a household, a patient cohort, a team that is not a care team, or a group of devices. The group holds no relationships: members record a membership of the group, and patients a care relationship to it, in their own parties.",
-        "misuse": "Not for an organisation or a department with a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1. Not for a care team: use openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.",
+        "misuse": "Not for an organisation or a department with a legal or administrative standing: use the template openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2. Not for a care team: use openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.",
         "keywords": ["group", "household", "cohort", "team"],
     }),
 ]

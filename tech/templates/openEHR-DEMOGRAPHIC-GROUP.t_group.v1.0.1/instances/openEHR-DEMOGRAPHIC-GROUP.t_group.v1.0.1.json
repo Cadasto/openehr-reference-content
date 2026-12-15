@@ -9,7 +9,7 @@
     "rm_version": "1.2.0",
     "template_id": {
       "_type": "TEMPLATE_ID",
-      "value": "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0"
+      "value": "openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.1"
     }
   },
   "archetype_node_id": "openEHR-DEMOGRAPHIC-GROUP.group.v1",

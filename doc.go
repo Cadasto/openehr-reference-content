@@ -8,22 +8,26 @@
 //   - openEHR-EHR-EHR_STATUS.t_ehr_status.v1 ([EHRStatusTemplateID]) and openEHR-EHR-FOLDER.t_folder.v1
 //     ([FolderTemplateID]): the archetype id a CDR gives an EHR_STATUS or a
 //     FOLDER by default, with their details left open.
-//   - openEHR-DEMOGRAPHIC-PERSON.t_patient.v1 ([PatientTemplateID]): the one party that stands for
-//     a patient: identifiers, at least one, names and an optional pseudonym,
-//     birth, gender, death, marital status, addresses, telecom, languages,
-//     contact persons, care relationships and role assignments. Every element
-//     leaves its value optional and accepts the null flavour masked, so a
-//     service can store the party with its identifying values masked.
-//   - openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1 ([CareProviderTemplateID]): a care provider,
-//     with memberships of care teams and organisations and role assignments.
+//   - openEHR-DEMOGRAPHIC-PERSON.t_patient.v2 ([PatientTemplateID]): the one party that stands for
+//     a patient: identifiers, at least one, names, birth, with a city or town
+//     and a country as the place of birth, gender, death, marital status,
+//     addresses, telecom, languages, care relationships and role
+//     assignments; no pseudonym, no religion or belief and no contact
+//     persons. Every element leaves its value optional and accepts the null
+//     flavour masked, so a service can store the party with its identifying
+//     values masked.
+//   - openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2 ([CareProviderTemplateID]): a care provider,
+//     with memberships of care teams and organisations and role assignments;
+//     no date of birth.
 //   - openEHR-DEMOGRAPHIC-ROLE.t_role.v1 ([RoleTemplateID]): a function actors perform,
 //     with its capabilities; no relationships.
 //   - openEHR-DEMOGRAPHIC-AGENT.t_agent.v1 ([AgentTemplateID]): a software application, a
 //     device or a service, with the parties it acts for.
 //   - openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1 ([CareTeamTemplateID]): a care team; no
 //     relationships.
-//   - openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1 ([OrganisationTemplateID]): an organisation,
-//     with the organisation it is part of, memberships and role assignments.
+//   - openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2 ([OrganisationTemplateID]): an organisation,
+//     with the organisation it is part of, memberships and role assignments;
+//     no contact persons and no scheduling.
 //   - openEHR-DEMOGRAPHIC-GROUP.t_group.v1 ([GroupTemplateID]): any other group, such as a
 //     household or a cohort; no relationships.
 //
@@ -51,8 +55,9 @@
 // template ships under a new version of its id, which carries the
 // template's full version: patch when no instance changes its answer, minor
 // when the template accepts more, major when it refuses an instance it
-// accepted. A constant's value moves to each new minor or patch version; a
-// new major ships beside the previous one, whose template and constant stay.
-// A server keeps the versions it stored beside the new one. The CHANGELOG
-// records any change to a document, under the release that ships it.
+// accepted. A constant's value moves to each new version, major included:
+// the module ships the latest version of each template, and an earlier one
+// stays in the release that shipped it. A server keeps the versions it
+// stored beside the new one. The CHANGELOG records any change to a
+// document, under the release that ships it.
 package reference
