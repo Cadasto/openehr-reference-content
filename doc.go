@@ -14,8 +14,14 @@
 //     contact persons, care relationships and role assignments. Every element
 //     leaves its value optional and accepts the null flavour masked, so a
 //     service can store the party with its identifying values masked.
+//     Version 2 ([PatientV2TemplateID]) holds no pseudonym, no religion or
+//     belief and no contact persons, keeps geolocation and use out of its
+//     addresses, and holds a city or town and a country as the place of
+//     birth.
 //   - openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1 ([CareProviderTemplateID]): a care provider,
 //     with memberships of care teams and organisations and role assignments.
+//     Version 2 ([CareProviderV2TemplateID]) holds no date of birth and
+//     keeps geolocation and use out of its addresses.
 //   - openEHR-DEMOGRAPHIC-ROLE.t_role.v1 ([RoleTemplateID]): a function actors perform,
 //     with its capabilities; no relationships.
 //   - openEHR-DEMOGRAPHIC-AGENT.t_agent.v1 ([AgentTemplateID]): a software application, a
@@ -24,6 +30,8 @@
 //     relationships.
 //   - openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1 ([OrganisationTemplateID]): an organisation,
 //     with the organisation it is part of, memberships and role assignments.
+//     Version 2 ([OrganisationV2TemplateID]) holds no contact persons and
+//     no scheduling, and keeps geolocation and use out of its addresses.
 //   - openEHR-DEMOGRAPHIC-GROUP.t_group.v1 ([GroupTemplateID]): any other group, such as a
 //     household or a cohort; no relationships.
 //

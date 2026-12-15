@@ -3,9 +3,10 @@
 // Package conformance_test checks every template the module ships with the
 // openEHR SDK for Go: each reads and compiles strictly, every instance the
 // SDK generates from it validates against it, each refuses what it promises
-// to keep out (refusals_test.go, item_tree_test.go), the patient template
-// accepts a party whose elements are masked (masked_test.go), and each
-// stored example instance is current and validates (examples_test.go).
+// to keep out (refusals_test.go, item_tree_test.go, v2_test.go), the
+// patient templates accept a party whose elements are masked
+// (masked_test.go), and each stored example instance is current and
+// validates (examples_test.go).
 package conformance_test
 
 import (
@@ -37,6 +38,10 @@ var roots = map[string]struct{ rmType, archetypeID string }{
 	reference.CareTeamTemplateID:     {"GROUP", "openEHR-DEMOGRAPHIC-GROUP.care_team.v1"},
 	reference.OrganisationTemplateID: {"ORGANISATION", "openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v1"},
 	reference.GroupTemplateID:        {"GROUP", "openEHR-DEMOGRAPHIC-GROUP.group.v1"},
+
+	reference.PatientV2TemplateID:      {"PERSON", "openEHR-DEMOGRAPHIC-PERSON.person.v1"},
+	reference.CareProviderV2TemplateID: {"PERSON", "openEHR-DEMOGRAPHIC-PERSON.person.v1"},
+	reference.OrganisationV2TemplateID: {"ORGANISATION", "openEHR-DEMOGRAPHIC-ORGANISATION.organisation.v1"},
 }
 
 // newRoot is an empty value of the RM class rmType, for

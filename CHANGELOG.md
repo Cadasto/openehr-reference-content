@@ -6,6 +6,16 @@ A template id never starts refusing an instance it accepted before: a change tha
 
 ## [Unreleased]
 
+### Added
+
+- **Templates:** `openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0`, `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0` and `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0`, smaller and simpler versions of their v1. Each refuses an instance its v1 accepted, so each ships as a new major beside its v1, which stays, with the Go constants `PatientV2TemplateID`, `CareProviderV2TemplateID` and `OrganisationV2TemplateID`. The nodes a v2 leaves out are absent from its OPT, so an instance that holds one is refused.
+  - All three: every address leaves out its geolocation (geolocation code, latitude, longitude, altitude, map URL) and its use, which the contact holding it already names; a postal address holds its address cluster only, with no street name, house number, house number letter or house number addition beside it, and writes the street in the address line.
+  - Patient: no pseudonym, so a person name is the identity it asks for; no religion or belief; no contact persons (next of kin, family members, emergency contacts); a place of birth with its city or town and its country only.
+  - Care provider: no date of birth.
+  - Organisation: no contact persons, and no scheduling for itself, its rooms or their beds.
+- **Conformance:** a check that each v2 refuses a party its v1 accepted at exactly the nodes it leaves out, and that each v2 generates none of the clusters it no longer embeds.
+- **Tooling:** the generator's `drop` refuses to remove the last child of an attribute, which would leave the attribute admitting anything; such an attribute is closed with existence `0..0` instead.
+
 ## [0.4.0] - 2026-12-14
 
 ### Changed
