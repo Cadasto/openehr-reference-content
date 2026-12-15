@@ -135,7 +135,6 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 		memberRel     = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.party_membership.v1"
 		partOfRel     = "openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.part_of.v1"
 		locationID    = "openEHR-DEMOGRAPHIC-CLUSTER.location.v1"
-		schedulingID  = "openEHR-DEMOGRAPHIC-CLUSTER.scheduling.v1"
 		annotationsID = "openEHR-DEMOGRAPHIC-CLUSTER.annotations.v1"
 	)
 	compiled := map[string]*templatecompile.Compiled{}
@@ -178,13 +177,6 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 			wantPath: "/relationships", wantCode: "slot_fill",
 		},
 		{
-			name: "patient with two pseudonyms", template: patient,
-			mutate: func(p map[string]any) {
-				p["identities"] = append(p["identities"].([]any), identityOf(t, p, "at0043"))
-			},
-			wantPath: "/identities[at0043]", wantCode: "cardinality",
-		},
-		{
 			name: "patient without an identity", template: patient,
 			mutate:   func(p map[string]any) { p["identities"] = []any{} },
 			wantPath: "/identities", wantCode: "cardinality",
@@ -210,21 +202,14 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 			wantPath: "/target/type", wantCode: "primitive_not_in_list",
 		},
 		{
-			// Nationality and religion are patient facts: the care provider keeps them out.
+			// Nationality is a patient fact: the care provider keeps it out; no
+			// template holds religion or belief (left_out_test.go).
 			name: "care provider with a nationality", template: provider,
 			mutate: func(p map[string]any) {
 				d := p["details"].(map[string]any)
 				d["items"] = append(detailItems(t, p), detailElement(t, party(patient), "at0059"))
 			},
 			wantPath: "/details/items[at0059]", wantCode: "slot_fill",
-		},
-		{
-			name: "care provider with a religion or belief", template: provider,
-			mutate: func(p map[string]any) {
-				d := p["details"].(map[string]any)
-				d["items"] = append(detailItems(t, p), detailElement(t, party(patient), "at0060"))
-			},
-			wantPath: "/details/items[at0060]", wantCode: "slot_fill",
 		},
 		{
 			name: "name assembly order outside its codes", template: patient,
@@ -278,12 +263,12 @@ func TestDemographicTemplatesRefuseWhatTheyKeepOut(t *testing.T) {
 			wantPath: "/items[" + locationID + "]", wantCode: "slot_fill",
 		},
 		{
-			name: "organisation with two scheduling clusters", template: org,
+			name: "organisation with two annotations clusters", template: org,
 			mutate: func(p map[string]any) {
 				d := p["details"].(map[string]any)
-				d["items"] = append(detailItems(t, p), clusterOf(t, party(org), schedulingID))
+				d["items"] = append(detailItems(t, p), clusterOf(t, party(org), annotationsID))
 			},
-			wantPath: "/details/items[" + schedulingID + "]", wantCode: "cardinality",
+			wantPath: "/details/items[" + annotationsID + "]", wantCode: "cardinality",
 		},
 		{
 			name: "location status outside its codes", template: org,

@@ -16,12 +16,12 @@ What the archetypes and templates were built from and checked against.
 
 | Resource | Used for |
 |---|---|
-| [Patient](https://hl7.org/fhir/R4/patient.html) | openEHR-DEMOGRAPHIC-PERSON.t_patient.v1 |
-| [Practitioner](https://hl7.org/fhir/R4/practitioner.html), [PractitionerRole](https://hl7.org/fhir/R4/practitionerrole.html) | openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1, openEHR-DEMOGRAPHIC-ROLE.t_role.v1, role_assignment |
+| [Patient](https://hl7.org/fhir/R4/patient.html) | openEHR-DEMOGRAPHIC-PERSON.t_patient.v2 |
+| [Practitioner](https://hl7.org/fhir/R4/practitioner.html), [PractitionerRole](https://hl7.org/fhir/R4/practitionerrole.html) | openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2, openEHR-DEMOGRAPHIC-ROLE.t_role.v1, role_assignment |
 | [RelatedPerson](https://hl7.org/fhir/R4/relatedperson.html) | Contact persons |
 | [Device](https://hl7.org/fhir/R4/device.html) | openEHR-DEMOGRAPHIC-AGENT.t_agent.v1 |
 | [CareTeam](https://hl7.org/fhir/R4/careteam.html) | openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1, party_membership, care_relationship |
-| [Organization](https://hl7.org/fhir/R4/organization.html) | openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1, part_of |
+| [Organization](https://hl7.org/fhir/R4/organization.html) | openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2, part_of |
 | [Group](https://hl7.org/fhir/R4/group.html) | openEHR-DEMOGRAPHIC-GROUP.t_group.v1 |
 
 ## Checked with

@@ -36,10 +36,7 @@ func withoutLanguages(t *testing.T, c *templatecompile.Compiled) []byte {
 
 func TestPersonTemplatesAcceptNoLanguages(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{
-		reference.PatientTemplateID, reference.CareProviderTemplateID,
-		reference.PatientV2TemplateID, reference.CareProviderV2TemplateID,
-	} {
+	for _, id := range []string{reference.PatientTemplateID, reference.CareProviderTemplateID} {
 		t.Run(id, func(t *testing.T) {
 			t.Parallel()
 			c := mustTemplate(t, id)

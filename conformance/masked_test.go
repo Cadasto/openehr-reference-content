@@ -66,14 +66,10 @@ func maskedPatient(t *testing.T, c *templatecompile.Compiled) []byte {
 
 func TestPatientAcceptsMaskedElements(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{reference.PatientTemplateID, reference.PatientV2TemplateID} {
-		t.Run(id, func(t *testing.T) {
-			t.Parallel()
-			c := mustTemplate(t, id)
-			if res := validation.ValidateJSON(maskedPatient(t, c), newRoot(t, roots[id].rmType), c); !res.OK {
-				t.Errorf("ValidateJSON(%s with every ELEMENT masked): OK = false, want true; issues: %+v", id, res.Issues)
-			}
-		})
+	const id = reference.PatientTemplateID
+	c := mustTemplate(t, id)
+	if res := validation.ValidateJSON(maskedPatient(t, c), newRoot(t, roots[id].rmType), c); !res.OK {
+		t.Errorf("ValidateJSON(%s with every ELEMENT masked): OK = false, want true; issues: %+v", id, res.Issues)
 	}
 }
 

@@ -30,15 +30,12 @@ Compile a document with the openEHR SDK of your choice, for example [openehr-sdk
 |---|---|---|
 | `openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0` | EHR_STATUS | The archetype id a CDR gives an EHR_STATUS by default, `openEHR-EHR-EHR_STATUS.generic.v1`, with an ITEM_TREE as other details, plain or defined by an archetype |
 | `openEHR-EHR-FOLDER.t_folder.v1.0.0` | FOLDER | The default `openEHR-EHR-FOLDER.generic.v1`, with an ITEM_TREE as details, plain or defined by an archetype, and any sub-folders and items |
-| `openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0` | PERSON | A patient, as one party: identifiers (at least one, such as the patient number), names with their national parts, a pseudonym, date of birth, gender, death, marital status, nationality, religion or belief, addresses with street and house number, telecom, languages, contact persons, health insurance, identity documents; care relationships and role assignments. Every element can be stored masked |
-| `openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0` | PERSON | The patient of v1, with no pseudonym, no religion or belief, no contact persons (next of kin, family members, emergency contacts), no geolocation or use in any address (geolocation code, latitude, longitude, altitude, map URL), no street and house number parts beside a postal address (the street goes in its address line), and a place of birth that holds a city or town and a country only |
-| `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0` | PERSON | A care provider: names, identifiers, qualifications, contacts, languages; memberships, with specialty and a preferred one, and role assignments |
-| `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0` | PERSON | The care provider of v1, with no date of birth, no geolocation or use in any address and no street and house number parts beside a postal address |
+| `openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0` | PERSON | A patient, as one party: identifiers (at least one, such as the patient number), names with their national parts, date of birth, place of birth (city or town, and country), gender, death, marital status, nationality, addresses, telecom, languages, health insurance, identity documents; care relationships and role assignments. Every element can be stored masked |
+| `openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0` | PERSON | A care provider: names, identifiers, qualifications, contacts, languages; memberships, with specialty and a preferred one, and role assignments |
 | `openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0` | ROLE | A function actors perform, with its capabilities |
 | `openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0` | AGENT | A software application, a device or a service, with how it can be planned, annotations and the parties it acts for |
 | `openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0` | GROUP | A care team: status, categories, period, reasons |
-| `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, contact persons, the places where it provides care, such as rooms and their beds, how it and they can be planned, annotations; the organisation it is part of |
-| `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0` | ORGANISATION | The organisation of v1, with no contact persons, no scheduling for itself or its locations, no geolocation or use in any address, and no street and house number parts beside a postal address |
+| `openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0` | ORGANISATION | An organisation: names by kind, identifiers, types, contacts, the places where it provides care, such as rooms and their beds, annotations; the organisation it is part of |
 | `openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0` | GROUP | Any other group, such as a household or a cohort, with the traits its members share and annotations |
 
 The demographic templates are built on sixteen local archetypes, under [`models/local/archetypes/`](models/local/archetypes/), and five published CKM clusters, under [`models/remote/org.openehr/`](models/remote/org.openehr/).
@@ -49,7 +46,7 @@ The demographic templates are built on sixteen local archetypes, under [`models/
 
 A server stores a template, and the instances written against it, so the document under a template id never changes.
 Every change to a template ships under a new version of its id: patch when no instance changes its answer, minor when the template accepts more, major when it refuses an instance it accepted, such as `openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0`.
-A release ships the latest version of each major; a server keeps the versions it stored beside the new one, and a new major ships beside the previous one, which stays.
+A release ships the latest version of each template, a new major included; an earlier version stays in the release that shipped it, and a server keeps the versions it stored beside the new one.
 [`CHANGELOG.md`](CHANGELOG.md) records every change to a template's document.
 The content is at `in_development` (archetypes) and `Initial` (templates) and has had no clinical review.
 

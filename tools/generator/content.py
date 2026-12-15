@@ -1057,6 +1057,9 @@ def folder():
     return t
 
 
+# patient(), care_provider() and organisation() build the v1 of their templates, released in
+# v0.4.0 and no longer shipped; patient_v2(), care_provider_v2() and organisation_v2() narrow
+# them to the v2 the repository ships.
 def patient():
     t = instantiate(PERSON)
     d = "/details[at0001]/items"
@@ -1218,8 +1221,8 @@ def care_provider_v2():
 
 def organisation_v2():
     """The organisation with no contact persons, no scheduling and no geolocation or use in any
-    address. The scheduling clusters v1 fills its slots with, for the organisation, its rooms
-    and their beds, are taken out, so those slots stay unfilled and closed."""
+    address. The scheduling clusters organisation() fills its slots with, for the organisation,
+    its rooms and their beds, are taken out, so those slots stay unfilled and closed."""
     t = organisation()
     d = "/details[at0001]/items"
     room = d + "[%s]/items" % LOCATION.archetype_id
@@ -1263,9 +1266,9 @@ _NO_STREET_PARTS = (" A postal address holds its address cluster only, with no s
 
 
 def _v2(meta, use, replace=(), misuse="", keywords_out=()):
-    """The description of a template's v2: its v1's, with the text use added to its use, each
-    (field, old, new) of replace made, the text misuse added to its misuse, and the keywords
-    keywords_out taken out."""
+    """The description of a template's v2: the description of its v1 (released in v0.4.0, no
+    longer shipped), with the text use added to its use, each (field, old, new) of replace made,
+    the text misuse added to its misuse, and the keywords keywords_out taken out."""
     d = dict(meta)
     for field, old, new in replace:
         if d[field].count(old) != 1:
@@ -1293,8 +1296,6 @@ TEMPLATES = [
         "misuse": "Not where a folder's details must follow one structure, or its sub-folders or items have a structure of their own: use a template that constrains them.",
         "keywords": ["folder", "directory", "default"],
     }),
-    ("openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0", "1c86b6b3-ea97-4c33-9846-c38f16085e54", "Patient", patient, _PATIENT),
-    ("openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0", "b842cd17-68ca-4c45-b7ba-8357e9c9ff36", "Care provider", care_provider, _CARE_PROVIDER),
     ("openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0", "8af0d0ab-f2c7-4c59-a2db-26b10515fe82", "Patient", patient_v2,
      _v2(_PATIENT, _NO_GEOLOCATION + _NO_ADDRESS_USE + _NO_STREET_PARTS
          + " The place of birth holds its city or town and its country, and nothing else.",
@@ -1328,7 +1329,6 @@ TEMPLATES = [
         "misuse": "Not for an organisation or a department with a legal or administrative standing.",
         "keywords": ["care team", "team", "group"],
     }),
-    ("openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0", "3f7d3fce-724b-4587-b4cf-2ee2b9b5e932", "Organisation", organisation, _ORGANISATION),
     ("openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0", "1450b36b-d7e0-475f-90d3-d5d7cac75b84", "Organisation", organisation_v2,
      _v2(_ORGANISATION, _NO_GEOLOCATION + _NO_ADDRESS_USE + _NO_STREET_PARTS,
          [("purpose", "a description, contact persons, the places", "a description, the places"),

@@ -2,16 +2,24 @@
 
 package conformance_test
 
-// Version 2 of the patient, care provider and organisation templates keeps
-// geolocation and use out of every address, and the street and house number parts
-// out of every postal address, which keeps its street in the address line;
-// the patient's and the organisation's v2 also hold no contact persons, the
-// organisation's v2 no scheduling, the patient's v2 no pseudonym and no
-// religion or belief, the care provider's v2 no date of birth, and the
-// patient's v2 holds a place of birth with a city or town and a country only.
+// The patient, care provider and organisation templates are at version 2,
+// which leaves out nodes their version 1, released in v0.4.0 and no longer
+// shipped, held. Every v2 keeps geolocation and use out of every address, and
+// the street and house number parts out of every postal address, which keeps
+// its street in the address line; the patient's and the organisation's v2
+// also hold no contact persons, the organisation's v2 no scheduling, the
+// patient's v2 no pseudonym and no religion or belief, the care provider's v2
+// no date of birth, and the patient's v2 holds a place of birth with a city or
+// town and a country only.
+//
+// testdata/v1 holds the example instance of each v1, as v0.4.0 shipped it: a
+// party a server may have stored under v1, which holds each node v2 leaves
+// out.
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -26,6 +34,13 @@ const (
 	personCluster  = "openEHR-EHR-CLUSTER.person.v1"
 )
 
+// The template ids of the v1 whose example instances testdata/v1 holds.
+const (
+	patientV1      = "openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0"
+	careProviderV1 = "openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0"
+	organisationV1 = "openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0"
+)
+
 // geolocation are the elements of the CKM address cluster that locate an
 // address on a map: geolocation code, latitude, longitude, altitude and map
 // URL.
@@ -38,6 +53,17 @@ const addressUse = "at0014"
 // keeps out besides geolocation and use: all but city or town (at0002) and
 // country (at0006).
 var birthplaceOut = []string{"at0001", "at0003", "at0004", "at0005", "at0010", "at0018"}
+
+// v1Instance is the example instance of the v1 template id, as v0.4.0
+// shipped it, as canonical JSON.
+func v1Instance(t *testing.T, id string) []byte {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("testdata", "v1", id+".json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
+}
 
 // refusal is an issue a v2 must raise at least once.
 type refusal struct {
@@ -97,10 +123,9 @@ func streetParts(codes ...string) []refusal {
 	return r
 }
 
-// TestV2RefusesWhatItsV1Accepted validates the party the SDK generates from
-// each v1 template under the Large policy, which v1 accepts and which holds
-// every element v1 allows, against the template's v2. The v2 must refuse it
-// at each node it leaves out, and nowhere else.
+// TestV2RefusesWhatItsV1Accepted validates the example instance of each v1
+// against the template's v2, which must refuse it at each node it leaves out,
+// and nowhere else.
 func TestV2RefusesWhatItsV1Accepted(t *testing.T) {
 	t.Parallel()
 	var geo []refusal
@@ -124,13 +149,13 @@ func TestV2RefusesWhatItsV1Accepted(t *testing.T) {
 		v1, v2 string
 		want   []refusal
 	}{
-		{v1: reference.PatientTemplateID, v2: reference.PatientV2TemplateID, want: patient},
+		{v1: patientV1, v2: reference.PatientTemplateID, want: patient},
 		{
-			v1: reference.CareProviderTemplateID, v2: reference.CareProviderV2TemplateID,
+			v1: careProviderV1, v2: reference.CareProviderTemplateID,
 			want: append(append(append([]refusal{}, geo...), personStreet...), absentAt("/details/items", "at0003")),
 		},
 		{
-			v1: reference.OrganisationTemplateID, v2: reference.OrganisationV2TemplateID,
+			v1: organisationV1, v2: reference.OrganisationTemplateID,
 			want: append(append(append([]refusal{}, geo...), contactPerson, scheduling),
 				streetParts("at0043", "at0044", "at0045", "at0046")...),
 		},
@@ -138,22 +163,7 @@ func TestV2RefusesWhatItsV1Accepted(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.v2, func(t *testing.T) {
 			t.Parallel()
-			v1 := mustTemplate(t, tc.v1)
-			p := generatedJSON(t, v1, instance.Large)
-			for _, code := range geolocation {
-				if !holds(p["contacts"], addressCluster, code) {
-					t.Fatalf("generated Large %s holds no contact address with %s, so it shows nothing", tc.v1, code)
-				}
-			}
-			b, err := json.Marshal(p)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if res := validation.ValidateJSON(b, newRoot(t, roots[tc.v1].rmType), v1); !res.OK {
-				t.Fatalf("ValidateJSON(generated %s) against itself refused it: %v", tc.v1, res.Issues)
-			}
-
-			res := validation.ValidateJSON(b, newRoot(t, roots[tc.v2].rmType), mustTemplate(t, tc.v2))
+			res := validation.ValidateJSON(v1Instance(t, tc.v1), newRoot(t, roots[tc.v2].rmType), mustTemplate(t, tc.v2))
 			seen := make([]bool, len(tc.want))
 			for _, is := range res.Issues {
 				i := -1
@@ -179,46 +189,28 @@ func TestV2RefusesWhatItsV1Accepted(t *testing.T) {
 }
 
 // TestV2HoldsNoneOfWhatItDropped checks each v2 the other way round: the
-// party the SDK generates from it holds no cluster of an archetype it no
-// longer embeds, where its v1's does.
+// party the SDK generates from it under the Large policy holds no cluster of
+// an archetype it no longer embeds, where its v1's example does.
 func TestV2HoldsNoneOfWhatItDropped(t *testing.T) {
 	t.Parallel()
 	tests := []struct{ v1, v2, archetypeID string }{
-		{reference.PatientTemplateID, reference.PatientV2TemplateID, personCluster},
-		{reference.OrganisationTemplateID, reference.OrganisationV2TemplateID, personCluster},
-		{reference.OrganisationTemplateID, reference.OrganisationV2TemplateID, schedulingCluster},
+		{patientV1, reference.PatientTemplateID, personCluster},
+		{organisationV1, reference.OrganisationTemplateID, personCluster},
+		{organisationV1, reference.OrganisationTemplateID, schedulingCluster},
 	}
 	for _, tc := range tests {
 		t.Run(tc.v2+" "+tc.archetypeID, func(t *testing.T) {
 			t.Parallel()
-			if !holds(generatedJSON(t, mustTemplate(t, tc.v1), instance.Large), tc.archetypeID) {
-				t.Fatalf("generated Large %s holds no %s, so the check shows nothing", tc.v1, tc.archetypeID)
+			var v1 any
+			if err := json.Unmarshal(v1Instance(t, tc.v1), &v1); err != nil {
+				t.Fatal(err)
+			}
+			if !holds(v1, tc.archetypeID) {
+				t.Fatalf("the example of %s holds no %s, so the check shows nothing", tc.v1, tc.archetypeID)
 			}
 			if holds(generatedJSON(t, mustTemplate(t, tc.v2), instance.Large), tc.archetypeID) {
 				t.Errorf("generated Large %s holds a %s, want none", tc.v2, tc.archetypeID)
 			}
 		})
 	}
-}
-
-// TestPatientV2NeedsAPersonName checks that the patient's v2, which holds no
-// pseudonym, still asks for an identity, so a person name is the identity a
-// patient must hold: without one the party is refused at /identities.
-func TestPatientV2NeedsAPersonName(t *testing.T) {
-	t.Parallel()
-	c := mustTemplate(t, reference.PatientV2TemplateID)
-	p := generatedJSON(t, c, instance.Large)
-	p["identities"] = []any{}
-	b, err := json.Marshal(p)
-	if err != nil {
-		t.Fatal(err)
-	}
-	res := validation.ValidateJSON(b, newRoot(t, "PERSON"), c)
-	for _, is := range res.Issues {
-		if is.Code == "cardinality" && is.Path == "/identities" {
-			return
-		}
-	}
-	t.Errorf("ValidateJSON(%s without an identity): want a cardinality issue at /identities, got OK=%v issues %v",
-		reference.PatientV2TemplateID, res.OK, res.Issues)
 }

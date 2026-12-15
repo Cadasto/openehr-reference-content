@@ -26,15 +26,12 @@ var shipped = []struct {
 	{reference.AgentTemplateID, "1a168bcd0648ba9ae16e6a5a3de2a182b670ebbad80fdf7f915859b2ed3f04ba"},
 	{reference.CareTeamTemplateID, "0f275a197affeb8e32662ab9e959598dad929bb0b9201867a2cf362981c87f48"},
 	{reference.GroupTemplateID, "5118040c88df7cc548f75d029729cb2c9f7ec9aff4441d4e362871b767a7a69c"},
-	{reference.OrganisationTemplateID, "1acca45d98510f12a15c2f1a08985e83d80a310f8ef2ee3f0ad7f7c0afbdb9f1"},
-	{reference.CareProviderTemplateID, "a9f2014a731bb8329994d190d9a013b5955d3319267efe5758cfc39462994af5"},
-	{reference.PatientTemplateID, "42080be82d2fe659ed2fdeca169a9e4fb5667099d5126f0f3949a1fd28fc3e66"},
+	{reference.OrganisationTemplateID, "19be34918d3c9144ff5de949dd63d2b30df588b2c2ea48cab35ddb8661e0540e"},
+	{reference.CareProviderTemplateID, "cd252c3b6ed79f99fa83ff972d7cf94e504aaac73fb5db7997c31e5986fc57f8"},
+	{reference.PatientTemplateID, "9f01f236570e20c868125286c05c804937ab04d7d1b62f33a69a12a7c731d964"},
 	{reference.RoleTemplateID, "3ed1b83e377bd83577f07a8ab864da218ed9a1fa8a894769de32750aadfac962"},
 	{reference.EHRStatusTemplateID, "2522ff167713eee41776cfe6066cab7a48494e2664541329018696c759fed219"},
 	{reference.FolderTemplateID, "8f049c0c84cf8fa127c4609fc1d8a669ad4eb0ee47a3aad14f32daaba23a58b4"},
-	{reference.OrganisationV2TemplateID, "19be34918d3c9144ff5de949dd63d2b30df588b2c2ea48cab35ddb8661e0540e"},
-	{reference.CareProviderV2TemplateID, "cd252c3b6ed79f99fa83ff972d7cf94e504aaac73fb5db7997c31e5986fc57f8"},
-	{reference.PatientV2TemplateID, "9f01f236570e20c868125286c05c804937ab04d7d1b62f33a69a12a7c731d964"},
 }
 
 // TestTemplateIDsListEveryFolder holds TemplateIDs to the constants and to
@@ -110,11 +107,12 @@ func TestOPTRefusesAnIDItDoesNotShip(t *testing.T) {
 	t.Parallel()
 	for _, id := range []string{
 		"", "*",
-		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0.opt",
-		"openEHR-DEMOGRAPHIC-PERSON.T_PATIENT.v1.0.0",
+		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0.opt",
+		"openEHR-DEMOGRAPHIC-PERSON.T_PATIENT.v2.0.0",
+		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0",
 		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v3.0.0",
-		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v1",
-		"../openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0",
+		"openEHR-DEMOGRAPHIC-PERSON.t_patient.v2",
+		"../openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0",
 	} {
 		if b, ok := reference.OPT(id); ok || b != nil {
 			t.Errorf("OPT(%q) = %d bytes, %t, want nil, false", id, len(b), ok)
@@ -167,11 +165,8 @@ func ExampleTemplateIDs() {
 	// openEHR-DEMOGRAPHIC-AGENT.t_agent.v1.0.0
 	// openEHR-DEMOGRAPHIC-GROUP.t_care_team.v1.0.0
 	// openEHR-DEMOGRAPHIC-GROUP.t_group.v1.0.0
-	// openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v1.0.0
 	// openEHR-DEMOGRAPHIC-ORGANISATION.t_organisation.v2.0.0
-	// openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v1.0.0
 	// openEHR-DEMOGRAPHIC-PERSON.t_care_provider.v2.0.0
-	// openEHR-DEMOGRAPHIC-PERSON.t_patient.v1.0.0
 	// openEHR-DEMOGRAPHIC-PERSON.t_patient.v2.0.0
 	// openEHR-DEMOGRAPHIC-ROLE.t_role.v1.0.0
 	// openEHR-EHR-EHR_STATUS.t_ehr_status.v1.0.0
